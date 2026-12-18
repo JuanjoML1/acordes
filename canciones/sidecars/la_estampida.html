@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "La estampida",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "G",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Fuego cruzado",
+            "num": 12,
+            "año": 2014
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,105 +49,97 @@
             </div>
         </div>
         <pre>
+<span class="solo">
 Intro: G  Gmaj7  (x4)
+</span>
+    G                      Am
+Dejaré tus medicinas hasta que me deis por muerto,
+     C                       G
+correré hacia la salida sólo con lo puesto.
 
-G
-Dejaré tus medicinas
-        Am
-Hasta que me deis por muerto
-        C
-Correré hacia la salida
-        G
-Sólo con lo puesto
-
-Saltaré en paracaídas
-Pintaré todo mi cuerpo
-Sólo quedan cuatro vidas
-No me sobra el tiempo
-
+Saltaré en paracaídas, pintaré todo mi cuerpo,
+sólo quedan cuatro vidas, no me sobra el tiempo.
 <span class="estribillo">
-     C                 D
-Tendréis que dar una vuelta más
-     B                Em
-Se puede oír la estampida
+   C                 D
+Tendréis que dar una vuelta más,
+   B                 Em
+se puede oír la estampida.
           A              Am  D
-Vuestra autoridad ya nos da igual
+Vuestra autoridad ya nos da igual.
 
-  G      D          G
-Cuentos para no dormir
-    C          Am
-Conmigo no te va a salir
-      C           D        G
-Tranquilos, ya me voy de aquí
+G       D          G
+Cuentos para no dormir,
+   C          Am
+conmigo no te va a salir.
+    C             D       G
+Tranquilos, ya me voy de aquí.
 </span>
-Curaremos las heridas
-He trazado un plan perfecto
-Me despido desde arriba
-Mientras sople el viento
+Curaremos las heridas, he trazado un plan perfecto,
+me despido desde arriba mientras sople el viento.
 
-Se ha secado mi saliva
-He agotado los intentos
-Todo vuelve en esta vida
-Dale tiempo al tiempo
-
+Se ha secado mi saliva, he agotado los intentos,
+todo vuelve en esta vida, dale tiempo al tiempo.
 <span class="estribillo">
-     C                       D
-Tendréis que dar una vuelta más
+   C                 D
+Tendréis que dar una vuelta más...
 
-  G      D          G
-Cuentos para no dormir
-    C          Am        D
-Conmigo no te va a salir
-  G        D           G
-Cuervos, dueños de Madrid
-    C           Am
-Vampiros, vienen a por mí
-      C           D        C
-Tranquilos, ya me voy de aquí
+G       D          G
+Cuentos para no dormir,
+   C          Am         D
+conmigo no te va a salir.
+G       D           G
+Cuervos dueños de Madrid,
+   C            Am
+vampiros vienen a por mí,
+    C             D       C
+tranquilos, ya me voy de aquí.
 </span>
-C             G
-Armados de valor
-              Am    D           G
-Iremos a por ti buscando adrenalina
+  C          G
+Armados de valor,
+             Am    D           G
+iremos a por ti buscando adrenalina.
 C             Bm
-Que gane el mejor
-               Am       D            G
-Prepárate a morir, ya llega la estampida
-
+Que gane el mejor,
+              Am      D             G
+prepárate a morir, ya llega la estampida.
+<span class="solo">
 G  Am  G  D (x2)
-
-<span class="estribillo">
-Cuentos para no dormir
-Conmigo no te va a salir (buen intento)
-Cuervos, dueños de Madrid
-Vampiros, vienen a por mí
-Tranquilos, ya me voy de aquí
-</span>
+</span><span class="estribillo">
+Cuentos para no dormir,
+conmigo no te va a salir, buen intento.
+Cuervos dueños de Madrid,
+vampiros vienen a por mí,
+tranquilos, ya me voy de aquí.
+</span><span class="solo">
 G  Am  G  D (x2)  G
+</span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

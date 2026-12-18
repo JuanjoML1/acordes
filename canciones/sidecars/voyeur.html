@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Voyeur",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "E",
+        "cejilla": "cej2"
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Ruido de fondo",
+            "num": 11,
+            "año": 2020
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,37 +49,35 @@
             </div>
         </div>
         <pre>
-Cej2
-
+<span class="solo">
 Intro: E  A  D  A (x4)
-
+</span>
 E        A    E                 B
-Necesito respirar, no he cogido aire suficiente
+Necesito respirar, no he cogido aire suficiente,
 E           A    E    C#m         B
-Pista para aterrizar, trato de evitar un accidente
+pista para aterrizar, trato de evitar un accidente.
 
-No lo quiero imaginar, pero nunca fue tan evidente
-No me quedaré al final porque casi nada es para siempre
+No lo quiero imaginar pero nunca fue tan evidente,
+no me quedaré al final porque casi nada es para siempre.
 
 A      E              B         A
 Sobrevivir es sólo un juego de azar
            C#m          B       F#m
-Y el mundo puede ser cruel de repente
+y el mundo puede ser cruel de repente,
           G#m
-Aunque le pidas que te suelte
+aunque le pidas que te suelte
 A                      B
-Creo que no puedo más, ya no quiero disimular
-
+creo que no puedo más, ya no quiero disimular.
 <span class="estribillo">
 E C#m A     B         E     C#m
-No, ni resultar convincente
+No, ni resultar convincente.
 A        B           E     C#m
 Soy un voyeur del presente
 A        B          E    C#m  A  B
-Desde la puerta de atrás
-</span>
+desde la puerta de atrás.
+</span><span class="solo">
 ( E  A  D  A ) x2
-
+</span>
 Solo pido terminar para conectar con lo siguiente
 No me creo la mitad, no voy a creer aunque lo intente
 
@@ -91,58 +91,61 @@ Estamos tan acostumbrados a hablar
 que ya no escucha la gente
 A                      B
 Creo que no puedo más, ya no quiero disimular
-
 <span class="estribillo">
-No, ni resultar convincente
+No, ni resultar convincente.
 Soy un voyeur de presente
-Desde la puerta de atrás
+desde la puerta de atrás.
 
 No, aunque me venga de frente
-La misma mierda de siempre
-No sé si puedo cambiar
-</span>
+la misma mierda de siempre,
+no sé si puedo cambiar.
+</span><span class="solo">
 ( E  A  D  A ) x2
-
+</span><span class="puente">
 D                             A
-Camino al filo, pero tengo un plan, tengo un plan
+Camino al filo, pero tengo un plan, tengo un plan:
     F#m            G#m
-Retirarme haciendo ruido
+retirarme haciendo ruido,
 A                  B                       E
-Tengo decidido escaparme dando un salto mortal
-
-<span class="estribillo">
-No, ni resultar convincente
+tengo decidido escaparme dando un salto mortal.
+</span><span class="solo">
+( )
+</span><span class="estribillo">
+No, ni resultar convincente.
 Soy un voyeur de presente
-Desde la puerta de atrás
+desde la puerta de atrás.
 
 No, aunque me venga de frente
-La misma mierda de siempre
-No sé si puedo cambiar
+la misma mierda de siempre,
+no sé si puedo cambiar.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

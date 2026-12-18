@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Caradura",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "G",
+        "cejilla": "cej4"
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Sidecars",
+            "num": 9,
+            "año": 2008
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,85 +49,79 @@
             </div>
         </div>
         <pre>
-Cej4
-
+<span class="solo">
 Intro: G  C  G  C  G  C  D (x2)
-
-       C          G         C
-Te conocí en un baño de señoras
-         G
-tú no estabas sola
-C       G         D
-y eso no nos importó
-        G          C          G
-quise volar después de tres horas
-        C        G
-en un bar a solas
-          C           D
-fuiste un sol abrasador
-Am         D          G     C       D
-desde entonces fuimos dos cachorros
-
-<span class="estribillo">
-C      G
-Caradura
-C        G     D    C
-Lo eres todo para mí
-       G        D
-lo demás da igual
-C         G
-con tus dudas,
-C         G   D      C
-con tus ganas de sufrir
-      G        D
-siempre quiero más
 </span>
-Aterricé, ¿sabes? ya era hora
+       C        G         C
+Te conocí en un baño de señoras,
+        G
+tú no estabas sola
+C     G           D
+y eso no nos importó.
+
+        G           C            G
+Quise volar después de tres horas
+      C          G
+en un bar a solas
+          C         D
+fuiste un sol abrasador.
+Am         D          G     C       D
+Desde entonces fuimos dos cachorros.
+<span class="estribillo">
+C   G     C       G    D    C
+Caradura, lo eres todo para mí,
+     G       D
+lo demás da igual.
+C       G      C       G     D    C
+Con tus dudas, con tus ganas de sufrir,
+        G      D
+siempre quiero más.
+</span>
+Aterricé, sabes, ya era hora
 entre tanta historia
-de probar algo mejor
-susurraste en mi oído
+de probar algo mejor.
+
+Susurraste en mi oído
 “te quiero aquí ahora,
 voy a darte rock'n'roll”
-
 <span class="estribillo">
-Caradura
-Lo eres todo para mí
-lo demás da igual
-con tus dudas,
-con tus ganas de sufrir
-siempre quiero más
+Caradura, lo eres todo para mí,
+lo demás da igual.
+Con tus dudas, con tus ganas de sufrir,
+siempre quiero más.
 
-Caradura
-Lo eres todo para mí
-lo demás da igual
-con tus dudas,
-con tus ganas de sufrir
+Caradura, lo eres todo para mí,
+lo demás da igual.
+Con tus dudas, con tus ganas de sufrir,
 siempre quiero más
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

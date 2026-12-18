@@ -172,9 +172,10 @@ body {
     top: 0;
     left: -360px;
     /* oculto por defecto */
-    width: 250px;
+    width: 350px;
     height: 100vh;
-    padding: 20px 20px 60px 80px;
+    box-sizing: border-box;
+    padding: 20px 20px 10px 80px;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -182,7 +183,6 @@ body {
     background-color: var(--bg-lateral);
     transition: left 0.3s ease;
     z-index: 1000;
-    /* debajo de los botones */
 }
 
 #secciones-lateral.abierto,
@@ -330,6 +330,7 @@ hr {
     text-decoration: none;
     box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
     transition: all .2s ease;
+    margin-right: 4px;
 }
 
 .youtube-button::before {

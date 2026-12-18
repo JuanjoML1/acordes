@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Tan rápido",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "G",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Cuestión de gravedad",
+            "num": 11,
+            "año": 2018
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,107 +49,109 @@
             </div>
         </div>
         <pre>
+<span class="solo">
 Intro: Em  C#m7b5  D  C#m7b5  //  Em  C#m7b5  C  Em
-
-Em                    C
-Me llevan los demonios
-                       G
-Voy con la lengua fuera
-                Bm       Em
-Escalando los escombros
-                         C
-Lo admito y no me escondo
-                   G
-Se fue la primavera
-                 D     C
-Dando saltos al otoño
-
+</span>
+Em
+Me llevan los demonios,
+C                 G
+voy con la lengua fuera
+                Bm
+escalando los escombros.
+Em
+Lo admito y no me escondo,
+C              G
+se fue la primavera
+                 D
+dando saltos al otoño.
 <span class="estribillo">
-        Bm        Em        C
+C       Bm        Em
 No será fácil desaparecer
-         Bm            Em     G
-Soltando migas por el suelo
-              D           Em             Am
-No habrá un verano de dos mil dieciséis
-                           D
-No soy consciente porque se me fue
+C        Bm           Em
+soltando migas por el suelo.
+G             D           Em
+No habrá un verano de dos mil dieciséis,
+Am                        D
+no soy consciente por qué se me fue
 
     C     G        Bm       Em
-Tan rápido, es que no podía ser
+tan rápido, es que no podía ser
     C     G      D
-Tan mágico, ni siquiera lo intenté
-      C     G      B            Em
-Qué estúpido, creo que me lo busqué
+tan mágico, ni siquiera lo intenté.
+      C     G      B7           Em
+Qué estúpido, creo que me lo busqué.
        A
-Soy el único habitante del planeta
+Soy el único habitante del planeta,
        C         D           Em
-Soy el único que no lo puede ver
-</span>
+soy el único que no lo puede ver
+</span><span class="solo">
 ( Em  C#m7b5  C  Em )
-
-No somos diferentes
-No existen las fronteras
-Y no hay demasiada gente
+</span>
+No somos diferentes,
+no existen las fronteras
+y no hay demasiada gente.
 Yo no me quiero acostumbrar
-A acumular secuelas
-Como pieles de serpiente
-
+a acumular secuelas
+como pieles de serpiente.
 <span class="estribillo">
 No será fácil desaparecer
-Soltando migas por el suelo
-No habrá un verano de dos mil dieciséis
-No soy consciente porque se me fue
+soltando migas por el suelo.
+No habrá un verano de dos mil dieciséis,
+no soy consciente por qué se me fue
 
-Tan rápido, es que no podía ser
-Tan mágico, ni siquiera lo intenté
-Qué estúpido, creo que me lo busqué
-Soy el único habitante del planeta
+tan rápido, es que no podía ser
+tan mágico, ni siquiera lo intenté.
+Qué estúpido, creo que me lo busqué.
+Soy el único habitante del planeta,
        C         D            G
-Soy el único que no lo puede ver
-</span>
+soy el único que no lo puede ver.
+</span><span class="solo">
 ( G  Am  C  G ) x2
-
+</span>
        C                      G
-Soy el único habitante del planeta
+Soy el único habitante del planeta,
        D                     Em
-Soy el único que no lo puede ver
-      C                          G
-Cada vez más flaco yo y tú más veleta
-     Am             D            G
-Cada vez me cuesta más tenerme en pie
-
+soy el único que no lo puede ver.
+     C                           G
+Cada vez más flaco yo y tú más veleta,
+     Am            D              G
+cada vez me cuesta más tenerme en pie.
 <span class="estribillo">
 Tan rápido, es que no podía ser
-Tan mágico, ni siquiera lo intenté
-Qué estúpido, creo que me lo busqué
-Soy el único habitante del planeta
-Soy el único que no lo puede ver
-</span>
+tan mágico, ni siquiera lo intenté.
+Qué estúpido, creo que me lo busqué.
+Soy el único habitante del planeta,
+soy el único que no lo puede ver.
+</span><span class="solo">
 ( Em  C#m7b5  D  C#m7b5  //  Em  C#m7b5  C  Em )
+</span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

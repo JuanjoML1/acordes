@@ -7,20 +7,28 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Fan de ti",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "C",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Cremalleras",
+            "num": 8,
+            "año": 2010
+        },
+        {
+            "autor": "Sidecars",
+            "album": "Contra las cuerdas",
+            "num": 6,
+            "año": 2016
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,60 +55,57 @@
             </div>
         </div>
         <pre>
-           Am                      Dm
+           Am                     Dm
 Soy fan de ti, de tu manera de vestir,
-                          G                 E           Amadd9
+                         G                 E          Amadd9
 de cada gramo de tu maquillaje, soy fan de verte presumir.
            Am                        Dm
 Soy fan de ti, de tus medidas de maniquí,
-                          G               E          Am7add9
-de imaginarte en un escaparate, de que te dejes seducir
-
+                          G               E         Am7add9
+de imaginarte en un escaparate, de que te dejes seducir.
 <span class="estribillo">
-        G                                       F(G)
+      G                                         Fadd9
 No me dejas que dé mi opinión, eso a ti no te importa.
-     G                  E                  Am
+    G                  E                   Am
 Por tantas razones soy fan, no lo puedo evitar.
 
        C             F              C
 Porque sí, porque te pones tan presumida,
-          G                   F       G              C
+          G                 F        G              C
 es que me vas a arruinar la vida, ¿y qué si lo digo yo?
-            Dm              Am            G             Fmaj7
+           Dm             Am              G             Fmaj7
 Siempre me matan las despedidas, tan sólo soy un espectador.
 </span>
            Am                       Dm
 Soy fan de ti, de tus vestidos carmesí,
-                      G                 E7          Am
+                      G                E7           Am
 de tus excesos de equipaje, de que te arregles para mí.
-           Am                         Dm
+           Am                      Dm
 Soy fan de ti de tus maneras de Brigitte
-                   G                E7         Am
+                   G               E7         Am
 Eres un corazón salvaje, es lo que dicen por ahí.
-
 <span class="estribillo">
-       G                                      F(G)
+      G                                         Fadd9
 No me dejas que dé mi opinión, eso a ti no te importa.
-     G                  E                    Am
+    G                  E                   Am
 Por tantas razones soy fan, no lo puedo evitar.
 
        C             F              C
 Porque sí, porque te pones tan presumida,
-           G                 F         G            C
+           G                 F         G              C
 ¿es que me vas a arruinar la vida?, ¿y qué si lo digo yo?
-            Dm              Am               G              F   Fm
+           Dm             Am              G                F   Fm
 Siempre me matan las despedidas, sin desnudarme en tu probador.
-C           Dm               Am            G               F   Fm6
+C           Dm             Am              G             F   Fm6
 Sí, haremos todo lo que me pidas, tan sólo soy un espectador.
-</span>
+</span><span class="solo">
 (  Fmaj7  E7  Am  C  Fmaj7  D9  )
-
-<span class="estribillo">
-       C             F                C
+</span><span class="estribillo">
+       C             F              C
 Porque sí, porque te pones tan presumida,
-          G                 F         G                C
+          G                 F        G              C
 es que me vas a arruinar la vida, ¿y qué si lo digo yo?
-            Dm              Am             G              Fmaj7
+           Dm             Am              G              Fmaj7
 Siempre me matan las despedidas, tan sólo seré un espectador.
 </span>
        C   Fm
@@ -110,29 +115,32 @@ porque sí,
        C   Fm    Cmaj7
 porque sí.
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

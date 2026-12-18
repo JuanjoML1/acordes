@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1" name="viewport" />
+        <title data-md="titulo"></title>
+        <script id="jml-metadata" type="application/json">
+{
+    "metadata_version": 1,
+
+    "titulo": None,
+
+    "musica": {
+        "tono": None,
+        "cejilla": None
+    },
+
+    "origen": {
+        "autor": None,
+        "album": None,
+        "num": None,
+        "año": None
+    },
+
+    "enlaces": {
+        "youtube": None
+    }
+}
+</script>
+        <link rel="stylesheet" href="../../css/colores.css">
+        <link rel="stylesheet" href="../../css/estilo.css">
+        <link rel="stylesheet" href="../../css/estilo-texto.css">
+    </head>
+
+    <body>
+        <div class="cancion-header">
+            <h1 class="titulo" data-md="titulo"></h1>
+            <div class="tono">
+                <span data-md="musica.tono"> </span>
+                <span data-md="musica.cejilla"></span>
+            </div>
+        </div>
+        <div id="main-controls">
+            <button id="back-button" onclick="window.location.href='../../index.html'">← Volver</button>
+            <div id="controls-container">
+                <button onclick="bajarTono()">−</button>
+                <button onclick="subirTono()">+</button>
+                <button onclick="resetTono()">Reset</button>
+                <button onclick="toggleCifrado()">Do → C</button>
+            </div>
+        </div>
+        <pre>
+Dm                          F
+Porque a veces se cruzan dos ríos
+Bb             C           Dm
+En las noches de diciembre.
+                             F
+Porque no sé de dónde has salido,
+Bb         C            Dm
+Toda una vida sin verte;
+C                Bb   C
+Pide cena para dos.
+
+Dm                           F
+Fui a donde se envían los desvíos
+Bb         C            Dm
+Decidido a probar suerte.
+                              F
+Porque cuando se juntan dos ríos
+Bb             C          Dm
+Se hace fuerte la corriente;
+        C               Bb    C
+Te vas, hasta luego, y yo...
+
+F
+Vivo y por eso
+ C
+Me tumbo en las piedras
+   Dm                   Bb
+ Mirándote hasta el mediodía,
+                  F
+Si me acompañas no tengo
+
+(Por eso)
+Dm
+Ni hambre, ni frío,
+    A             Bb
+Ni miedo, ni sueño.
+
+Diré por eso
+F
+Tumbada en la hierba
+ C                       Dm
+Mirándome hasta el medio día
+ Bb                   F
+No tengas si estoy contigo
+                   Dm
+No ni hambre, ni frío
+    C        Dm
+Ni miedo, ni sueño
+
+F                    C
+Kántamelade que el camino
+             Dm
+Pasa por torre,
+Dm            F
+La de que en el salón
+C                Dm
+Había velas para ver,
+                 F
+Kantamélade lira
+                     C
+Kántamelade tal vez
+Dm              F
+Kántamelade pasión
+       C              Bb
+Que estuve bailando ayer
+C                     F
+Yendo hacia tu habitación.
+
+(ESTRIBILLO)
+
+Kántamelade que el camino
+Paso por Londres,
+Kántameladel pescador,
+Galileo galibé.
+Kánta la de las minas
+Duermo viendo la nieve
+Kántamelade pasión
+Que estuve bailando ayer
+Debajo del edredón.
+
+(ESTRIBILLO)
+</pre>
+
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción"
+                class="youtube-button"
+                data-md="tipo"
+                data-md-href="url"
+                target="_blank"
+                title="Escuchar esta canción">
+            </a>
+        </div>
+        <table class="cancion-info">
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+    <script src="../../js/acordes.js"></script>
+    <script src="../../js/transponer.js"></script>
+    <script src="../../js/cambiar_tema.js"></script>
+    <script src="../../js/metadata.js"></script>
+
+</html>

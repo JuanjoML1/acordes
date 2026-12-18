@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Galaxia",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "G",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Ruido de fondo",
+            "num": 3,
+            "año": 2020
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,109 +49,104 @@
             </div>
         </div>
         <pre>
+<span class="solo">
 Intro: G  D  Am  C  D  //  G  D  C  Em
-
-Em             C        G
-Me perdí la salida del sol
-Em                C      G
-Se coló en tu ventana abierta
-Em                 C       G
+</span>
+Em            C        G
+Me perdí la salida del sol,
+Em               C     G
+se coló en tu ventana abierta.
+Em                C       G
 Mi ciudad nuestro despertador
- D
-Ruge mientras se despereza
+D
+ruge mientras se despereza.
 
-Arde el mundo y nos falta valor
-Seguirá hasta saldar la cuenta
+Arde el mundo y nos falta valor,
+seguirá hasta saldar la cuenta.
 Hoy Madrid corre a contrarreloj
-Pero a mí no me quedan fuerzas
-
+pero a mí no me quedan fuerzas.
 <span class="estribillo">
 C              Cm
-Quédate y sellaré la puerta
- G                        E
-Deja que arda el contestador
+Quédate y sellaré la puerta,
+G                        E
+deja que arda el contestador.
 Am
-Júrame que no hay ciencia cierta
-C                 D
-Solo ciencia ficción
+Júrame que no hay ciencia cierta,
+C              D
+sólo ciencia ficción.
 
-           G                 D
-Deja todo así, páranos los pies
-               Am
-Miénteme a la cara
-                  C
-Y dime que no es nada
-   D         G                 D
-Apiádate de mí o invítame a salir
-                  Am
-Pon rumbo a la galaxia
-         Em       D               C        Em
-Que te espero a diez planetas de aquí, de aquí
-</span>
+           G               D
+Deja todo así, páranos los pies,
+              Am                    C
+miénteme a la cara y dime que no es nada.
+ D          G                 D
+Apiádate de mí o invítame a salir,
+                 Am
+pon rumbo a la galaxia
+         Em             D         C        Em
+que te espero a diez planetas de aquí, de aquí.
+</span><span class="solo">
 ( G  D  Am  C )
-
-Hemos vuelto a perder al control
-No me atrevo a asomarme ahí fuera
-Quiero huir en cualquier dirección
-Y salir dando volteretas
-
-<span class="estribillo">
-Empujados por la misma inercia
-Yonquis de la misma canción
-Júrame que no hay ciencia cierta
-Solo ciencia ficción
-
-Deja todo así, páranos los pies
-Miénteme a la cara
-Y dime que no es nada
-Apiádate de mí o invítame a salir
-Pon rumbo a la galaxia
-Que te espero a diez planetas de aquí
 </span>
-( G  D  Am  C  D  //  G  D  C )
-
+Hemos vuelto a perder al control,
+no me atrevo a asomarme ahí fuera.
+Quiero huir en cualquier dirección
+y salir dando volteretas.
 <span class="estribillo">
-                 G                  D
-Llévame hasta allí, márcame en la piel
-            Am
-Solo una palabra,
-           C
-haz abracadabra
+Empujados por la misma inercia,
+yonquis de la misma canción.
+Júrame que no hay ciencia cierta,
+sólo ciencia ficción.
 
-Y deja todo así, páranos los pies
-Miénteme a la cara
-Y dime que no es nada
-Apiádate de mí o invítame a salir
-Pon rumbo a la galaxia
+Deja todo así, páranos los pies,
+miénteme a la cara y dime que no es nada.
+Apiádate de mí o invítame a salir,
+pon rumbo a la galaxia
+que te espero a diez planetas de aquí.
+</span><span class="solo">
+( G  D  Am  C  D  //  G  D  C )
+</span><span class="estribillo">
+               G                  D
+Llévame hasta allí, márcame en la piel
+           Am               C
+sólo una palabra, haz abracadabra.
+
+Y deja todo así, páranos los pies,
+miénteme a la cara y dime que no es nada.
+Apiádate de mí o invítame a salir,
+pon rumbo a la galaxia
          Cm                       G   Cm  G
-Que te espero a diez planetas de aquí,
+que te espero a diez planetas de aquí,
      Cm                       G  Cm  F  G
-Te espero a diez planetas de aquí
+te espero a diez planetas de aquí.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

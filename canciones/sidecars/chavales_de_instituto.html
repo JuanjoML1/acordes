@@ -7,20 +7,28 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Chavales de instituto",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "G",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Cremalleras",
+            "num": 2,
+            "año": 2010
+        },
+        {
+            "autor": "Sidecars",
+            "album": "Contra las cuerdas",
+            "num": 12,
+            "año": 2016
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,82 +55,83 @@
             </div>
         </div>
         <pre>
+<span class="solo">
 Intro: G  G6
-
-<span class="estribillo">
-   G                C           D              C              D  G
-Cada vez que dudas un minuto, parecemos dos chavales de instituto
+</span><span class="estribillo">
+     G                  C    D                C             D    G
+Cada vez que dudas un minuto parecemos dos chavales de instituto.
 </span>
-G                                              D
+G                                               D
 Quiero invitarte a salir, cenaremos en un sitio caro,
                                                      G
-Luego puedo hacerte reír, llevarte al cine y meterte mano
-G                                                   D
+luego puedo hacerte reír, llevarte al cine y meterte mano.
+G                                            D
 Sabes, somos tal para cual, enemigos de los errores,
-C                     G       D             Em7
-Qué fácil te pueden liar y agitar los corazones,
-C               G           D              G
-Qué fácil pueden liar y agitar los corazones.
-
+C                     G       D           Em7
+qué fácil te pueden liar y agitar los corazones,
+C                  G       D           G
+qué fácil pueden liar y agitar los corazones.
 <span class="estribillo">
-C            D       G        C        Em7      D
+C        D          G         C        Em7      D
 Voy a llevarte a mi casa hoy, sé que mereces la pena,
 C         Em7          Am  G    D
-Después camino de la habitación hazme cumplir la condena.
+después camino de la habitación hazme cumplir la condena.
 
-   G                C           D              C              D  G
-Cada vez que dudas un minuto, parecemos dos chavales de instituto
-                    Em     Am                 C       D
+     G                  C    D                C             D  G
+Cada vez que dudas un minuto parecemos dos chavales de instituto.
+                    Em     Am              C          D
 Me derrito por tu espalda, voy bien, nena, quítate la falda.
 </span>
-Quiero invitarte a salir, sin rodeos te lo digo claro,
-Quiero que me hagas reír, tomarte el pelo y tirarme al barro
+Quiero invitarte a salir, sin rodeos, te lo digo claro,
+quiero que me hagas reír, tomarte el pelo y tirarme al barro.
 Ey, nena, eres mi mitad, y mi as de corazones,
-Un caballito de mar, de mi barco los motores,
-Un tequila con sal que me pisa los talones.
-
+un caballito de mar, de mi barco los motores,
+un tequila con sal que me pisa los talones.
 <span class="estribillo">
-   G                C           D              C              D  G
-Cada vez que dudas un minuto, parecemos dos chavales de instituto
-                   Em     A               C          D     G
-Me derrito por tu espalda, voy bien, nena quítate la falda.
-   G                C           D              C              D  G
-Cada vez que dudas un minuto, parecemos dos chavales de instituto
-                   Em     A          C          D     G
+     G                  C    D                C             D  G
+Cada vez que dudas un minuto parecemos dos chavales de instituto.
+                    Em     A               C          D
+Me derrito por tu espalda, voy bien, nena, quítate la falda.
+
+     G                  C    D                C             D  G
+Cada vez que dudas un minuto parecemos dos chavales de instituto.
+                    Em     A         C          D    G
 Me derrito por tu espalda, voy bien, déjalo que arda.
-</span>
+</span><span class="solo">
 B - C - G - D - E - C - G
-
-<span class="estribillo">
-   G                C           D              C              D  G
-Cada vez que dudas un minuto, parecemos dos chavales de instituto
-                   Em     A               C          D     G
-Me derrito por tu espalda, voy bien, nena quítate la falda.
+</span><span class="estribillo">
+     G                  C    D                C             D  G
+Cada vez que dudas un minuto parecemos dos chavales de instituto.
+                    Em     A               C          D     G
+Me derrito por tu espalda, voy bien, nena, quítate la falda.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

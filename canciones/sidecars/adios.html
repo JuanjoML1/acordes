@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Adiós",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "D",
+        "cejilla": "cej3"
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Sidecars",
+            "num": 4,
+            "año": 2008
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,64 +49,64 @@
             </div>
         </div>
         <pre>
-Cej3
-
+<span class="solo">
 Intro: D  C  G  D (x2)
-
-D              G                    D               A
-Y así fue, una noche como todas las demás decidiste irte
-D               G                    D                       A
-no importó siempre fuiste fiel a la insatisfacción no estaba triste
-  D                     A
-sepulté tus maneras de aprendiz
+</span>
+D              G                      D             A
+Y así fue, una noche como todas las demás decidiste irte,
+D                  G                         D                A
+no importó siempre fuiste fiel a la insatisfacción, no estaba triste.
+     D                      A
+Sepulté tus maneras de aprendiz,
          D      G D/F# C            A
-te sobra tiempo para huir lejos de aquí
-
+te sobra tiempo para huir lejos de aquí.
 <span class="estribillo">
-       C            G             D
-Nunca supiste aprovechar lo que tenías
-       C            G             D
-ahora da igual ya lo demás son tonterías
+        C           G             D
+Nunca supiste aprovechar lo que tenías,
+          C            G            D
+ahora da igual ya lo demás son tonterías,
     G               D/F#          Em
 reciclé nuestra tristeza en mi alegría
-   G                            A
-y si alguien lo hizo bien ese fui yo
+  G                               A
+y si alguien lo hizo bien ese fui yo.
 </span>
-Cambió el color lo que antes era blanco, ahora es marrón, qué mal lo hiciste
-no es por dolor aún me quedan compañeras de dolor, no hay que rendirse
-Todo murió tu historia acaba aquí
-te sobra tiempo para huir lejos de aquí
-
+Cambió el color lo que antes era blanco, ahora es marrón, qué mal lo hiciste.
+No es por dolor, aún me quedan compañeras de dolor, no hay que rendirse.
+Todo murió, tu historia acaba aquí,
+te sobra tiempo para huir lejos de aquí.
 <span class="estribillo">
-Nunca supiste aprovechar lo que tenías
-ahora da igual ya lo demás son tonterías
+Nunca supiste aprovechar lo que tenías,
+ahora da igual ya lo demás son tonterías,
 reciclé nuestra tristeza en mi alegría
-y si alguien lo hizo bien ese fui yo  (x2)
+y si alguien lo hizo bien ese fui yo. (bis)
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

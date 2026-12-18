@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Golpe de suerte",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "F",
+        "cejilla": "cej1"
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Ruido de fondo",
+            "num": 6,
+            "año": 2020
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,107 +49,108 @@
             </div>
         </div>
         <pre>
-Cej1
-
+<span class="solo">
 Intro: ( Bb  F  C  Dm  //  Bb  F  C ) x2
-
+</span>
 Bb   F        C             Dm        Bb F    C
 Otra vez, prendido ante una hoja de papel que saca los dientes.
 Bb    F        C           Dm           Bb  F  C
 Puede ser, que no me quede nada que ofrecer, y soy tan consciente:
 Bb     F               Dm
-Fue un golpe de suerte
-               C           G
-Y no está en mi naturaleza
-          Bb               C
-No sé si puedo soportarlo más
-
+Fue un golpe de suerte,
+             C             G
+y no está en mi naturaleza,
+         Bb               C
+no sé si puedo soportarlo más.
 <span class="estribillo">
-           Dm
+   Dm
 Se me ha acabado el hilo
-         Bb                   F     C
-y ahora mismo no me siento capaz, verás
-    Dm
+        Bb                   F      C
+y ahora mismo no me siento capaz, verás.
+   Dm
 Lo tengo merecido,
-       Bb                    C
-me he dado por vencido al final
+      Bb                    C
+me he dado por vencido al final.
 
-  F Am      Dm7       C          Bb
-Será que un día se cansó de brillar
-   A                     Dm C
-O acaso lo he forzado de más
-     Bb     F     Gm
-Me quedan cien motivos
-      C               Bb
-Y apenas nada que contar
-</span>
+  F Am      Dm7       C        Bb
+Será que un día se cansó de brillar,
+   A                     Dm  C
+o acaso lo he forzado de más,
+   Bb     F      Gm
+me quedan cien motivos
+   C                 Bb
+y apenas nada que contar.
+</span><span class="solo">
 ( Bb  F  C  Dm  //  Bb  F  C )
-
-Mírame, y dime cómo lo hice sin saber, así, de repente
-Debe ser que tengo demasiado que perder, me nubla la mente
-Me hiere de muerte
-Y escucho ruido en mi cabeza
-Pero no puedo soportarlo más
-
+</span>
+Mírame, y dime cómo lo hice sin saber, así, de repente.
+Debe ser que tengo demasiado que perder, me nubla la mente,
+me hiere de muerte
+y escucho ruido en mi cabeza
+pero no puedo soportarlo más.
 <span class="estribillo">
 Se me ha acabado el hilo
-y ahora mismo no me siento capaz, verás
+y ahora mismo no me siento capaz, verás.
 Lo tengo merecido,
-me he dado por vencido al final
+me he dado por vencido al final.
 
-  F C       Dm        C          Bb
-Será que un día se cansó de brillar
-    A                     Dm C
-O acaso lo he forzado de más
-     Bb     F     Gm
-Me aterra estar dormido
-    C               F  C
-Y no consigo despertar
-    Dm           C         Bb
-La vida se aburrió de esperar
-    A                    Dm  C
-Mi mundo ya no quiere girar
-     Bb    F      Gm
-Me quedan cien motivos
-      C              Bb
-Y apenas nada que contar
-</span>
+  F C       Dm        C        Bb
+Será que un día se cansó de brillar,
+   A                     Dm  C
+o acaso lo he forzado de más,
+    Bb      F      Gm
+me aterra estar dormido
+  C          F     C
+y no consigo despertar.
+   Dm         C           Bb
+La vida se aburrió de esperar,
+   A                    Dm  C
+mi mundo ya no quiere girar,
+   Bb     F      Gm
+me quedan cien motivos
+   C                 Bb
+y apenas nada que contar.
+</span><span class="solo">
 ( F  Dm  A7  Gm  //  F  Bb  Bbm )
-
-  F C       Dm        C          Bb
-Será que un día se cansó de brillar
-    A                     Dm C
-O acaso lo he forzado de más
-     Bb     F     Gm
-Me quedan cien motivos
-      C               Bb
-Y apenas nada que contar
-
+</span>
+  F C       Dm        C        Bb
+Será que un día se cansó de brillar,
+   A                     Dm  C
+o acaso lo he forzado de más,
+   Bb     F      Gm
+me quedan cien motivos
+   C                 Bb
+y apenas nada que contar.
+<span class="solo">
 ( Bb  F  C  Dm  //  Bb  F  C ) x2
+</span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

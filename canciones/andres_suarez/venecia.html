@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1" name="viewport" />
+        <title data-md="titulo"></title>
+        <script id="jml-metadata" type="application/json">
+{
+    "metadata_version": 2,
+    "titulo": "Venecia",
+    "musica": {
+        "tono": "G",
+        "cejilla": ""
+    },
+    "origen": [
+        {
+            "autor": "Andrés Suárez, Ainoa Buitrago",
+            "album": "Singles",
+            "num": null,
+            "año": null
+        }
+    ],
+    "enlaces": {
+        "youtube": []
+    }
+}
+</script>
+        <link href="../../css/colores.css" rel="stylesheet" />
+        <link href="../../css/estilo.css" rel="stylesheet" />
+        <link href="../../css/estilo-texto.css" rel="stylesheet" />
+    </head>
+
+    <body>
+        <div class="cancion-header">
+            <h1 class="titulo" data-md="titulo"></h1>
+            <div class="tono">
+                <span data-md="musica.tono"> </span>
+                <span data-md="musica.cejilla"></span>
+            </div>
+        </div>
+        <div id="main-controls">
+            <button id="back-button" onclick="window.location.href='../../index.html'">← Volver</button>
+            <div id="controls-container">
+                <button onclick="bajarTono()">−</button>
+                <button onclick="subirTono()">+</button>
+                <button onclick="resetTono()">Reset</button>
+                <button onclick="toggleCifrado()">Do → C</button>
+            </div>
+        </div>
+        <pre>
+<span class="solo">
+Intro: G  A  D  G  A  C
+</span>
+G                           D
+Sé que nunca tuve la menor idea
+        Em
+De encontrar palabras para distinguir
+             C                               D
+Entre la soledad que hay en mi pecho y las mareas
+             C                       D
+Entre los balcones que cayeron sobre mí
+
+Estuve tanto tiempo cosiendo razones
+Estuve tantas noches loca por vivir
+Que ahora en mi pecho solo bailan tus canciones
+Que sé que es turbia tu manera de sentir
+<span class="estribillo">
+          G                        D
+Y ahora estás en la barra de aquel bar
+               Em                        D
+Sopesando las ideas que te hicieron desertar
+                  C                G
+Un cielo gris sin ti, un túnel a París
+                 C                           D
+Venecia está sin agua y caen sus gotas sobre mí
+
+Y ahora estás en la barra de aquel bar
+Sopesando las ideas que me hicieron desertar
+De esta vida sin ti, de esa vida contigo
+De todos los terrenos que se hicieron precipicios
+</span><span class="solo">
+( G  D  Em  C  D  C  D )
+</span>
+Que suerte fue la mía al creer que los consejos
+servían para algo más que renovar
+sonrisas en la cara de alguien que se encuentra dentro
+de un pozo que no sabe ni cómo llegó a acabar
+
+Supongo que hay momentos en los que falta el aliento
+Y rezas a la vida para poder soportar
+Que el pánico te hunda las mejillas hacia dentro
+Que el miedo se consuma a la par que tu mitad
+<span class="estribillo">
+Y ahora estás en la barra de aquel bar
+Sopesando las ideas que te hicieron desertar
+Un cielo gris sin ti, un túnel a París
+Venecia está sin agua y caen sus gotas sobre mí
+
+Y ahora estás en la barra de aquel bar
+Sopesando las ideas que me hicieron desertar
+De esta vida sin ti, de esa vida contigo
+De todos los terrenos que se hicieron precipicios
+
+          G                        D
+Y ahora estás en la barra de aquel bar
+               Em                        D
+Sopesando las ideas que te hicieron desertar
+                  C                Bm
+Un cielo gris sin ti, un túnel a París
+                 Em
+Venecia está sin agua y caen sus gotas sobre mí
+</span><span class="solo">
+( C  Bm  Em ) x2
+</span>
+G            C         G
+Sé que nunca tuve la menor idea
+</pre>
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
+            </a>
+        </div>
+        <table class="cancion-info">
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+    <script src="../../js/transponer.js"></script>
+    <script src="../../js/cambiar_tema.js"></script>
+    <script src="../../js/metadata.js"></script>
+</html>

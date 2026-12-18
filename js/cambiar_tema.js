@@ -1,9 +1,54 @@
+// =====================================================
 // cambiar_tema.js
+// Gestión del tema y visibilidad de acordes
+// Requiere acordes.js cargado previamente
+// =====================================================
+
+/* =====================================================
+   0. PREFERENCIAS PROPIAS DE CADA SITIO
+   =====================================================
+   Los dos cancioneros se publican en el mismo dominio
+   (juanjoml1.github.io/acordes y juanjoml1.github.io/cantoralNSB) y por
+   tanto comparten localStorage. Para que el tema o los acordes de uno no
+   cambien el otro, cada clave lleva la carpeta raíz del sitio, que se
+   deduce de la dirección de la página (sirve igual en index, en
+   crear_hoja.html o dentro de canciones/...). */
+
+const RAIZ_SITIO = location.pathname
+    .replace(/\/canciones\/.*$/, "/")
+    .replace(/[^/]*$/, "");
+
+function clavePreferencia(nombre) {
+    return nombre + "@" + RAIZ_SITIO;
+}
+
+function leerPreferencia(nombre) {
+    try {
+        const propia = localStorage.getItem(clavePreferencia(nombre));
+        // Compatibilidad: si aún no hay valor propio, se usa el antiguo compartido
+        return propia !== null ? propia : localStorage.getItem(nombre);
+    } catch (e) {
+        return null;
+    }
+}
+
+function guardarPreferencia(nombre, valor) {
+    try {
+        localStorage.setItem(clavePreferencia(nombre), valor);
+    } catch (e) {
+        /* Sin localStorage, no persiste */
+    }
+}
+
+/* =====================================================
+   1. CAMBIAR TEMA CLARO / OSCURO
+   ===================================================== */
 document.addEventListener("DOMContentLoaded", () => {
-    // El tema se aplica SIEMPRE (index y canciones),
-    // aunque la página no tenga botón #btn-theme.
-    const savedTheme = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    // El tema se aplica siempre (index y canciones), aunque la página no tenga botón #btn-theme.
+    const savedTheme = leerPreferencia("theme");
+    const prefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+    ).matches;
 
     if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
         document.body.classList.add("dark");
@@ -15,84 +60,74 @@ document.addEventListener("DOMContentLoaded", () => {
     const toggleBtn = document.getElementById("btn-theme");
     if (!toggleBtn) return;
 
-    // Función para actualizar el icono
+    // Actualizar icono
     function updateIcon() {
-        toggleBtn.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+        toggleBtn.textContent =
+            document.body.classList.contains("dark")
+                ? "☀️"
+                : "🌙";
     }
 
-    // Inicializamos el icono al cargar
+    // Inicializar icono
     updateIcon();
 
-    // Cambiar tema al pulsar el botón
+    // Cambiar tema al pulsar
     toggleBtn.addEventListener("click", () => {
-        document.body.classList.toggle("dark");       // Alterna la clase dark
-        const current = document.body.classList.contains("dark") ? "dark" : "light";
-        localStorage.setItem("theme", current);       // Guarda la elección
-        updateIcon();                                 // Actualiza el icono
+        document.body.classList.toggle("dark");
+        const current = document.body.classList.contains("dark")
+            ? "dark"
+            : "light";
+        guardarPreferencia("theme", current);
+        updateIcon();
     });
 });
 
-// =====================================================
-// Mostrar / ocultar acordes (preferencia global)
-// - El botón #btn-acordes solo existe en index.html.
-// - Las canciones no se tocan: ya cargan este mismo
-//   fichero (../../js/cambiar_tema.js), así que al abrir
-//   una canción se lee localStorage y se ocultan las
-//   líneas que son solo acordes.
-// - Por defecto modo gente (ocultos). El músico lo activa
-//   una vez en el índice y queda guardado.
-// - Detección duplicada a propósito de transponer.js.
-//   No se modifica transponer.js.
-// =====================================================
+/* =====================================================
+   2. MOSTRAR / OCULTAR ACORDES
+   ===================================================== */
+
+// El botón #btn-acordes solo existe en index.html
+// Las canciones leen la preferencia de localStorage y ocultan las líneas que contienen exclusivamente acordes.
+// Por defecto: acordes ocultos (modo gente).
+// La detección se realiza mediante isChordLine() definida en acordes.js.
+
 document.addEventListener("DOMContentLoaded", () => {
-    const KEY = "mostrarAcordes"; // "1" = ver acordes, "0"/ausente = ocultar
+    const KEY = "mostrarAcordes";
     const btnAcordes = document.getElementById("btn-acordes");
 
+    /* Obtener preferencia */
     function getMostrarAcordes() {
-        try {
-            return localStorage.getItem(KEY) === "1";
-        } catch (e) {
-            return false;
-        }
+        return leerPreferencia(KEY) === "1";
     }
 
+    /* Actualizar botón */
     function updateAcordesBtn() {
         if (!btnAcordes) return;
         const mostrar = getMostrarAcordes();
         btnAcordes.textContent = "🎸";
         btnAcordes.style.opacity = mostrar ? "1" : "0.4";
-        btnAcordes.style.filter = mostrar ? "none" : "grayscale(100%)";
+        btnAcordes.style.filter = mostrar
+            ? "none"
+            : "grayscale(100%)";
         btnAcordes.title = mostrar
             ? "Ocultar acordes (modo gente)"
             : "Mostrar acordes (modo músico)";
-        btnAcordes.setAttribute("aria-pressed", mostrar ? "true" : "false");
+        btnAcordes.setAttribute(
+            "aria-pressed",
+            mostrar ? "true" : "false"
+        );
     }
 
-    // Misma expresión que transponer.js (copia intencional, no tocar transponer.js)
-    const CHORD_RE_ACORDES =
-        /(Do#|Re#|Fa#|Sol#|La#|Reb|Mib|Solb|Lab|Sib|Do|Re|Mi|Fa|Sol|La|Si|C#|D#|F#|G#|A#|Db|Eb|Gb|Ab|Bb|C|D|E|F|G|A|B)(m|maj7|7|sus4|sus2|º7|º|\+|m7b5)?/g;
-
-    function esLineaAcordes(linea) {
-        const resto = linea
-            .replace(CHORD_RE_ACORDES, "")
-            .replace(/[()\[\]]/g, "")
-            .replace(/\s+/g, "");
-        // Ojo: las líneas con tags (<span...>) no dan "" y se conservan,
-        // igual que hace el transpositor. Solo se quitan líneas puras de acordes.
-        return resto.length === 0;
-    }
-
+    /* Ocultar líneas de acordes */
     function ocultarAcordesEnPres() {
-        document.querySelectorAll("pre").forEach((pre) => {
+        document.querySelectorAll("pre").forEach(pre => {
             const html = pre.innerHTML;
             const lineas = html.split("\n");
-
-            const filtradas = lineas.filter((linea) => {
-                // Conservar líneas vacías o que solo contienen espacios.
+            const filtradas = lineas.filter(linea => {
+                // Conservar líneas vacías o con espacios.
                 if (linea.trim() === "") return true;
-
-                // Eliminar únicamente las líneas de acordes.
-                return !esLineaAcordes(linea);
+                // Utilizar el detector común de acordes.
+                return !isChordLine(linea);
             });
 
             if (filtradas.length !== lineas.length) {
@@ -101,28 +136,50 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // 1) Si estamos en index, el botón solo guarda la preferencia.
+    /* =================================================
+       3. BOTÓN DE VISIBILIDAD EN EL ÍNDICE
+       ================================================= */
+
     if (btnAcordes) {
         updateAcordesBtn();
         btnAcordes.addEventListener("click", () => {
             const nuevo = !getMostrarAcordes();
-            try {
-                localStorage.setItem(KEY, nuevo ? "1" : "0");
-            } catch (e) { /* sin localStorage, no persiste */ }
+            guardarPreferencia(KEY, nuevo ? "1" : "0");
             updateAcordesBtn();
         });
     }
 
-    // 2) Si estamos en una canción (hay <pre>) y toca ocultar, ocultar ahora.
-    if (document.querySelector("pre") && !getMostrarAcordes()) {
+    /* =================================================
+       4. APLICAR PREFERENCIA EN CANCIONES
+       ================================================= */
+
+    // Clase en <body> para que el CSS sepa si se ven los acordes
+    document.body.classList.toggle("con-acordes", getMostrarAcordes());
+
+    if (
+        document.querySelector("pre") &&
+        !getMostrarAcordes()
+    ) {
         ocultarAcordesEnPres();
     }
 
-    // 3) Reaplicar el ocultado tras transponer/cambiar cifrado/reset,
-    // sin modificar transponer.js: envolvemos las funciones globales.
-    ["subirTono", "bajarTono", "resetTono", "toggleCifrado"].forEach((nombre) => {
+    /* =================================================
+       5. REAPLICAR TRAS TRANSPONER
+       ================================================= */
+
+    // Envolvemos las funciones globales para volver a ocultar las líneas de acordes después de ejecutarlas.
+
+    [
+        "subirTono",
+        "bajarTono",
+        "resetTono",
+        "toggleCifrado"
+    ].forEach(nombre => {
         const original = window[nombre];
-        if (typeof original === "function" && !original._conAcordesEnvuelto) {
+        if (
+            typeof original === "function" &&
+            !original._conAcordesEnvuelto
+        ) {
             const envuelta = function () {
                 const r = original.apply(this, arguments);
                 if (!getMostrarAcordes()) {
@@ -134,4 +191,4 @@ document.addEventListener("DOMContentLoaded", () => {
             window[nombre] = envuelta;
         }
     });
-});
+});

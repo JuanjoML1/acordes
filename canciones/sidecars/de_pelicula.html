@@ -7,20 +7,28 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "De película",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "G",
+        "cejilla": "cej2"
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Fuego cruzado",
+            "num": 6,
+            "año": 2014
+        },
+        {
+            "autor": "Sidecars",
+            "album": "Contra las cuerdas",
+            "num": 4,
+            "año": 2016
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,108 +55,106 @@
             </div>
         </div>
         <pre>
-Cej2
-
+<span class="solo">
 Intro: G  C  D  G-Dsus4/F#-Em  Am  C  G
-
-D             Em
+</span>
+D            Em
 Llegabas a mitad de noche,
-C                G
-las luces de la sala encendidas
-D            Em      D          C
+C               G
+las luces de la sala encendidas.
+D           Em      D       C
 Salimos a pedir prestado un coche
-                   G
-y arrasar la Gran Vía
+                  G
+y arrasar la Gran Vía.
 
-D             G
+D           G
 Queríamos seguir al trote
-B7            Em
-y se hizo de día
+B7           Em
+y se hizo de día.
 Am
 Pretextos para que un secreto a voces
-Em7    C      D
-te dé por vencida
-
+Em7    C     D
+te dé por vencida.
 <span class="estribillo">
   C         D           G
 Tuvimos una noche ridícula,
      D              C
 me besó de película
-      D              Em     D
-Y todavía me sabe la boca
+      D              Em   D
+y todavía me sabe la boca.
 
   C          D            G  D/F#
 Salimos, apunté su matrícula,
     Em       Em7 C
-apretó la mandíbula
+apretó la mandíbula,
         D          G
-Se derretía gota a gota
-</span>
+se derretía gota a gota.
+</span><span class="solo">
 (  G  C  Am  G  )
-
+</span>
 Cansado de no entrar al trapo,
-dejé de ser un bala perdida
+dejé de ser un bala perdida.
 Pasamos para confirmar el trato
-en medio de la cocina
+en medio de la cocina.
 
 Duramos hasta siete asaltos
-y no se rendía
-Corriendo sin quitarnos los zapatos
-chupó mi energía
-
+y no se rendía,
+corriendo sin quitarnos los zapatos
+chupó mi energía.
 <span class="estribillo">
 Tuvimos una noche ridícula,
 me besó de película
-Y todavía me sabe la boca
+y todavía me sabe la boca.
 
 Salimos, apunté su matrícula,
-apretó la mandíbula
-Se derretía gota a gota
-</span>
-C                     G  C                     Em  D
-Nanananananana nanana    Nanananananana nanana
-
-<span class="estribillo">
+apretó la mandíbula,
+se derretía gota a gota.
+</span><span class="solo">
+C  G  C  Em  D
+</span><span class="estribillo">
 Tuvimos una noche ridícula,
 me besó de película
-Y todavía me sabe la boca
+y todavía me sabe la boca.
 
 Salimos, apunté su matrícula,
     F            C
-apretó la mandíbula
-Se derretía gota a gota
+apretó la mandíbula,
+se derretía gota a gota.
 </span>
-          D            Em
+        D             Em
 Toda su fuerza por mi boca
-       C          G
-Se perdía gota a gota  (x3)
-
-C                    G
-Nanananananana nanana
+      C          G
+se perdía gota a gota. (x3)
+<span class="solo">
+C  G
+</span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

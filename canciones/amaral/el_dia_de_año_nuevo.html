@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1" name="viewport" />
+        <title data-md="titulo"></title>
+        <script id="jml-metadata" type="application/json">
+{
+    "metadata_version": 2,
+    "titulo": "El día de año nuevo",
+    "musica": {
+        "tono": "G",
+        "cejilla": ""
+    },
+    "origen": [
+        {
+            "autor": "Amaral",
+            "album": "Una pequeña parte del mundo",
+            "num": 9,
+            "año": 2000
+        }
+    ],
+    "enlaces": {
+        "youtube": []
+    }
+}
+</script>
+        <link href="../../css/colores.css" rel="stylesheet" />
+        <link href="../../css/estilo.css" rel="stylesheet" />
+        <link href="../../css/estilo-texto.css" rel="stylesheet" />
+    </head>
+
+    <body>
+        <div class="cancion-header">
+            <h1 class="titulo" data-md="titulo"></h1>
+            <div class="tono">
+                <span data-md="musica.tono"> </span>
+                <span data-md="musica.cejilla"></span>
+            </div>
+        </div>
+        <div id="main-controls">
+            <button id="back-button" onclick="window.location.href='../../index.html'">← Volver</button>
+            <div id="controls-container">
+                <button onclick="bajarTono()">−</button>
+                <button onclick="subirTono()">+</button>
+                <button onclick="resetTono()">Reset</button>
+                <button onclick="toggleCifrado()">Do → C</button>
+            </div>
+        </div>
+        <pre>
+<span class="solo">
+Intro:    Em  D                Em  Am  D  G
+          Em  D                Em  Am  D  Em
+</span>
+Em        Am             D                G
+  No es otra nueva historia de una canción de amor
+Em        Am         D                  G         D
+  es la pequeña cosa que hace cambiar la vida en un momento
+Em        Am             D                  G
+  se vieron frente a frente en medio de una calle del centro,
+Em      Am                D
+  fue una mirada intensa, era un regalo, era un flechazo, el día de año nuevo.
+<span class="estribillo">
+G      D          C          D
+  Confundido como un niño
+G        D          C          D
+  ha encontrado un amigo
+Em      D       C
+  Caen estrellas para celebrar
+Am           Em        C-D
+  el día de año nuevo.
+</span>
+No es un cuento de hadas, porque nadie sabe cómo acaba
+Se tienen el uno al otro, solos en un solo corazón
+Hoy ha pasado un año, celebran su aniversario.
+Hoy vuelven a empezar, comienza un año nuevo.
+<span class="estribillo">
+Confundido como un niño
+ha encontrado un amigo
+Caen estrellas para celebrar
+Am            D
+el día de año nuevo.
+
+No volverá la soledad,
+porque ha encontrado un amigo de verdad
+Caen estrellas, todo vuelve a brillar
+Am           Em        C-D
+El día de año nuevo.
+</span><span class="solo">
+G  D  C  D  (x2)
+G  D  (x2)
+</span>
+D
+Era un regalo, era un flechazo, el día de año nuevo
+<span class="estribillo">
+Confundido como un niño
+ha encontrado un amigo
+Caen estrellas para celebrar
+Am            D
+el día de año nuevo.
+
+No volverá la soledad,
+porque ha encontrado un amigo de verdad
+Caen estrellas, todo vuelve a brillar
+Am           Em    C-D             G
+El día de año nuevo, el día de año nuevo.
+</span>
+</pre>
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
+            </a>
+        </div>
+        <table class="cancion-info">
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+    <script src="../../js/acordes.js"></script>
+    <script src="../../js/transponer.js"></script>
+    <script src="../../js/cambiar_tema.js"></script>
+    <script src="../../js/metadata.js"></script>
+</html>

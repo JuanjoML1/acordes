@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Tu mejor pesadilla",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "G",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Cuestión de gravedad",
+            "num": 2,
+            "año": 2018
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,49 +49,47 @@
             </div>
         </div>
         <pre>
+<span class="solo">
 Intro: Am  D  Am  D  Am  D  G
-
+</span>
 G             Gsus4      G           Gsus4
-Fuimos los primeros en decirlo sin rodeos
+Fuimos los primeros en decirlo sin rodeos,
     Am         D          Am            D
 admitirlo, redimirnos y tirarnos de los pelos.
 G            Gsus4       G              Gsus4
-miro y no te veo, la ignorancia un parpadeo
+Miro y no te veo, la ignorancia un parpadeo,
       Am            D           Am           C      D   G   Gsus4  G  D
-La nostalgia, la distancia es peor de lo que puedo imaginar.
-
+la nostalgia, la distancia es peor de lo que puedo imaginar.
 <span class="estribillo">
-      C                  D                  Bm                  Em
+     C                 D                    Bm                Em
 Para que doce meses después ya no vuelvas a ser la que yo conocía
-      C                   D                  G                  Am
+     C                    D                  G                 Am
 y quizás te preguntes por qué te marcaste la piel para toda la vida.
-      C                  D                  Bm                  Em
+     C                 D                     Bm                  Em
 Para que doce meses después ya no quieres volver a aguantar tonterías.
- C              Em     D       G
+C             Em      D       G
 Sólo un año seré tu mejor pesadilla.
-</span>
+</span><span class="solo">
 ( G  Gsus4 ) x2
-
-Vuela con cuidado, la inocencia es un regalo
-la conciencia me despierta, pero tu sigue soñando
-duerme a pierna suelta, mientras lidio un revuelta
-Donde estés en mi cabeza no podré atrancar las puertas mucho más.
-
+</span>
+Vuela con cuidado, la inocencia es un regalo,
+la conciencia me despierta, pero tú sigue soñando.
+Duerme a pierna suelta mientras lidio una revuelta,
+donde estés en mi cabeza no podré atrancar las puertas mucho más.
 <span class="estribillo">
 Para que doce meses después ya no vuelvas a ser la que yo conocía
 y quizás te preguntes por qué te marcaste la piel para toda la vida.
 Para que doce meses después ya no quieras volver a aguantar tonterías.
 Sólo un año seré tu mejor pesadilla.
-</span>
+</span><span class="solo">
 ( Am  D  Am  D  G )
-
-D                             C
-Perdón si no me he dado cuenta antes
-Em              Dsus4/F#      G
+</span>
+   D                           C
+Perdón si no me he dado cuenta antes,
+   Em           D             G
 perdón si no te dejo echarlo atrás
      Am                  D
-y no voy a dejarte y no voy a dejarte
-
+y no voy a dejarte, y no voy a dejarte.
 <span class="estribillo">
 Para que doce meses después ya no vuelvas a ser la que yo conocía
 y quizás te preguntes por qué te marcaste la piel para toda la vida.
@@ -97,29 +97,32 @@ Para que doce meses después ya no quieras volver a aguantar tonterías.
 Sólo un año seré tu mejor pesadilla.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

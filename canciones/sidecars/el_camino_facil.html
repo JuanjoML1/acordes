@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "El camino fácil",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "G",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Cuestión de gravedad",
+            "num": 10,
+            "año": 2018
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,94 +49,96 @@
             </div>
         </div>
         <pre>
+<span class="solo">
 Intro: G(B)  G(D)  D(A)  D(D)  Em  (x2)
-
-G      D         Em             G
-Has elegido el camino fácil
-             D             Em  D  C
-No te has manchado las manos
-        D           Em              D    G
+</span>
+G      D         Em
+Has elegido el camino fácil,
+G            D         Em    D
+no te has manchado las manos.
+C       D           Em          D
 Aquel sonido que te trajo hasta mí
-        D           G
-Y que pagué tan caro
+G       D            G
+y que pagué tan caro.
 
 Y que me sale gratis ser sincero
-Y los motivos me sobran
+y los motivos me sobran.
 En una mano el tiempo, el éxito, el cielo
-Y en la otra una pistola
-
+y en la otra una pistola.
 <span class="estribillo">
 C          D            G
 Y ahora se me hace raro
-            B7         C
-Que juegues al despiste
-        D         G      Em-D-C
-Si lo tenías claro
-            D         G
+            B7          C
+que juegues al despiste
+        D          G   Em D C
+si lo tenías claro.
+          D            G
 Siguen lloviendo palos
-       B7           C
-Y para mí no existes
-             D#     G      D Em     G  D Em
-Desde que te has marchado
+       B7            C
+y para mí no existes
+          D#        G     D Em     G  D Em
+desde que te has marchado.
 </span>
 Tú me evitabas aunque no quisieras
-Y las matabas callando
+y las matabas callando.
 Si ya no estabas cuando ardió La Riviera
-Yo me pasé de largo
-
+yo me pasé de largo.
 <span class="estribillo">
 Y ahora se me hace raro
-Que juegues al despiste
-Si lo tenías claro
+que juegues al despiste
+si lo tenías claro.
 Siguen lloviendo palos
-Y para mí no existes
-Desde que te has marchado
-</span>
+y para mí no existes
+desde que te has marchado.
+</span><span class="solo">
 ( G-C  //  F  C  G  //  F  E  A )
-
-<span class="estribillo">
+</span><span class="estribillo">
 D          E            A
 Y ahora se me hace raro
             C#          D
-Que juegues al despiste
+que juegues al despiste
         E          A      F#m/E/D
-Si lo tenías claro
+si lo tenías claro.
           E            A
 Siguen lloviendo palos
        C#           D
-Y para mí no existes
+y para mí no existes
           F         A         F
-Desde que te has marchado
+desde que te has marchado,
           G         A         F
-Desde que te has marchado
+desde que te has marchado,
           G         D
-Desde que te has marchado
-</span>
+desde que te has marchado.
+</span><span class="solo">
 A  E  F#m  //  A  E  A
+</span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

@@ -7,20 +7,28 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Mundo frágil",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "E",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Sidecars",
+            "num": 6,
+            "año": 2008
+        },
+        {
+            "autor": "Sidecars",
+            "album": "Contra las cuerdas",
+            "num": 3,
+            "año": 2016
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,105 +55,108 @@
             </div>
         </div>
         <pre>
+<span class="solo">
 Intro: Emaj7  Bmaj7 (x4)
-
-Emaj7
+</span>
+E
 Se ha cerrado el quiosco,
-Bmaj7
-Que oportuno el personal
-E                  B
-Ha quedado todo atrás.
+B                    E
+qué oportuno el personal,
+                 B
+ha quedado todo atrás.
 E
 Olvidé lo obvio
-B
-Y le di una vuelta más
-E                  B
-Hasta hacerte de rabiar
-
+B                  E
+y le di una vuelta más
+                   B
+hasta hacerte de rabiar.
 <span class="estribillo">
 G#m                  D#m
-Todo empieza a enrojecer
+Todo empieza a enrojecer,
 E7                    C#
-Tiembla sólo con mirarlo
-                 F#
+tiembla sólo con mirarlo.
+                   F#
 Ya no sabes lo que es, ni como llamarlo.
 
-B
+ B
 ¿Quién puede decir que no?
 G#m
-Es fácil pedir perdón
+Es fácil pedir perdón,
 E
-No existe la solución
+no existe la solución
 F#
-En este mundo frágil.
+en este mundo frágil.
+
 B
 Mentirte era Rock and Roll,
 G#m
-Oculto en cada rincón
+oculto en cada rincón,
 E                        F#
-Abróchate el cinturón mejor.
+abróchate el cinturón mejor.
 </span>
 Con los huesos rotos
-Solo duele ver
-Que ya no estás, que no miras atrás
+sólo duele ver que
+ya no estás, que no miras atrás.
 Lo dijiste todo
-Y olvidaste preguntar
-Yo nunca quise escuchar
-
+y olvidaste preguntar,
+yo nunca quise escuchar
 <span class="estribillo">
-Se acabó el atardecer
-Ya llegó la noche triste
+Se acabó el atardecer,
+ya llegó la noche triste
 con su triste anochecer, para que negarlo.
 
 ¿Quién puede decir que no?
-Es fácil pedir perdón
-No existe la solución
-En este mundo frágil.
+Es fácil pedir perdón,
+no existe la solución
+en este mundo frágil.
 Mentirte era Rock and Roll,
-Oculto en cada rincón
-Abróchate el cinturón
+oculto en cada rincón,
+abróchate el cinturón.
 </span>
-                      B
+                     B
 Y dime que no me dejarás.
                 C#
-Una vez más, colgado en el altar
-E                     B
-Creo que tirabas a matar.
-
+Una vez más, colgado en el altar,
+E                    B
+creo que tirabas a matar.
+<span class="solo">
 B  F# (x3) A  F#
-
+</span>
 ¿Quién puede decir que no?
-Es fácil pedir perdón
-No existe la solución
-En este mundo frágil.
+Es fácil pedir perdón,
+no existe la solución
+en este mundo frágil.
 Mentirte era Rock and Roll,
-Oculto en cada rincón
-Abróchate el cinturón
-En este mundo frágil.
+oculto en cada rincón,
+abróchate el cinturón
+en este mundo frágil.
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

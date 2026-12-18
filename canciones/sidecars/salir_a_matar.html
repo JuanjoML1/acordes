@@ -7,20 +7,28 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Salir a matar",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "G",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Cremalleras",
+            "num": 7,
+            "año": 2010
+        },
+        {
+            "autor": "Sidecars",
+            "album": "Contra las cuerdas",
+            "num": 11,
+            "año": 2016
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,13 +55,14 @@
             </div>
         </div>
         <pre>
+<span class="solo">
 Intro: G  Cadd9  Em  D  //  Em  Cadd9  Em-D  G
-
+</span>
   G
 Salías a las tres de trabajar, llovía demasiado
      Em
 para contener las ganas de llorar.
-G
+   G
 Quizás algún bufete de abogados, celebrando una victoria,
      Em
 arruinó tu media hora de cenar.
@@ -62,13 +71,12 @@ arruinó tu media hora de cenar.
 Ha pasado el tiempo, sin avisar.
       Am                        D
 Has tomado asiento y vas a levantar.
-
 <span class="estribillo">
-G                    C               G
+G                  C                 G
 Dime que no eres capaz de dejarte llevar,
-           D
+             D
 volver a empezar.
-Em                     C           G
+Em                 C               G
 Sabes que tienes razones para disparar
     D       G
 y salir a matar.
@@ -77,60 +85,76 @@ y salir a matar.
 Solías ir de noche a la ciudad, botas y minifalda.
      Em
 Hace rato que no juegas a ganar.
-
-G   Am           Bm           C
+G  Am           Bm            C
 Quizás si no llevaras guardaespaldas,
    D                            D7
 tendrás que deshacerte de él el día de mañana.
-
 <span class="estribillo">
-G                    C               G
+G                  C                 G
 Dime que no eres capaz de dejarte llevar,
-           D
+             D
 volver a empezar.
-Em                     C           G
+Em                 C               G
 Sabes que tienes razones para disparar
-           (D)
+            D
+y salir a matar.
+
+G                  C                 G
+Dime que no eres capaz de dejarte llevar,
+             D
+volver a empezar.
+Em                 C               G
+Sabes que tienes razones para disparar
     D       G
-y salir a matar. (x2)
-</span>
+y salir a matar.
+</span><span class="solo">
 ( Em  B  C  G  //  Em  F  D  D7 )
-
-<span class="estribillo">
-G                    C               G
+</span><span class="estribillo">
+G                  C                 G
 Dime que no eres capaz de dejarte llevar,
-           D
+             D
 volver a empezar.
-Em                     C           G
+Em                 C               G
 Sabes que tienes razones para disparar
-           (D)
+            D
+y salir a matar.
+
+G                  C                 G
+Dime que no eres capaz de dejarte llevar,
+             D
+volver a empezar.
+Em                 C               G
+Sabes que tienes razones para disparar
     D       G
-y salir a matar. (x2)
+y salir a matar.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Trece",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "G",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Trece",
+            "num": 8,
+            "año": 2022
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,107 +49,106 @@
             </div>
         </div>
         <pre>
+<span class="solo">
 Intro: Em  Em7
-
+</span>
    Em                                 Am7
-Prefiero jugármela y salvarme por los pelos
+Prefiero jugármela y salvarme por los pelos,
                                   D
 seguir aunque me arrastren por el suelo
                              G      B7
-a pasar la vida echando lo demás de menos
+a pasar la vida echando lo demás de menos.
 
 Prefiero caer sin paracaídas desde el cielo
 si sé que puedo remontar el vuelo
-y he oído que se aprende a controlar el miedo
-
+y he oído que se aprende a controlar el miedo.
 <span class="estribillo">
-   C          D
-Me muerdo los labios
-    G        Em                       C
-Y espero que no haya que volver a empezar
-   B7
-de cero
+   C          D          G
+Me muerdo los labios y espero
+       Em                    C      B7
+que no haya que volver a empezar de cero.
 
 Am
-Qué se yo
+Qué se yo,
   D7                   G
-Parece cada día martes 13
+parece cada día martes trece.
   D                         C
 Recuerdo que dormía siempre del tirón
    D7                          G    B7
-Y ahora estoy de pie cuando amanece
+y ahora estoy de pie cuando amanece.
 
 Am
-Qué se yo
-   D7            *      *       G
-Si suelo echarme sal en donde escuece
+Qué se yo,
+   D7                           G
+si suelo echarme sal en donde escuece.
   D                           C
 A veces no hay altura y tengo vértigo
     B7                     Em
-Y a veces todo es lo que parece
-</span>
+y a veces todo es lo que parece.
+</span><span class="solo">
 ( Am  B7  Em  Bm  Am  B7  Em )
-
+</span>
 Me niego a llegar a imaginar un mundo nuevo
-Y terminar brindando con veneno
-Yo sé que no me voy a acostumbrar ni quiero
-
+y terminar brindando con veneno,
+yo sé que no me voy a acostumbrar ni quiero.
 <span class="estribillo">
-Me muerdo los labios
-Y espero que no haya que volver a empezar
-De cero
+Me muerdo los labios y espero
+que no haya que volver a empezar de cero.
 
-Qué se yo
-Parece cada día martes 13
+Qué se yo,
+parece cada día martes trece.
 Recuerdo que dormía siempre del tirón
-Y ahora estoy de pie cuando amanece
+y ahora estoy de pie cuando amanece.
 
-Qué se yo
-Si suelo echarme sal en donde escuece
+Qué se yo,
+si suelo echarme sal en donde escuece.
 A veces no hay altura y tengo vértigo
-Y a veces todo es lo que parece
-</span>
+y a veces todo es lo que parece.
+</span><span class="solo">
 ( Am  Em  B7  Em  E7 // Am  Em  C  B7 )
-
-<span class="estribillo">
-Qué se yo
-Parece cada día martes 13
+</span><span class="estribillo">
+Qué se yo,
+parece cada día martes trece.
 Recuerdo que dormía siempre del tirón
-Y ahora estoy de pie cuando amanece
+y ahora estoy de pie cuando amanece.
 
-Qué se yo
-Si suelo echarme sal en donde escuece
+Qué se yo,
+si suelo echarme sal en donde escuece.
 A veces no hay altura y tengo vértigo
-Y a veces todo es lo que parece
+y a veces todo es lo que parece.
 
 A veces no hay altura y tengo vértigo
-Y a veces todo es lo que parece
-</span>
+y a veces todo es lo que parece
+</span><span class="solo">
 ( Am  B7  Em  Bm  Am  B7  Em )
+</span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

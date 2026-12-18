@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Llueve",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "A",
+        "cejilla": "cej2"
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Cremalleras",
+            "num": 10,
+            "año": 2010
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,67 +49,66 @@
             </div>
         </div>
         <pre>
-Cej2
-
-D                              Asus2   A  Asus2-A
-Vuelvo a intentar dormir, pero no me sale
-D                       Asus2 A   Asus2-A
-Esto no es para mí, déjate llevar
-D                     Asus2 A   Asus2-A
+D                              Asus2 A    Asus2A
+Vuelvo a intentar dormir, pero no me sale,
+D                       Asus2 A   Asus2 A
+esto no es para mí, déjate llevar.
+D                     Asus2 A Asus2 A
 Los calores ya son salvajes
 D                          A
-Y hace rato que empecé a sudar
+y hace rato que empecé a sudar.
 
 A       Bm           C#m             D
-Ríos de confusión y alardes de virilidad
-E
-Litros de curiosidad no te lo puedo negar
-
+Ríos de confusión y alardes de virilidad,
+       E
+litros de curiosidad, no te lo puedo negar.
 <span class="estribillo">
 A   D  A     E   F#m D       E
-Llueve alrededor, no puedo cubrirme
+Llueve alrededor, no puedo cubrirme,
 A            D        A       E         G
-Vestir la verdad será mucho mejor, quédate con ganas
+vestir la verdad será mucho mejor, quédate con ganas.
 </span>
-Te lo intenté decir, cometí un delito
-No me pudiste oír, ahí no estabas tú
-Sí, quizás este no es mi sitio
-La culpa fue de tu actitud,
+Te lo intenté decir, cometí un delito.
+No me pudiste oír, ahí no estabas tú.
+Sí, quizás este no es mi sitio,
+la culpa fue de tu actitud.
 
-Noches de rock &amp; roll, reproches cargados de acción
-Miedo a la insatisfacción y mucha falta de valor
-
+Noches de rock &amp; roll, reproches cargados de acción,
+miedo a la insatisfacción y mucha falta de valor.
 <span class="estribillo">
-Llueve alrededor, no puedo cubrirme
-Vestir la verdad será mucho mejor, quédate con ganas
+Llueve alrededor, no puedo cubrirme,
+vestir la verdad será mucho mejor, quédate con ganas.
 
-Llueve alrededor, no puedo cubrirme
-Vestir la verdad será mucho mejor, quédate con ganas
+Llueve alrededor, no puedo cubrirme,
+vestir la verdad será mucho mejor, quédate con ganas.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

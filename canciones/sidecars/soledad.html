@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Soledad",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "A",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Fuego cruzado",
+            "num": 2,
+            "año": 2014
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,38 +49,38 @@
             </div>
         </div>
         <pre>
+<span class="solo">
 Intro: A
+</span>
+A                          D       E                          A
+Luna llena nunca espera al sol, él siempre llega tarde al desayuno.
+A                    D       E                   F#m
+Una vela y un ventilador, no pretendía ser inoportuno.
+  E         D                       C#7              E
+Bonita sensación que llega a estremecer y nubla la visión.
 
-A                          D     E                           A
-Luna llena nunca espera al sol, él siempre llega tarde al desayuno
-A                    D      E                  F#m
-Una vela y un ventilador, no pretendía ser inoportuno
-E            D                       C#7               E
-Bonita sensación, que llega a estremecer, y nubla la visión
-
-Primavera busca invierno fiel, que no la deje un año más colgada
-Cita a ciegas, no va a aparecer, parece ser la noche equivocada
-Bonita sensación, que llega a enloquecer, y nubla la visión
-
+Primavera busca invierno fiel que no la deje un año más colgada.
+Cita a ciegas, no va a aparecer, parece ser la noche equivocada.
+Bonita sensación que llega a enloquecer y nubla la visión.
 <span class="estribillo">
 A
 Fuera de aquí, qué más me da, todos se apartan de tu lado,
 D
-Vuela a toda velocidad, corre a estar acompañado,
+vuela a toda velocidad, corre a estar acompañado.
 E
-Sabes que, a mí, a decir verdad, no me importa demasiado
-A                              G
-Fuera de aquí, que más me da.
+Sabes que a mí, a decir verdad, no me importa demasiado,
+A                             G
+fuera de aquí, que más me da.
 
 A
-Vete de aquí, que más te da, todos se sueltan de tu mano
+Vete de aquí, que más te da, todos se sueltan de tu mano,
 D
-Vuela a toda velocidad, corre a estar acompañado,
+vuela a toda velocidad, corre a estar acompañado.
 E
-Sabes que, a mí, a decir verdad, no me importa demasiado
+Sabes que a mí, a decir verdad, no me importa demasiado,
 A
-Fuera de aquí, que más me da.
-</span>
+fuera de aquí, que más me da.
+</span><span class="solo">
 SOLO: D, E, A x2
 
 E-----------------------------------------------------------
@@ -90,57 +92,59 @@ E------------------------------------
 B---9-10-9--10-12-10---9-10-9--------
 G--------------------------------9-9-
 D------------------------------------
-
-Luna llena nunca espera al sol, él siempre llega tarde al desayuno,
-Sólo queda mi respiración, el resto lo mandé a tomar por culo
-Bonita sensación, que llega a estremecer, y nubla la visión
-
+</span>
+Luna llena nunca espera al sol, él siempre llega tarde al desayuno.
+Sólo queda mi respiración, el resto lo mandé a tomar por culo.
+Bonita sensación que llega a estremecer y nubla la visión.
 <span class="estribillo">
 A
 Fuera de aquí, qué más me da, todos se apartan de tu lado,
 D
-Vuela a toda velocidad, corre a estar acompañado,
+vuela a toda velocidad, corre a estar acompañado.
 E
-Sabes que, a mí, a decir verdad, no me importa demasiado
+Sabes que a mí, a decir verdad, no me importa demasiado.
 
 A
-Fuera de aquí, que más me da, todos se sueltan de tu mano
+Fuera de aquí, que más me da, todos se sueltan de tu mano,
 G
-Vuela a toda velocidad, corre a estar acompañado,
+vuela a toda velocidad, corre a estar acompañado.
 D                               F              G
-Sabes que, a mí, a decir verdad, no me importa demasiado
+Sabes que a mí, a decir verdad, no me importa demasiado
 
 A
 Fuera de aquí, que más me da.
 G
 Vuela a toda velocidad.
-D                                F                        G  A
-Sabes que, a mí, a decir verdad, no me importa demasiado.
+D                               F                        G  A
+Sabes que a mí, a decir verdad, no me importa demasiado.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

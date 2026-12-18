@@ -8,39 +8,23 @@
         <script id="jml-metadata" type="application/json">
 {
     "metadata_version": 1,
-    "titulo": "A toda la tierra alcanza su pregón",
-    "numeracion": {
-        "antiguo": null,
-        "nuevo": null,
-        "rcce": null
-    },
+
+    "titulo": None,
+
     "musica": {
-        "tono": "Sol",
-        "cejilla": "cej1"
+        "tono": None,
+        "cejilla": None
     },
+
     "origen": {
-        "autor": "Ain Karem",
-        "album": "Según tu Palabra",
-        "num": 2,
-        "año": 2006
+        "autor": None,
+        "album": None,
+        "num": None,
+        "año": None
     },
-    "analisis": {
-        "temas": [],
-        "citas_biblicas": {
-            "explicitas": [],
-            "relacionadas": []
-        },
-        "tiempo_liturgico": [],
-        "celebraciones": [],
-        "momento_misa": []
-    },
-    "revision": {
-        "excel": true,
-        "ia": false,
-        "revisado": false
-    },
+
     "enlaces": {
-        "youtube": null
+        "youtube": None
     }
 }
 </script>
@@ -133,30 +117,37 @@ de nada sirvió,   como siempre me dio
 Comunicando             Comunicando...
 </pre>
 
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción"
+                class="youtube-button"
+                data-md="tipo"
+                data-md-href="url"
+                target="_blank"
+                title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
-
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

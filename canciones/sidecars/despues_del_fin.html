@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Después del fin",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "G",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Cremalleras",
+            "num": 9,
+            "año": 2010
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -49,77 +51,78 @@
         <pre>
 Em
 Los días pasan y al final
-                          D
-los dos se cansan de esperar
-G                 D        Em
-Tranquilo, es el juicio final
+                         D
+los dos se cansan de esperar,
+    G            D        Em
+tranquilo, es el juicio final.
 
 Em
 Se fue la primavera
-                       D
+                      D
 y cuanto más me pides paz
-    G        D         Am
-yo más te declaro la guerra
+   G        D        Am
+yo más te declaro la guerra.
 
-      D               G
-Tranquila podemos llegar,
+    D                 G
+Tranquila, podemos llegar,
     B7                   Em         D
-tal vez si me caigo me esperas, tal vez
-
+tal vez si me caigo me esperas, tal vez.
 <span class="estribillo">
 C  B7       Em  D/F#  G
 Después del fin
-D                  C
-yo me marcho de aquí
-    D     G
-detrás de ti
-   D                  C
-cariño no salgas sin mi
+      D          C
+yo me marcho de aquí.
+  D       G
+Detrás de ti,
+  D                   C
+cariño, no salgas sin mí
    B7       Em  D/F#  G  B7  Em
-después del fin
+después del fin.
 </span>
-La cena me ha sentado mal
-tu cama no va a molestar
-los vecinos tendrán que esperar
+La cena me ha sentado mal,
+tu cama no va a molestar,
+los vecinos tendrán que esperar.
 
 Tal vez por la mañana
 tengamos ganas de sudar,
-han sido dos largas semanas
+han sido dos largas semanas.
 
-Tranquila podemos bailar
-tal vez tú lo tarareabas, tal vez
-
+Tranquila, podemos bailar,
+tal vez tú lo tarareabas, tal vez.
 <span class="estribillo">
 Después del fin
-yo me marcho de aquí
-detrás de ti
-cariño no salgas sin mi
-después del fin
+yo me marcho de aquí.
+Detrás de ti,
+cariño, no salgas sin mí
+después del fin.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

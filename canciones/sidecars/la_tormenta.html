@@ -7,20 +7,28 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "La tormenta",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "G",
+        "cejilla": "cej1"
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Contra las cuerdas",
+            "num": 2,
+            "año": 2016
+        },
+        {
+            "autor": "Sidecars",
+            "album": "Cuestión de gravedad",
+            "num": 14,
+            "año": 2018
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,45 +55,43 @@
             </div>
         </div>
         <pre>
-Cej1
-
+<span class="solo">
 Intro: G  Gsus4  //  Am  D  Bm  Em  (x2)  //  Am  D  Bm  C
-
-          G                  C
+</span>
+         G                C
 Voy a acabar mordiendo el polvo,
-           Am             D
+           Am            D
 me arrastraré hacia la salida,
-          Bm                         Em
+         Bm                      Em
 porque sabemos la verdad y en el fondo,
-   C                      D
+   C                         D
 tú no vas a aguantar toda la vida.
 
-       G                 C
+       G             C
 Perdóname si no me escondo,
-          Am             D
+          Am           D
 si no guardé ningún misterio.
-         Bm                 Em
+         Bm             Em
 Si tú te bajas yo no respondo,
-          Am                   D
+        Am                   D
 pero no creo que lo digas en serio.
-
 <span class="estribillo">
-      C               D          G                Em
+     C             D            G               Em
 Acabarás por convencerme de que soy un cruel castigo,
-         C           D          G      G/F#    Em
-cuando explota la tormenta se confunde al enemigo
+         C           D           G      G/F# Em
+cuando explota la tormenta se confunde al enemigo.
 
-   Am      D          Bm      Em
+   Am       D         Bm      Em
 No voy a quedarme a mirarlo caer,
-   Am      D          Bm      Em
+   Am       D         Bm   Em
 no quiero seguir mi camino,
-   Am      D          Bm      C
+   Am      D        Bm        C
 no puedo dejar de pedirte, lo sé,
-    C            D
+    C           D
 por última vez, quédate en Madrid conmigo.
-</span>
+</span><span class="solo">
 ( Am  D  Bm  Em  (x2)  Am  D  Bm  C )
-
+</span>
 Pellízcame si no despierto,
 si no me vale ningún motivo.
 Si no consigo asimilarlo lo siento,
@@ -95,58 +101,61 @@ será que me pilló desprevenido.
 si no resulto ser el elegido.
 Si cada uno pone su granito,
 y hacemos de este roto un descosido.
-
 <span class="estribillo">
-      C            D              G            Em
+     C             D              G            Em
 Acabarás por convencerme de que estoy mejor dormido,
-         C             D         G     G/F#        Em
+         C           D           G      G/F# Em
 cuando explota la tormenta se confunde al enemigo.
 
    Am      D          Bm      Em
 No voy a quedarme a mirarlo caer,
-   Am      D          Bm      Em
+   Am      D          Bm   Em
 no quiero seguir mi camino,
-   Am      D          Bm      C
+   Am      D        Bm        C
 no puedo dejar de pedirte, lo sé,
                 D                         Am
 por última vez, quédate en Madrid conmigo.
 D
-quédate en Madrid
-</span>
+quédate en Madrid.
+</span><span class="solo">
 ( Am  D  Bm  Em )
-
-Prefiero matarme a dejarlo correr
-quisiera elegir mi destino
+</span>
+Prefiero matarme a dejarlo correr,
+quisiera elegir mi destino,
 no voy a quedarme a mirarlo caer,
-no quiero seguir mi camino
+no quiero seguir mi camino,
 No puedo dejar de pedirte, lo sé,
 por última vez...
-
+<span class="solo">
 ( Am  D  Bm  Em (x2)  //  Am  D  Bm  C-D-G )
+</span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

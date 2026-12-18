@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Luz de gas",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "G",
+        "cejilla": "cej2"
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Cremalleras",
+            "num": 12,
+            "año": 2010
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,97 +49,95 @@
             </div>
         </div>
         <pre>
-Cej2
-
 Em     Emmaj7  Em7       C#m7b5
 No hay dos sin tres, era una gran verdad
 Em Emmaj7    Em7     C#m7b5    Am
 desde que el tren perdió velocidad,
-                   D
+                  D
 a donde quiera llevarnos.
 
 Todo iba bien, fuimos dos tal para cual
 hasta que decidiste querer más,
 lo acabamos entre trampas y engaños,
-Am                D
+Am                 D
 nunca estamos para juegos extraños
 G              G/F#              G/F
-de quinto de EGB, de cosas por hacer.
+de quinto de EGB, de cosas por hacer,
                   E     E/G#  Am
-Sin patio en el recreo, sin café
+sin patio en el recreo, sin café,
                    Cm          D
-sin motivos para hacernos daño nunca, porque:
-
+sin motivos para hacernos daño nunca, porque
 <span class="estribillo">
-             G   D    C
-Me has hecho luz de gas,
-          G  D  C
+             G   D  C
+me has hecho luz de gas,
+          G  D C
 te fuiste de farol,
-                          G
+                           G
 que no siempre se gana la apuesta
-    D                G
+    D              G
 conociendo al perdedor.
 </span>
-Se despidió sin llanto ni carmín
+Se despidió sin llanto ni carmín,
 gafas de sol, sonriendo para sí.
 El más odiado de los olvidados
 se ha cansado de cumplir contratos
 que firma sin tener tan claro lo que ayer
 habíamos pactado en el café,
-sin motivos para hacernos daño nunca, porque:
-
+sin motivos para hacernos daño nunca, porque
 <span class="estribillo">
-             G   D    C
-Me has hecho luz de gas,
-          G  D  C
+             G   D  C
+me has hecho luz de gas,
+          G  D C
 te fuiste de farol,
-                          G
+                           G
 que no siempre se gana la apuesta
-    D                G  G7
-conociendo al perdedor.
-        C                 G
+    D              G   G7
+conociendo al perdedor,
+       C                   G
 que no siempre se gana la apuesta
-    D         E      A
+    D         E    A
 conociendo al perdedor.
-</span>
+</span><span class="solo">
 Amaj7  A7  D  Dm  A  Esus4  E
-
-<span class="estribillo">
-             A   E     D
+</span><span class="estribillo">
+             A   E  D
 Me has hecho luz de gas,
-          A  E   D
+          A  E D
 te fuiste de farol,
-                          A
+                           A
 que no siempre se gana la apuesta
-         D                A
-que no siempre se gana la apuesta
-        Bm                 E             Dm  A
-Que no siempre se gana apostando al ganador
+       D                   A
+que no siempre se gana la apuesta,
+       Bm                  E            Dm  A
+que no siempre se gana apostando al ganador.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

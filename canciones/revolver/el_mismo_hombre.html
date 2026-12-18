@@ -7,20 +7,40 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "El mismo hombre",
     "musica": {
         "tono": null,
-        "cejilla": null
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Revólver",
-        "album": "Calle Mayor, Básico 2, Enjoy, Que veinte años no es nada",
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Revólver",
+            "album": "Calle Mayor",
+            "num": 2,
+            "año": 1996
+        },
+        {
+            "autor": "Revólver",
+            "album": "Básico 2",
+            "num": 2,
+            "año": 1997
+        },
+        {
+            "autor": "Revólver",
+            "album": "Que veinte años no es nada",
+            "num": 13,
+            "año": 2009
+        },
+        {
+            "autor": "Revólver",
+            "album": "Enjoy",
+            "num": 6,
+            "año": 2013
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -98,29 +118,32 @@ Sigo siendo el mismo hombre con algunos años más
 en la misma piel que un día me obligasteis a arriesgar.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

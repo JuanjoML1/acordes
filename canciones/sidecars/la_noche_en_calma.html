@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "La noche en calma",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "C",
+        "cejilla": "cej5"
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Ruido de fondo",
+            "num": 5,
+            "año": 2020
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,101 +49,100 @@
             </div>
         </div>
         <pre>
-Cej5
-
+<span class="solo">
 Intro:  C  F  G  C
-
-C                   F
-Duerme bajo mi almohada
-G                    C
-Duerme que yo hago guardia
-C                 F
-Tienes la voz ahogada
-G                   C
-Pierdes el norte y bailas
+</span>
+C                F
+Duerme bajo mi almohada,
+G                  C
+duerme que yo hago guardia.
+C                F
+Tienes la voz ahogada,
+G                  C
+pierdes el norte y bailas,
 G/B       Am              Em
-Y no hace falta que digas nada
-          F    Dm        G
-Si duermo salta sobre la cama
+y no hace falta que digas nada,
+          F     Dm       G
+si duermo salta sobre la cama,
                       C
-Ya pronto llegará mañana
-
+ya pronto llegará mañana.
 <span class="estribillo">
-                         F            G        C
-Por eso he escrito esta nana, nana, nana trasnochada
-                    F            G              C G/B Am
-Para que puedas dormir sin despedir la madrugada
-           Am7         Dm            G
+             C          F           G          C
+Por eso he escrito esta nana, nana, nana trasnochada,
+                   F            G           C    G/B Am
+para que puedas dormir sin despedir la madrugada.
+           Am7         Dm             G
 Si se hace tarde y te asusta el ruido
                  Em         Am
-O hay sombras en el pasillo
+o hay sombras en el pasillo,
               Am7        F
-Si el viento azota tu ventana
-        G            C
-Puedo trasnochar contigo
+si el viento azota tu ventana
+      G             C
+puedo trasnochar contigo.
 </span>
-Duerme bajo mi almohada
-Vuelve a cubrir tu espalda
-Miente la noche en calma
-Quieres que salten las alarmas
-Y no hace falta que digas nada
-Si duermo salta sobre la cama
-Ya pronto llegará mañana
-
+Duerme bajo mi almohada,
+vuelve a cubrir tu espalda.
+Miente la noche en calma,
+quieres que salten las alarmas.
+Y no hace falta que digas nada,
+si duermo salta sobre la cama,
+ya pronto llegará mañana
 <span class="estribillo">
-Por eso he escrito esta nana, nana, nana trasnochada
-Para que puedas dormir sin despedir la madrugada
+Por eso he escrito esta nana, nana, nana trasnochada,
+para que puedas dormir sin despedir la madrugada.
 Si se hace tarde y te asusta el ruido
-O hay sombras en el pasillo
-Si el viento azota tu ventana
-Puedo trasnochar contigo
-</span>
+o hay sombras en el pasillo,
+si el viento azota tu ventana
+puedo trasnochar contigo
+</span><span class="solo">
 Am - Em - Am - G
 F - G - Am - Em - F - G
-
-<span class="estribillo">
-Por eso he escrito esta nana, nana, nana trasnochada
-Para que puedas dormir sin despedir la madrugada
+</span><span class="estribillo">
+Por eso he escrito esta nana, nana, nana trasnochada,
+para que puedas dormir sin despedir la madrugada.
 Si se hace tarde y te asusta el ruido
-O hay sombras en el pasillo
-Si el viento azota tu ventana
-        G            Am-G-Am
-Puedo trasnochar contigo
-              Am7           F
+o hay sombras en el pasillo,
+si el viento azota tu ventana
+      G             Am  G Am
+puedo trasnochar contigo.
+              Am7         F
 Si el viento agita las persianas
-        G                         C
-Puedo trasnochar para estar contigo
-</span>
+      G                        C
+puedo trasnochar para estar contigo.
+</span><span class="solo">
 ( C  F  G  C )
-
-C                   F
-Duerme bajo mi almohada
-G                    C       Cmaj7
-Duerme que yo hago guardia
+</span>
+C                F
+Duerme bajo mi almohada,
+G                  C       Cmaj7
+duerme que yo hago guardia.
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1" name="viewport" />
+        <title data-md="titulo"></title>
+        <script id="jml-metadata" type="application/json">
+{
+    "metadata_version": 2,
+    "titulo": "No puedo vivir sin ti",
+    "musica": {
+        "tono": null,
+        "cejilla": ""
+    },
+    "origen": [
+        {
+            "autor": "El Canto del Loco, Los Ronaldos",
+            "album": "Por mí y por todos mis compañeros",
+            "num": null,
+            "año": 2009
+        }
+    ],
+    "enlaces": {
+        "youtube": []
+    }
+}
+</script>
+        <link href="../../css/colores.css" rel="stylesheet" />
+        <link href="../../css/estilo.css" rel="stylesheet" />
+        <link href="../../css/estilo-texto.css" rel="stylesheet" />
+    </head>
+
+    <body>
+        <div class="cancion-header">
+            <h1 class="titulo" data-md="titulo"></h1>
+            <div class="tono">
+                <span data-md="musica.tono"> </span>
+                <span data-md="musica.cejilla"></span>
+            </div>
+        </div>
+        <div id="main-controls">
+            <button id="back-button" onclick="window.location.href='../../index.html'">← Volver</button>
+            <div id="controls-container">
+                <button onclick="bajarTono()">−</button>
+                <button onclick="subirTono()">+</button>
+                <button onclick="resetTono()">Reset</button>
+                <button onclick="toggleCifrado()">Do → C</button>
+            </div>
+        </div>
+        <pre>
+Intro: C  E  F  G (x2)
+
+       C                                      E
+Llevas años enredada en mis manos, en mi pelo, en mi cabeza,
+     F             E     G
+y no puedo más, no puedo más.
+
+Debería estar cansado de tus manos, de tu pelo, de tus rarezas,
+pero quiero más, yo quiero más.
+
+<span class="estribillo">
+           C                    E
+No puedo vivir sin ti, no hay manera,
+           F                    E    G
+no puedo estar sin ti, no hay manera.
+</span>
+Me dijiste que te irías,
+pero llevas en mi casa toda la vida.
+Sé que no te irás, tú no te irás.
+Has colgado tu bandera, traspasado
+la frontera, eres la reina,
+siempre reinarás, siempre reinarás.
+
+<span class="estribillo">
+No puedo vivir sin ti,
+no hay manera,
+no puedo estar sin ti,
+no hay manera.
+</span>
+(  )
+
+Y ahora estoy aquí esperando a que vengan a buscarme,
+tú no te muevas,
+no me encontrarán, no me encontrarán.
+Yo me quedo para siempre con mi reina y su bandera,
+ya no hay fronteras,
+me dejaré llevar a ningún lugar.
+
+<span class="estribillo">
+No puedo vivir sin ti,
+no hay manera,
+no puedo estar sin ti,
+no hay manera. (x2)
+</span>
+</pre>
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
+            </a>
+        </div>
+        <table class="cancion-info">
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+    <script src="../../js/transponer.js"></script>
+    <script src="../../js/cambiar_tema.js"></script>
+    <script src="../../js/metadata.js"></script>
+</html>

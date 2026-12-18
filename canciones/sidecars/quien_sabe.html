@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Quién sabe",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "C",
+        "cejilla": "cej2"
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Ruido de fondo",
+            "num": 8,
+            "año": 2020
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,101 +49,100 @@
             </div>
         </div>
         <pre>
-Cej2
-
+<span class="solo">
 Intro: C  x3  F
-
-C
-Quién sabe cómo acabará esta noche
-                  Dm7
+</span>
+      C
+Quién sabe cómo acabará esta noche,
+                 Dm7
 si nos sacarán a hombros entre vítores y voces
-                     G7
+                    G7
 o caeremos hasta el fondo como águilas precoces
-                   C     F-C
+                   C     F C
 cuando ya no quede nada.
 
-C
-Quién sabe si hablaran en las noticias
-                     Dm7
+      C
+Quién sabe si hablaran en las noticias,
+                   Dm7
 si nos abrirán las puertas del Jardín de las Delicias
-                  G7
+                G7
 o daremos media vuelta, picaremos como avispas
-                 Am
+                Am
 y saldremos a patadas.
-
 <span class="estribillo">
-G             F                   G
-No me cuesta tanto si salto sin cuerda o sin red
-  Em               Am       Am/G
-caerme al abismo, saber perder
-   F                   G7             Em
-¿Cuántos impactos podré aguantar? No sé
-   Am            Am/G          Dm
-Pero vamos a probar a ver qué pasa
-                   Fm            C  F-C  F
-y diremos que lo hicimos sin querer
+G            F                  G
+No me cuesta tanto si salto sin cuerda o sin red,
+  Em                Am     Am/G
+caerme al abismo, saber perder.
+ F                  G7               Em
+¿Cuántos impactos podré aguantar? No sé,
+     Am         Am/G          Dm
+pero vamos a probar a ver qué pasa
+    F              Fm           C   F C  F
+y diremos que lo hicimos sin querer.
 </span>
-C
-Quién sabe si será solo un ratito
-                      Dm7
-si estaremos cuando acabe o seremos infinitos
-                         G7
-Si se me ha soltado un cable o han saltado tus circuitos
-                 C    F-C
-Y he subido para nada
-
+      C
+Quién sabe si será solo un ratito,
+                     Dm7
+si estaremos cuando acabe o seremos infinitos,
+                       G7
+si se me ha soltado un cable o han saltado tus circuitos
+                 C    F C
+y he subido para nada.
 <span class="estribillo">
-G             F                   G
-No me cuesta tanto si salto sin cuerda o sin red
-  Em               Am       Am/G
-caerme al abismo, saber perder
-   F                   G7             Em
-¿Cuántos impactos podré aguantar? No sé
-   Am            Am/G          Dm
-Pero vamos a probar a ver qué pasa
-                   Fm            C
-y diremos que lo hicimos sin querer
-</span>
+G            F                  G
+No me cuesta tanto si salto sin cuerda o sin red,
+  Em                Am     Am/G
+caerme al abismo, saber perder.
+ F                  G7               Em
+¿Cuántos impactos podré aguantar? No sé,
+     Am         Am/G          Dm
+pero vamos a probar a ver qué pasa
+    F              Fm           C
+y diremos que lo hicimos sin querer.
+</span><span class="solo">
 Em - Am - F - C
 Em7 - Am - G - D
 Dm - G - G7
-
-<span class="estribillo">
-              F                   G
+</span><span class="estribillo">
+G            F                  G
 No me cuesta tanto si salto sin cuerda o sin red
-  Em               Am       Am/G
-caerme al abismo, saber perder
-   F                   G7             Em
-¿Cuántos impactos podré aguantar? No sé
-   Am            Am/G          Dm
-Pero vamos a probar a ver qué pasa
-                   Fm            C  Fm  Cmaj7
-y diremos que lo hicimos sin querer
+  Em                Am     Am/G
+caerme al abismo, saber perder.
+ F                  G7               Em
+¿Cuántos impactos podré aguantar? No sé,
+     Am         Am/G          Dm
+pero vamos a probar a ver qué pasa
+    F              Fm           C   Fm  Cmaj7
+y diremos que lo hicimos sin querer.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

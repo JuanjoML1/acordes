@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1" name="viewport" />
+        <title data-md="titulo"></title>
+        <script id="jml-metadata" type="application/json">
+{
+    "metadata_version": 2,
+    "titulo": "Aquellas pequeñas cosas",
+    "musica": {
+        "tono": null,
+        "cejilla": ""
+    },
+    "origen": [
+        {
+            "autor": "El Canto del Loco, Joan Manuel Serrat",
+            "album": "Por mí y por todos mis compañeros",
+            "num": null,
+            "año": 2009
+        }
+    ],
+    "enlaces": {
+        "youtube": []
+    }
+}
+</script>
+        <link href="../../css/colores.css" rel="stylesheet" />
+        <link href="../../css/estilo.css" rel="stylesheet" />
+        <link href="../../css/estilo-texto.css" rel="stylesheet" />
+    </head>
+
+    <body>
+        <div class="cancion-header">
+            <h1 class="titulo" data-md="titulo"></h1>
+            <div class="tono">
+                <span data-md="musica.tono"> </span>
+                <span data-md="musica.cejilla"></span>
+            </div>
+        </div>
+        <div id="main-controls">
+            <button id="back-button" onclick="window.location.href='../../index.html'">← Volver</button>
+            <div id="controls-container">
+                <button onclick="bajarTono()">−</button>
+                <button onclick="subirTono()">+</button>
+                <button onclick="resetTono()">Reset</button>
+                <button onclick="toggleCifrado()">Do → C</button>
+            </div>
+        </div>
+        <pre>
+      Bm             E7
+Uno se cree que los mató
+                 Amaj7    Amaj7(13)
+el tiempo y la ausencia,
+        Bm            E7
+pero su tren vendió boleto
+         Amaj7    Amaj7(13)   A7
+de ida y vuelta.
+
+<span class="estribillo">
+     D                Dm
+Son aquellas pequeñas cosas
+          Amaj7             F#m
+que nos dejó un tiempo de rosas
+         Bm           E7
+en un rincón, en un papel
+          Amaj7  Amaj7(13)
+o en un cajón.
+</span>
+Como un ladrón te acechan
+detrás de la puerta;
+te tienen tan a su merced
+como a hojas muertas
+
+<span class="estribillo">
+que el viento arrastra allá o aquí
+que te sonríen tristes y
+nos hacen que lloremos cuando
+nadie nos ve.
+</span>
+</pre>
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
+            </a>
+        </div>
+        <table class="cancion-info">
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+    <script src="../../js/transponer.js"></script>
+    <script src="../../js/cambiar_tema.js"></script>
+    <script src="../../js/metadata.js"></script>
+</html>

@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "El peor verano",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "A",
+        "cejilla": "cej2"
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Fuego cruzado",
+            "num": 7,
+            "año": 2014
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,19 +49,16 @@
             </div>
         </div>
         <pre>
-Cej2
-
 A                                         D
-Sabes, este es el peor verano que nunca tuvimos
+Sabes, este es el peor verano que nunca tuvimos,
                                E
-Estoy harto de escuchar a mis amigos
-                               A    Asus4-A
-Que me alegro de que todo vaya bien
+estoy harto de escuchar a mis amigos,
+                               A    Asus4 A
+que me alegro de que todo vaya bien.
 
-Sabes, esta es la peor excusa que nunca pusimos
-Agotados de afilar los incisivos
-Ya no queda sitio donde ir a morder
-
+Sabes, esta es la peor excusa que nunca pusimos,
+agotados de afilar los incisivos,
+ya no queda sitio donde ir a morder.
 <span class="estribillo">
 F#m          E            Bm             E
 Finjo ser perfecto con el cuerpo enfermo
@@ -69,58 +68,60 @@ Cubro desperfectos y en silencio muero
 A Bm     C#m D
 Revienta las puertas
 F#m        D    A        E
-Para aterrizar, déjame pasar
+para aterrizar, déjame pasar.
 A  Bm     C#m D
 Despierta con fuerzas
 F#m       D   A         E
-Para derribar todo lo demás
+para derribar todo lo demás.
 </span>
-Sabes, esta es la peor estrofa que nunca escribimos
-Me he cansado de contar siempre lo mismo
-Dibujando garabatos en papel
+Sabes, esta es la peor estrofa que nunca escribimos,
+me he cansado de contar siempre lo mismo,
+dibujando garabatos en papel.
 
-Sabes cómo fue, no lo vimos, nos pilló desprevenidos
-Y llegamos hasta aquí pidiendo auxilio
-Esperamos irnos para no volver
-
+Sabes cómo fue, no lo vimos, nos pilló desprevenidos,
+y llegamos hasta aquí pidiendo auxilio
+esperamos irnos para no volver.
 <span class="estribillo">
-Finjo ser perfecto con el cuerpo enfermo
-Cubro desperfectos y en silencio muero
+Finjo ser perfecto con el cuerpo enfermo,
+cubro desperfectos y en silencio muero.
 
 Revienta las puertas
-Para aterrizar, déjame pasar
+para aterrizar, déjame pasar.
 Despierta con fuerzas
-Para derribar todo lo demás
+para derribar todo lo demás.
 
 Revienta las puertas
-Para aterrizar, déjame pasar
+para aterrizar, déjame pasar.
 Despierta con fuerzas
-Para derribar todo lo demás
+para derribar todo lo demás.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

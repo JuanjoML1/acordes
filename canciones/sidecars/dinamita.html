@@ -7,20 +7,28 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Dinamita",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "G",
+        "cejilla": "cej3"
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Fuego cruzado",
+            "num": 11,
+            "año": 2014
+        },
+        {
+            "autor": "Sidecars",
+            "album": "Contra las cuerdas",
+            "num": 10,
+            "año": 2016
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,28 +55,26 @@
             </div>
         </div>
         <pre>
-Cej3
-
+<span class="solo">
 Intro:  G(D)    Gmaj7(D)    G6(D)    Gmaj7(D)  (x4)
-
-G         Bm7         Em
+</span>
+ G      Bm7          Em
 ¿Cómo habré llegado aquí?
-G         Bm7         Em   (V: -0-2-)
+G     Bm7           Em    (V: -0-2-)
 Me tortura al despertarme.
-C        Em7           D(Ccej2)
+C      Em7         D(Ccej2)
 Cien maneras de mentir
-Am       Em7          D(Ccej2)
+Am    Em7         D(Ccej2)
 y mil formas de pillarme.
 
 Hoy te alejo más de mí,
 con tu música a otra parte.
 Y me has vuelto a sonreír.
 Has debido equivocarte.
-
 <span class="estribillo">
 C        Em7         D(Ccej2) G   (V: -0-2-)
 Como dinamita en una fuga de gas.
-C        Em7           D(Ccej2)  G   (V: -0-2-)
+C           Em7        D(Ccej2)  G   (V: -0-2-)
 Abre una rendija, ayúdame a respirar.
 C                                    D
 Tarde para andar detrás, decirte que no.
@@ -77,14 +83,13 @@ Tarde para andar detrás, decirte que no.
 Créetelo, no hay Dios, que me cure de ti.
       Em C  G       Em     D    G
 Pídemelo lento, sácame de aquí.
-</span>
+</span><span class="solo">
 G(D)    Gmaj7(D)    G6(D)    Gmaj7(D)
-
-No sé qué será de mí
-¿Sabes? Siempre fui un desastre
+</span>
+No sé qué será de mí,
+sabes, siempre fui un desastre.
 Te escapaste de Madrid
-y me cuesta acostumbrarme
-
+y me cuesta acostumbrarme.
 <span class="estribillo">
 Como dinamita en una fuga de gas.
 Abre una rendija, ayúdame a respirar.
@@ -94,15 +99,14 @@ Créetelo, no hay Dios, que me cure de ti.
 Pídemelo lento, sácame de aquí.
 </span>
 C                    Am
-Y a quién quiero engañar
+Y a quién quiero engañar,
              G        D/F#        Em   Em7
-Ya sabes que bebo los vientos por ti.
+ya sabes que bebo los vientos por ti.
       C
 Y no aguanto más así.
-
+<span class="solo">
 Em  D  G    Em  D  G    C  D  G  D  C
-
-<span class="estribillo">
+</span><span class="estribillo">
       Em  D      G     Em     D       G
 Créetelo, no hay Dios, que me cure de ti.
      Em   C   G       Em     D      C
@@ -115,32 +119,35 @@ Pídemelo lento, sácame de aquí.
 Em          D   C
 sácame de aquí
 </span>
-  G      Bm7          Em
+ G      Bm7          Em
 ¿Cómo habré llegado aquí?
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

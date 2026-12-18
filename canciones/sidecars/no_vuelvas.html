@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "No vuelvas",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "A",
+        "cejilla": "cej2"
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Fuego cruzado",
+            "num": 4,
+            "año": 2014
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,59 +49,58 @@
             </div>
         </div>
         <pre>
-Cej2
-
-A                                              E
+     A                                         E
 No podrás resistirte a probar porque está prohibido
                                         A
-Y tendrás que apurar el final para no sufrir
+y tendrás que apurar el final para no sufrir.
                                                    E
 Tratarás de encontrarme y lo harás porque estoy rendido
                                        A
-Y quizás pero sólo quizás hoy podré dormir
-
+y quizás pero sólo quizás hoy podré dormir.
 <span class="estribillo">
 A    Bm A/C# D              E
-Y quedarme así será mucho pedir
-       A     E         F#m   E
-Que no vuelvas, que no vuelvas
+Y quedarme así será mucho pedir.
+       A      E        F#m    E
+Que no vuelvas, que no vuelvas,
        D                         E
-Que no vuelvas a olvidarte de llevarme por delante
+que no vuelvas a olvidarte de llevarme por delante.
 </span>
 Probarás a dejarte llevar y rellenar vacíos
-Y me harás parecer uno más del montón, por fin
-No te asusta perder el control y acabar conmigo
-No darás marcha atrás para ver que quedó de mí
-
+y me harás parecer uno más del montón, por fin.
+No te asusta perder el control y acabar conmigo,
+no darás marcha atrás para ver que quedó de mí.
 <span class="estribillo">
-Y quedarme así será mucho pedir
-Que no vuelvas, que no vuelvas
-Que no vuelvas a olvidarte de llevarme por delante
+Y quedarme así será mucho pedir.
+Que no vuelvas, que no vuelvas,
+que no vuelvas a olvidarte de llevarme por delante
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Caras largas",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "A",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Sidecars",
+            "num": 8,
+            "año": 2008
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,11 +49,11 @@
             </div>
         </div>
         <pre>
-Amaj7                       D
+Amaj7                     D
 Yo busqué entre la gente aquella
                  Amaj7
 mirada vacía que no
-                       D
+                      D
 pudiera entenderse en ella
 
 la voz que decía:
@@ -60,24 +62,23 @@ Amaj7
 No juegues más conmigo,
 D
 no te dejaré ganar.
-A    E      F#m      E
+A E      F#m        E
 Palabras huecas al oído
-  Bm                 E
+Bm                E
 pronto se derrumbarán.
-
 <span class="estribillo">
-D  A  E      F#m
-Bastan caras largas.
-D       A            E
-Sobran todos los motivos para dar.
-D  A  E     F#m    B7
-Faltan para ti, razones para disparar.
+D  A  E        F#m
+Basta de caras largas,
+D      A           E
+sobran todos los motivos para dar,
+D  A   E    F#m  B7
+faltan para ti razones para disparar.
 </span>
-Amaj7                   D
+Amaj7                  D
 Estoy cansado de descansar
                     Amaj7
 mi mente en aquel lugar
-                       D
+                      D
 donde dicen no hay maldad.
 
 ¿Verdad que es mentira?
@@ -86,65 +87,68 @@ Amaj7
 No nubles mis sentidos,
 D
 no me vas a despistar.
-A    E      F#m         E
-Sonrisas, muecas; todo es ruido
-Bm                    E
+A  E      F#m             E
+Sonrisas, muecas, todo es ruido
+Bm               E
 que no consigo callar.
-
 <span class="estribillo">
-D  A  E      F#m
-Bastan caras largas.
-D       A            E
-Sobran todos los motivos para dar.
-D  A  E     F#m   G               E
-Faltan para ti, razones para disparar.
-D  A  E      F#m
-Bastan caras largas.
-D       A            E
-Sobran todos los motivos para dar.
-D  A  E     F#m    B7
-Faltan para ti, razones para disparar.
-</span>
+D  A  E        F#m
+Basta de caras largas,
+D      A           E
+sobran todos los motivos para dar,
+D  A   E    F#m  G               E
+faltan para ti razones para disparar.
+
+D  A  E        F#m
+Basta de caras largas.
+D      A           E
+sobran todos los motivos para dar,
+D  A   E    F#m  B7
+faltan para ti razones para disparar.
+</span><span class="solo">
 Dm
 
 A  D
 Uh uh uh uh (x3)
 
 E
-
-<span class="estribillo">
-D  A  E      F#m
-Bastan caras largas.
-D       A            E
-Sobran todos los motivos para dar.
-D  A  E     F#m    B7
-Faltan para ti, razones para disparar.
-</span>
+</span><span class="estribillo">
+D  A  E        F#m
+Basta de caras largas,
+D      A           E
+sobran todos los motivos para dar,
+D  A   E    F#m  B7
+Faltan para ti razones para disparar.
+</span><span class="solo">
 Amaj7 Cmaj7 C
+</span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

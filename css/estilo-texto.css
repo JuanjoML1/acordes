@@ -41,6 +41,10 @@ pre .estribillo {
     color: var(--estribillo);
 }
 
+pre .solo {
+    color: var(--solo);
+}
+
 pre .puente {
     font-weight: bold;
     color: var(--puente);
@@ -94,6 +98,10 @@ pre.original {
 .cancion-info th,
 .cancion-info td {
     padding: 0.4em 0.7em;
+}
+
+.cancion-info .inicio-edicion {
+    border-top: 1px solid var(--estribillo);
 }
 
 .cancion-info th {

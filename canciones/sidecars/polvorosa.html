@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Polvorosa",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "D",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Cuestión de gravedad",
+            "num": 9,
+            "año": 2018
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,107 +49,109 @@
             </div>
         </div>
         <pre>
+<span class="solo">
 Intro: D
-
-D             G       D
+</span>
+ D             G            D
 ¿Quién será primero en disparar?
-G                D        A
+   G            D           A
 Prefiero que me cojas distraído.
-D           G           D
+D             G           D
 Menos mal que pronto acabará
-G         D           A
+  G         D          A
 Y voy a recibir mi merecido.
 
-G     A           D
-Probaré todas las drogas.
-G     A           D
-Nunca es demasiado tarde.
+G    A            D
+Probaré todas las drogas,
+G        A         D
+nunca es demasiado tarde.
 G     A           Bm
 Fuego de ametralladora
-E               A
-Para desintoxicarme.
-
+E             A
+para desintoxicarme.
 <span class="estribillo">
-  G
-De tus manos, de tu boca, de ponerte como loca.
-   D                           A
-De tu pelo enmarañado y de tus cosas.
-        G
-De los celos que provocas sin quererlo y me destrozas.
-     Bm                                        A
-De correr por los tejados, de tus pies en polvorosa.
-     D
-No de ti.
-     G        A           D
-No me puedo desintoxicar de ti.
-     G        A           Bm
-No me puedo desintoxicar de ti.
-     G        A           D
-No me quiero desintoxicar de ti.
+       G
+De tus manos, de tu boca, de ponerte como loca,
+      D                        A
+de tu pelo enmarañado y de tus cosas.
+       G
+De los celos que provocas sin quererlo y me destrozas,
+     Bm                           A
+de correr por los tejados, de tus pies en polvorosa.
+      D
+No de ti,
+      G          A          D
+no me puedo desintoxicar de ti,
+      G          A          Bm
+no me puedo desintoxicar de ti,
+      G           A          D
+no me quiero desintoxicar de ti.
 </span>
 Dejarás que aguante hasta el final.
 Me quedaré colgando en el abismo.
 No podrás, el tiempo lo dirá.
 Saldrás por mí ya no será lo mismo.
 
-G       A        D
-Volaremos en tu escoba.
-G       A        D
-Nunca es demasiado tarde.
-G       A        Bm
-Fuego de ametralladora.
+G   A             D
+Volaremos en tu escoba,
+G        A         D
+nunca es demasiado tarde.
+G     A           Bm
+Fuego de ametralladora
 E             A
-Para desintoxicarme.
-
+para desintoxicarme.
 <span class="estribillo">
-  G
-De tus manos, de tu boca, de llorarte en cada estrofa
-   D                           A
-De tu pelo enmarañado y de tus cosas.
-        G
-De los celos que provocas sin quererlo y me destrozas.
-     Bm                                        A
-De correr por los tejados, de tus pies en polvorosa.
-     D
-No de ti.
-     G        A           D
-No me puedo desintoxicar de ti.
-     G        A             E   A  E  A
-No me puedo desintoxicar de ti.
+       G
+De tus manos, de tu boca, de llorarte en cada estrofa,
+      D                        A
+de tu pelo enmarañado y de tus cosas.
+       G
+De los celos que provocas sin quererlo y me destrozas,
+     Bm                           A
+de correr por los tejados, de tus pies en polvorosa.
+      D
+No de ti,
+      G          A          D
+no me puedo desintoxicar de ti.
+      G          A          E   A  E  A
+no me puedo desintoxicar de ti.
 
-     D
-No de ti.
-     G        A           D
-No me puedo desintoxicar de ti.
-     G        A           Bm
-No me puedo desintoxicar de ti.
-     G        A           D     G
-No me quiero desintoxicar de ti.
+      D
+No de ti,
+      G          A          D
+no me puedo desintoxicar de ti,
+      G          A          Bm
+no me puedo desintoxicar de ti,
+      G           A          D  G
+no me quiero desintoxicar de ti.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

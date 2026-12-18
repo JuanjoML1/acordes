@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Modo avión",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "D",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Trece",
+            "num": 5,
+            "año": 2022
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,98 +49,96 @@
             </div>
         </div>
         <pre>
+<span class="solo">
 Intro: D7 - D - Bm - A - G - D - A
-
+</span>
 G        D    A        Bm
-Que sabe Dios de mis delirios
+Qué sabe Dios de mis delirios,
 G        D           A
-Estoy perdiendo la razón
+estoy perdiendo la razón.
 G      D   A       Bm
 Será mejor pedir auxilio
 G             D            A
-Después de un año en modo avión
-
+después de un año en modo avión.
 <span class="estribillo">
 D                 Em
-Creo que voy a salvarlo por poco
+Creo que voy a salvarlo por poco,
 D                    G
-Me da miedo estar volviéndome loco
-Bm        A           G
-Intento hacer como si nada
-  Gm
-Y nada
+me da miedo estar volviéndome loco.
+Bm        A           G       Gm
+Intento hacer como si nada, y nada.
 
 D       A                Em7
 Hay una grieta en el cristal
         G       D
-Como un arañazo
-           A            Em
-Y el mundo punto de reventar
+como un arañazo,
+           A             Em
+y el mundo punto de reventar
    A
-En mil pedazos
+en mil pedazos.
 G        D           Em7
 Ya no me queda mucho más
 D                A
-Que dejar de pelear, cruzarme de brazos
-</span>
+que dejar de pelear, cruzarme de brazos.
+</span><span class="solo">
 ( D7  D  Bm  A  G  D  A )
-
+</span>
 G        D  A            Bm
 Y qué sé yo lo que es martirio
 G           D         A
-Si tiendo a la exageración
+si tiendo a la exageración.
 G            D   F#7        Bm
 No hay mal menor si no hay alivio
 G         D          A
-Ni genios sin inspiración
-
+ni genios sin inspiración.
 <span class="estribillo">
 D                   Em
 Sé que siempre desviaste los focos
 D                   G
-Y bailaste al ritmo del terremoto
-Bm        A           G
-Intento hacer como si nada
-  Gm
-Y nada
+y bailaste al ritmo del terremoto.
+Bm        A           G      Gm
+Intento hacer como si nada y nada.
 
 Hay una grieta en el cristal
-Como un arañazo
-Y el mundo punto de reventar
-En mil pedazos
+como un arañazo,
+y el mundo punto de reventar
+en mil pedazos.
 
 Hay una grieta en el cristal
-Y al primer vistazo
-Parece a punto de reventar
-En mil pedazos
+y al primer vistazo
+parece a punto de reventar
+en mil pedazos.
 
 Ya no me queda mucho más
-Que dejar de pelear, cruzarme de brazos
+que dejar de pelear, cruzarme de brazos.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

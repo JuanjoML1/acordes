@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1" name="viewport" />
+        <title data-md="titulo"></title>
+        <script id="jml-metadata" type="application/json">
+{
+    "metadata_version": 1,
+
+    "titulo": None,
+
+    "musica": {
+        "tono": None,
+        "cejilla": None
+    },
+
+    "origen": {
+        "autor": None,
+        "album": None,
+        "num": None,
+        "año": None
+    },
+
+    "enlaces": {
+        "youtube": None
+    }
+}
+</script>
+        <link rel="stylesheet" href="../../css/colores.css">
+        <link rel="stylesheet" href="../../css/estilo.css">
+        <link rel="stylesheet" href="../../css/estilo-texto.css">
+    </head>
+
+    <body>
+        <div class="cancion-header">
+            <h1 class="titulo" data-md="titulo"></h1>
+            <div class="tono">
+                <span data-md="musica.tono"> </span>
+                <span data-md="musica.cejilla"></span>
+            </div>
+        </div>
+        <div id="main-controls">
+            <button id="back-button" onclick="window.location.href='../../index.html'">← Volver</button>
+            <div id="controls-container">
+                <button onclick="bajarTono()">−</button>
+                <button onclick="subirTono()">+</button>
+                <button onclick="resetTono()">Reset</button>
+                <button onclick="toggleCifrado()">Do → C</button>
+            </div>
+        </div>
+        <pre>
+Mañana me voy
+
+Entre el abrazo, grande, grande, que no te di
+Bm                            G             D
+Y el beso tal vez tarde, que tu me diste a mi
+Bm                            G             E
+Aun quedan tantas partes, que me perdi
+Bm                        G          D
+Cierro la puerta y se abre, que hay sino quiero salir
+Bm                                    G             E
+
+Mañana me voy si algo tenia que hacer lo tengo que hacer hoy
+Bm                         G           A                   D
+Mañana me voy, pena seria si vas a casa y yo no estoy
+Bm                     G             A             F*
+Mañana me voy, será otro día dime que quieres hacer hoy
+           G             Em            A              D
+Mañana me voy, ven alegría, hasta que dure el gasoil, mañana me voy
+Bm                     G       A                    Bm
+</pre>
+
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción"
+                class="youtube-button"
+                data-md="tipo"
+                data-md-href="url"
+                target="_blank"
+                title="Escuchar esta canción">
+            </a>
+        </div>
+        <table class="cancion-info">
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+    <script src="../../js/acordes.js"></script>
+    <script src="../../js/transponer.js"></script>
+    <script src="../../js/cambiar_tema.js"></script>
+    <script src="../../js/metadata.js"></script>
+
+</html>

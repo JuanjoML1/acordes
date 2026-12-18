@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1" name="viewport" />
+        <title data-md="titulo"></title>
+        <script id="jml-metadata" type="application/json">
+{
+    "metadata_version": 1,
+
+    "titulo": None,
+
+    "musica": {
+        "tono": None,
+        "cejilla": None
+    },
+
+    "origen": {
+        "autor": None,
+        "album": None,
+        "num": None,
+        "año": None
+    },
+
+    "enlaces": {
+        "youtube": None
+    }
+}
+</script>
+        <link rel="stylesheet" href="../../css/colores.css">
+        <link rel="stylesheet" href="../../css/estilo.css">
+        <link rel="stylesheet" href="../../css/estilo-texto.css">
+    </head>
+
+    <body>
+        <div class="cancion-header">
+            <h1 class="titulo" data-md="titulo"></h1>
+            <div class="tono">
+                <span data-md="musica.tono"> </span>
+                <span data-md="musica.cejilla"></span>
+            </div>
+        </div>
+        <div id="main-controls">
+            <button id="back-button" onclick="window.location.href='../../index.html'">← Volver</button>
+            <div id="controls-container">
+                <button onclick="bajarTono()">−</button>
+                <button onclick="subirTono()">+</button>
+                <button onclick="resetTono()">Reset</button>
+                <button onclick="toggleCifrado()">Do → C</button>
+            </div>
+        </div>
+        <pre>
+C Em Am F G
+
+C               G                 Am
+Hoy cuelgan las luces sobre la ciudad,
+         Em               F
+abren regalos se respira paz
+              C                       G
+y hay una estrella iluminando el cielo.
+
+Hoy sueñan los niños con lo que vendrá,
+doce campanas volver a empezar,
+la mesa puesta, el corazón sincero.
+
+<span class="estribillo">
+            Dm             Em       F
+Y ahí estás tú, llenándolo todo de luz.
+
+                 C       G             Am
+Magia que ha venido, magia que ha llegado,
+                F                 G
+suerte de esta vida que nos ha tocado.
+                C  G      Am
+Magia cuando miro y te tengo al lado,
+                F    G                 C Em Am
+hecho con tus sueños, hoy todo ha empezado.
+           F         G
+Hecho con tus sueños.
+</span>
+Hoy chocan las copas de felicidad,
+cuentan historias de algún tiempo atrás,
+bailan los sueños sobre los tejados.
+
+Y hoy que lo imposible se puede alcanzar y que,
+que cada paso que darás te saldrá bien,
+que has aprendido de nuevo a mirar.
+
+<span class="estribillo">
+Y ahí estás tú, llenándolo todo de luz.
+
+Magia que ha venido, magia que ha llegado,
+suerte de esta vida que nos ha tocado.
+Magia cuando miro y te tengo al lado,
+hecho con tus sueños, hoy todo ha empezado.
+Hecho con tus sueños. (x2)
+</span>
+Dm F#m Bm G Am Dm F#m Bm Em Am
+
+********************************
+
+Dm
+Tú
+             C        F
+llenándolo todo de luz.
+              C Am F G
+Magia que ha venido.
+
+                Dm    F#m           Bm
+Magia que ha venido, magia que ha llegado,
+                G                Am
+suerte de esta vida que nos ha tocado.
+                Dm    F#m           Bm
+Magia cuando miro y te tengo al lado,
+                 G Am
+hecho con tus sueños.
+                Dm    Bm           F#m
+Magia que ha venido, magia que ha llegado,
+                G                Am
+suerte de esta vida que nos ha tocado.
+                Dm    Bm           F#m
+Magia cuando miro y te tengo al lado,
+                 G Am
+hecho con tus sueños.
+
+                 Dm Bm                G Am
+Hoy todo ha empezado, hecho con tus sueños,
+              Dm Bm G Am
+hoy todo ha empezado.
+F#m              Dm
+Hoy todo ha empezado.
+</pre>
+
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción"
+                class="youtube-button"
+                data-md="tipo"
+                data-md-href="url"
+                target="_blank"
+                title="Escuchar esta canción">
+            </a>
+        </div>
+        <table class="cancion-info">
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+    <script src="../../js/acordes.js"></script>
+    <script src="../../js/transponer.js"></script>
+    <script src="../../js/cambiar_tema.js"></script>
+    <script src="../../js/metadata.js"></script>
+
+</html>

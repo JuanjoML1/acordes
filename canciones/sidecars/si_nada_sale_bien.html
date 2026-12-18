@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Si nada sale bien",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "C",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Sidecars",
+            "num": 5,
+            "año": 2008
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,94 +49,95 @@
             </div>
         </div>
         <pre>
+<span class="solo">
 Intro:  C  D  F  C (x2)
-
-G                           Am
+</span>
+   G                         Am
 He visto poco a poco caer el sol
-F                            C   Bm
-si quieres que te de alguna razón
-Am                       G
-espero y no llega la solución
-F
+   F                          C   Em
+si quieres que te dé alguna razón.
+  Am                     G
+Espero y no llega la solución,
+   F
 me lo he buscado yo
-   D                      G
+   D/F#                   G
 desnudo en una noche de verano
    E/G#         Am
 cantando una canción
          G
 que no habla de amor.
-
 <span class="estribillo">
-F     G          C
+F    G         C
 Y si nada sale bien
-      Am              F
+     Am              F
 volveré a empezar de cero,
-     G            E
-si nada me sale bien
+     G          E
+si nada me sale bien.
 
-F     G          C
+F    G         C
 Y si nada sale bien
-      Am              F
+     Am              F
 volveré a empezar de cero,
-     G            C
-si nada me sale bien
-</span>
+     G          C
+si nada me sale bien.
+</span><span class="solo">
 ( C  D  F  C )
-
-Es cierto que me ciega la ilusión
+</span>
+Es cierto que me ciega la ilusión,
 si no quieres volar tendré que imaginarlo por los dos,
 qué pena confundir
 las ganas de vivir
-con despertar borracho cada día
+con despertar borracho cada día,
 tratar de no sufrir,
-no hablaré de amor
-
+no hablaré de amor.
 <span class="estribillo">
 Y si nada sale bien
 volveré a empezar de cero,
-si nada me sale bien
+si nada me sale bien.
 
 Y si nada sale bien
 volveré a empezar de cero,
 si nada me sale bien.
-</span>
+</span><span class="solo">
 C  Am  F  C (x2)
-
-<span class="estribillo">
-Y si nada sale bien
-volveré a empezar de cero,
-si nada me sale bien
-
+</span><span class="estribillo">
 Y si nada sale bien
 volveré a empezar de cero,
 si nada me sale bien.
+
 Y si nada sale bien
-Y si nada sale bien
+volveré a empezar de cero,
+si nada me sale bien,
+y si nada sale bien,
+y si nada sale bien.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

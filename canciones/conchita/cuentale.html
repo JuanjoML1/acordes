@@ -1,72 +1,52 @@
 <!DOCTYPE html>
 <html lang="es">
-
-    <head>
-        <meta charset="utf-8" />
-        <meta content="width=device-width, initial-scale=1" name="viewport" />
-        <title data-md="titulo"></title>
-        <script id="jml-metadata" type="application/json">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-md="titulo"></title>
+<script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
-    "titulo": "A toda la tierra alcanza su pregón",
-    "numeracion": {
-        "antiguo": null,
-        "nuevo": null,
-        "rcce": null
-    },
+    "metadata_version": 2,
+    "titulo": "Cuéntale",
     "musica": {
-        "tono": "Sol",
-        "cejilla": "cej1"
+        "tono": "G",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Ain Karem",
-        "album": "Según tu Palabra",
-        "num": 2,
-        "año": 2006
-    },
-    "analisis": {
-        "temas": [],
-        "citas_biblicas": {
-            "explicitas": [],
-            "relacionadas": []
-        },
-        "tiempo_liturgico": [],
-        "celebraciones": [],
-        "momento_misa": []
-    },
-    "revision": {
-        "excel": true,
-        "ia": false,
-        "revisado": false
-    },
+    "origen": [
+        {
+            "autor": "Conchita",
+            "album": "4000 palabras",
+            "num": 3,
+            "año": 2009
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
-        <link rel="stylesheet" href="../../css/colores.css">
-        <link rel="stylesheet" href="../../css/estilo.css">
-        <link rel="stylesheet" href="../../css/estilo-texto.css">
-    </head>
-
-    <body>
-        <div class="cancion-header">
-            <h1 class="titulo" data-md="titulo"></h1>
-            <div class="tono">
-                <span data-md="musica.tono"> </span>
-                <span data-md="musica.cejilla"></span>
-            </div>
-        </div>
-        <div id="main-controls">
-            <button id="back-button" onclick="window.location.href='../../index.html'">← Volver</button>
-            <div id="controls-container">
-                <button onclick="bajarTono()">−</button>
-                <button onclick="subirTono()">+</button>
-                <button onclick="resetTono()">Reset</button>
-                <button onclick="toggleCifrado()">Do → C</button>
-            </div>
-        </div>
-        <pre>
+<link href="../../css/colores.css" rel="stylesheet"/>
+<link href="../../css/estilo.css" rel="stylesheet"/>
+<link href="../../css/estilo-texto.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="cancion-header">
+<h1 class="titulo" data-md="titulo"></h1>
+<div class="tono">
+<span data-md="musica.tono"> </span>
+<span data-md="musica.cejilla"></span>
+</div>
+</div>
+<div id="main-controls">
+<button id="back-button" onclick="window.location.href='../../index.html'">← Volver</button>
+<div id="controls-container">
+<button onclick="bajarTono()">−</button>
+<button onclick="subirTono()">+</button>
+<button onclick="resetTono()">Reset</button>
+<button onclick="toggleCifrado()">Do → C</button>
+</div>
+</div>
+<pre>
 Em                                       C
 Ya llegué, me siento despacito frente al ventanal.
 Em                                C
@@ -124,33 +104,32 @@ que ya no le necesito.
 Em       C          Em      C   D
 no le necesito... no le necesito...
 </pre>
-
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
-            </a>
-        </div>
-        <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
-        </table>
-    </body>
-
-    <script src="../../js/transponer.js"></script>
-    <script src="../../js/cambiar_tema.js"></script>
-    <script src="../../js/metadata.js"></script>
-
+<div class="youtube" data-md-list="enlaces.youtube">
+<a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
+</a>
+</div>
+<table class="cancion-info">
+<tbody data-md-list="origen">
+<tr>
+<th>Autor</th>
+<td data-md="autor"></td>
+</tr>
+<tr>
+<th>Álbum</th>
+<td data-md="album"></td>
+</tr>
+<tr>
+<th>Nº</th>
+<td data-md="num"></td>
+</tr>
+<tr>
+<th>Año</th>
+<td data-md="año"></td>
+</tr>
+</tbody>
+</table>
+</body>
+<script src="../../js/transponer.js"></script>
+<script src="../../js/cambiar_tema.js"></script>
+<script src="../../js/metadata.js"></script>
 </html>

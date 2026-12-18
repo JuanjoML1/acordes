@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Ruido de fondo",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "G",
+        "cejilla": "cej1"
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Ruido de fondo",
+            "num": 9,
+            "año": 2020
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,105 +49,111 @@
             </div>
         </div>
         <pre>
-Cej1
-
+<span class="solo">
 Intro: Em  D (x6)
-
-Em
-Me retiro dando un giro de argumento y de guión
-G
-Hace tiempo que lo intentó y no me atrevo, pero hoy
+</span>
+     Em
+Me retiro dando un giro de argumento y de guión,
+     G
+hace tiempo que lo intentó y no me atrevo, pero hoy
         D
 hago un alto y me despido
-Am                      Em
-En medio del camino sin fuerzas
+   Am                   Em
+en medio del camino sin fuerzas.
 
-Me dirás que me he rendido sin buscar la solución
-Que lo he dado por perdido y aún me queda lo mejor
-Sigo oyendo los latidos
-Pero ahora es sólo un ruido de fondo
-
+Me dirás que me he rendido sin buscar la solución,
+que lo he dado por perdido y aún me queda lo mejor,
+sigo oyendo los latidos
+pero ahora es sólo un ruido de fondo.
 <span class="estribillo">
             C                    D            D/B
 Un ruido de fondo que acabará ahogándose al final
             Am               D            B7
-Si yo no respondo y tú no preguntas nunca más
+si yo no respondo y tú no preguntas nunca más.
 
-Em       C                             G
+ Em          C                         G
 Adiós, no me queda sitio aquí para los dos
-Bm                      Em
-Ni tiempo para alguna explicación
-C                          G
+   Bm                        Em
+ni tiempo para alguna explicación.
+  C                         G
 A veces no hace falta una razón
          D
-Y no hay más remedio
-G       F                         C
+y no hay más remedio.
+ G      F                         C
 Adiós, aún no he decidido a dónde voy
-Cm                   Em
-Y tengo que decirte adiós
+  Cm                 Em
+y tengo que decirte adiós.
 </span>
-Decidí cambiar de estilo hacerle caso a la razón
-Y lanzarme cuesta abajo sin poner el cinturón
-Olvidarte en un descuido
-Y negar haber cerrado la puerta
+Decidí cambiar de estilo, hacerle caso a la razón
+y lanzarme cuesta abajo sin poner el cinturón,
+olvidarte en un descuido
+y negar haber cerrado la puerta.
 
-Me he salido del camino que trazamos sin querer
-He esquivado tus disparos sin tener nada que ver
-Sigo oyendo los silbidos
-Pero ahora es solo un ruido de fondo
-
+Me he salido del camino que trazamos sin querer,
+he esquivado tus disparos sin tener nada que ver,
+sigo oyendo los silbidos
+pero ahora es solo un ruido de fondo.
 <span class="estribillo">
             C                    D            B7
 Un ruido de fondo que acabará ahogándose al final
 
+ Em          C                         G
 Adiós, no me queda sitio aquí para los dos
-Ni tiempo para alguna explicación
+   Bm                        Em
+ni tiempo para alguna explicación.
+  C                         G
 A veces no hace falta una razón
-Y no hay más remedio
+         D
+y no hay más remedio.
+ G      F                         C
 Adiós, aún no he decidido a dónde voy
-Y tengo que decirte adiós
-</span>
+  Cm                 Em
+y tengo que decirte adiós.
+</span><span class="solo">
 ( Em  G  C  //  Em  G  A  C )
-
-<span class="estribillo">
-G      D                                Em
-Adiós, no me queda sitio aquí para los dos
-C                 G
-Tenía que decírtelo
-D                                Em
+</span><span class="estribillo">
+ G           D                         Em
+Adiós, no me queda sitio aquí para los dos,
+  C              G
+tenía que decírtelo.
+       D                         Em
 No hay tiempo para alguna explicación
-C                 G
-Y no vas a pedírmelo
-  F                           C
+  C               G
+y no vas a pedírmelo.
+  F                         C
 A veces no hace falta una razón
       Cm                 Em
-Y hoy tengo que decirte adiós
-</span>
+Y hoy tengo que decirte adiós.
+</span><span class="solo">
 ( Em  D  Em  G  D  Em  D  Em )
+</span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Una eternidad",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "C",
+        "cejilla": "cej4"
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Contra las cuerdas",
+            "num": 7,
+            "año": 2016
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,108 +49,114 @@
             </div>
         </div>
         <pre>
-Cej4                                    G6: 3x2033
-
+G6: 3x2033
+<span class="solo">
 Intro: C  C(G)  D  C  Cmaj7(B)  D  Cadd9(D)  D  G(B)  Gsus4  Gsus2  G6 (V:-0-2-)
-
-C
-Empezamos otra vez
-Bm
-es como si fuera ayer
-Am7               D      G  (V:-0-2-)
+</span>
+C                   Bm
+Empezamos otra vez, es como si fuera ayer
+Am7       D           G  (V:-0-2-)
 cuando me viste aterrizar.
 
-No te pude convencer
-ni siquiera lo intenté
+No te pude convencer, ni siquiera lo intenté,
 no serviría de nada.
-
 <span class="estribillo">
 C                      D
 Perdona si me quedo en blanco
-C                   D
-y ya no vuelvo respirar.
-C                       D          G
+C                     D
+y ya no vuelvo a respirar,
+    C                  D           G
 que no, que yo no me levanto nunca más.
 
 G                    B7
-Llevo aquí una eternidad
-                 Em-D
-ya ha pasado lo peor
-C               G
-solo puedo mejorar.
+Llevo aquí una eternidad,
+                 Em D
+ya ha pasado lo peor,
+C              G
+sólo puede mejorar.
                   D
-cuatro horas de reloj,
-D#º               Em    D             C
+Cuatro horas de reloj,
+D#º               Em    D      C
 diecisiete grados más dejan temblando tu termómetro
-Em-D         C
-con tanta rabia acumulada
+Em  D     C
+con tanta rabia acumulada.
 G   D       Em         D   Am
-tú aguantas más cada kilómetro
-                D            G
+Tú aguantas más cada kilómetro,
+                D      G
 yo casi nunca entiendo nada.
 </span>
-Todo puede suceder.
+Todo puede suceder,
 nunca se me ha dado bien
 administrar mis llamadas.
 
 No voy a reconocer
-que es mi culpa, ya lo sé
+que es mi culpa, ya lo sé,
 y tú también aunque no digas nada.
-
 <span class="estribillo">
 C                         D
 Perdona si me quedo en blanco
 C                  D          G
 y ya no vuelvo respirar nunca más.
 
-Llevo aquí una eternidad
-ya ha pasado lo peor
-solo puedo mejorar.
-cuatro horas de reloj,
+G                    B7
+Llevo aquí una eternidad,
+                 Em D
+ya ha pasado lo peor,
+C              G
+sólo puede mejorar.
+                  D
+Cuatro horas de reloj,
+D#º               Em    D      C
 diecisiete grados más dejan temblando tu termómetro
-con tanta rabia acumulada
-tú aguantas más cada kilómetro
+Em  D     C
+con tanta rabia acumulada.
+G   D       Em         D   Am
+Tú aguantas más cada kilómetro,
+                D      G
 yo casi nunca entiendo nada.
-</span>
+</span><span class="solo">
 ( C  C(G)  D  C  Cmaj7(B)  D  Cadd9(D)  D )
-
-<span class="estribillo">
-Nunca más.
-llevo aquí una eternidad
-ya ha pasado lo peor
-solo puedo mejorar.
-cuatro horas de reloj,
+</span><span class="estribillo">
+Nunca más,
+llevo aquí una eternidad,
+ya ha pasado lo peor,
+sólo puede mejorar.
+Cuatro horas de reloj,
 diecisiete grados más dejan temblando tu termómetro
-con tanta rabia acumulada
+con tanta rabia acumulada.
 G   D       Em         D   A   Am
-tú aguantas más cada kilómetro
+Tú aguantas más cada kilómetro,
 yo casi nunca entiendo nada.
-</span>
+</span><span class="solo">
 ( C  C(G)  D  C  Cmaj7(B)  D  Cadd9(D)  D )
+</span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

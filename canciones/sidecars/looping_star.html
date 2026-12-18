@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Looping star",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "G",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Ruido de fondo",
+            "num": 7,
+            "año": 2020
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,108 +49,103 @@
             </div>
         </div>
         <pre>
+<span class="solo">
 Intro: G  Cadd9  G
-
+</span>
 G
-Otra vez sentados sobre el looping star
+Otra vez sentados sobre el looping star,
                         Gmaj7
-Cables despeinados y tornillos desgastados
+cables despeinados y tornillos desgastados
         C
-Que a decir verdad
-       Am                           G
-Ya se han dado de sí, y no aguantan más
+que a decir verdad
+      Am                            G
+ya se han dado de sí, y no aguantan más.
 
 G                        Gmaj7
-Sigo destrozado desde el último impás
+Sigo destrozado desde el último impás,
 G7
-No sé cómo hago
+no sé cómo hago
                              C       Em7
-Pero nunca paro de forzar la máquina
-   Am                       G
-Y estoy a punto de descarrilar
-
+pero nunca paro de forzar la máquina
+    Am                     G
+y estoy a punto de descarrilar.
 <span class="estribillo">
-  D                       C
+  D                         C
 Subí en aquel fuego cruzado
-                 G
-Y no sé dónde bajar
+                G
+y no sé dónde bajar.
    D                        Am
 Da miedo levantar las manos
-               D7
-Y coger velocidad
+              D7
+y coger velocidad.
 
        Em                  C            G
-Sube y dame vueltas, si me sueltas ya verás
+Sube y dame vueltas, si me sueltas ya verás,
        Em             C         D
-Aún me quedan fuerzas para respirar
+aún me quedan fuerzas para respirar.
          Em                  C               G
-No me he dado cuenta y he llegado hasta el final
+No me he dado cuenta y he llegado hasta el final,
      F                     C             G
-Cada suma resta y ya no es fiesta en Navidad
+cada suma resta y ya no es fiesta en Navidad
 </span>
 G
 Vivo condenado a cantar la verdad
                            Gmaj7
-Y hoy me he despertado tan feliz, tan trastornado
+y hoy me he despertado tan feliz, tan trastornado
          C
-Que es difícil de explicar
-          Am                   G
-Un poco Jekyll y algo de Mr. Hyde
-
+que es difícil de explicar:
+   Am                     G
+un poco Jekyll y algo Mr. Hyde.
 <span class="estribillo">
 A veces aterrorizado
-Y otra muchas Supermán
+y otra muchas Supermán.
 Da miedo ver pasar los años
-Y coger velocidad
+y coger velocidad.
 
-Sube y dame vueltas
-Si me sueltas ya verás
-Aún me quedan fuerzas para respirar
-No me he dado cuenta
-Y he llegado hasta el final
-Cada suma resta
-Y ya no es fiesta en Navidad
+Sube y dame vueltas, si me sueltas ya verás,
+aún me quedan fuerzas para respirar.
+No me he dado cuenta y he llegado hasta el final,
+cada suma resta y ya no es fiesta en Navidad.
 
 A veces aterrorizado
-Y otra muchas Supermán
+y otra muchas Supermán.
 Da miedo ver pasar los años
-Y coger velocidad
+y coger velocidad.
 
-Sube y dame vueltas
-Si me sueltas ya verás
-Aun me quedan fuerzas para respirar
-No me he dado cuenta
-Y he llegado hasta el final
-Cada suma resta
-Y ya no es fiesta en Navidad
-Cada suma resta
-Y ya no es fiesta en Navidad
-Cada suma resta
+Sube y dame vueltas, si me sueltas ya verás,
+aún me quedan fuerzas para respirar.
+No me he dado cuenta y he llegado hasta el final,
+cada suma resta y ya no es fiesta en Navidad,
+cada suma resta y ya no es fiesta en Navidad,
+cada suma resta.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

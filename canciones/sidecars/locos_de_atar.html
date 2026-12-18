@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Locos de atar",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "E",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Cuestión de gravedad",
+            "num": 1,
+            "año": 2018
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,89 +49,91 @@
             </div>
         </div>
         <pre>
+<span class="solo">
 Intro: E
 
 e|-0-------|
 B|---0-4-5-| (x8)
 G|-----2-1-|
-
+</span>
    E                                                    A
-Surcamos Rías Baixas en velero haciendo como que piloto yo
-                B               E       F#          A            E
-Se inclina demasiado no me atrevo, te ríes cuando llevo yo el timón.
-E                                                                 A
-La sangre no me llega a la cabeza, tus ojos me deslumbran bajo el sol
-              B              E         F#         A         B
-Dejamos en la arena una promesa que al rato la marea se llevó
-
+Surcamos Rías Baixas en velero haciendo como que piloto yo,
+               B            E         F#          A             E
+se inclina demasiado no me atrevo, te ríes cuando llevo yo el timón.
+   E                                                              A
+La sangre no me llega a la cabeza, tus ojos me deslumbran bajo el sol,
+               B           E           F#        A         B
+dejamos en la arena una promesa que al rato la marea se llevó.
 <span class="estribillo">
-    A                        E     G#                 C#m    B
-Perdimos la noción del tiempo corrimos sin hacer esfuerzo
- A                         B              E
-Llegaste en el mejor momento para quedarte
+   A                        E    G#                      C#m  B
+Perdimos la noción del tiempo, corrimos sin hacer esfuerzo,
+   A                       B
+llegaste en el mejor momento para quedarte.
 
-E              G#                C#m
-Dos locos de atar flotando en el mar
-                  Am                E  B
-Haciéndome el muerto dejándolo estar
-                  A    Am  E
-Viviendo en el intento
+E             G#                 C#m
+Dos locos de atar flotando en el mar,
+              Am                  E   B
+haciéndome el muerto, dejándolo estar,
+                 A     Am  E
+viviendo en el intento.
 </span>
-E                                                                   A
-Las luces nos deslumbran por delante de lado el viento sopla a tu favor
-               B              E              F#              A             B
-Ayer dejamos huella en El Ensanche y no hay rastro en los periódicos de hoy
-
+    E                                                                A
+Las luces nos deslumbran por delante, de lado el viento sopla a tu favor,
+             B              E               F#              A           B
+ayer dejamos huella en el Ensanche y no hay rastro en los periódicos de hoy.
 <span class="estribillo">
-  A                        E      G#                   C#m  B
-Perdimos la noción del tiempo corrías con el pelo suelto
-    A                      B              E
-Llegaste en el mejor momento para quedarte
+   A                        E    G#                     C#m  B
+Perdimos la noción del tiempo, corrías con el pelo suelto,
+   A                       B
+llegaste en el mejor momento para quedarte.
 
-E              G#                C#m
-Dos locos de atar flotando en el mar
-                  Am               E  G#
-Haciéndome el muerto dejándolo estar
-               C#m   B  A        Am
-Planear un secuestro     hagámoslo
-                   E
-Viviendo en el intento
-</span>
+E             G#                 C#m
+Dos locos de atar flotando en el mar,
+              Am                 E   G#
+haciéndome el muerto dejándolo estar,
+             C#m   B A  Am
+planear un secuestro, hagámoslo
+                 E
+viviendo en el intento.
+</span><span class="solo">
 G  A  E  (x3)  G  A  B  //  E
-
-<span class="estribillo">
-E              G#                C#m
-Dos locos de atar flotando en el mar
-                  Am               E  B
-Haciéndome el muerto dejándolo estar
-                    A    Am  E
-Viviendo en el intento
-</span>
+</span><span class="estribillo">
+E             G#                 C#m
+Dos locos de atar flotando en el mar,
+              Am                 E   B
+haciéndome el muerto dejándolo estar,
+                 A     Am  E
+viviendo en el intento.
+</span><span class="solo">
 F#  A  E (x4)
+</span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

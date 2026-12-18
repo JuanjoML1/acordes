@@ -7,46 +7,28 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
-    "titulo": "A toda la tierra alcanza su pregón",
-    "numeracion": {
-        "antiguo": null,
-        "nuevo": null,
-        "rcce": null
-    },
+    "metadata_version": 2,
+    "titulo": "Tonta",
     "musica": {
-        "tono": "Sol",
-        "cejilla": "cej1"
+        "tono": null,
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Ain Karem",
-        "album": "Según tu Palabra",
-        "num": 2,
-        "año": 2006
-    },
-    "analisis": {
-        "temas": [],
-        "citas_biblicas": {
-            "explicitas": [],
-            "relacionadas": []
-        },
-        "tiempo_liturgico": [],
-        "celebraciones": [],
-        "momento_misa": []
-    },
-    "revision": {
-        "excel": true,
-        "ia": false,
-        "revisado": false
-    },
+    "origen": [
+        {
+            "autor": "Conchita",
+            "album": "Nada más",
+            "num": 11,
+            "año": 2007
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
-        <link rel="stylesheet" href="../../css/colores.css">
-        <link rel="stylesheet" href="../../css/estilo.css">
-        <link rel="stylesheet" href="../../css/estilo-texto.css">
+        <link href="../../css/colores.css" rel="stylesheet" />
+        <link href="../../css/estilo.css" rel="stylesheet" />
+        <link href="../../css/estilo-texto.css" rel="stylesheet" />
     </head>
 
     <body>
@@ -67,13 +49,13 @@
             </div>
         </div>
         <pre>
-                                    D    Dsus...DsusX Dsus2
+                               D
 Espero que sea, espero que sea tonta, muy tonta,
-D    Dsus                                        DsusX Dsus2
+D
 y que le cueste hablar un ratito seguido, sin parar.
-D     Dsus    DsusX Dsus2 D     Dsus        DsusX
+
 Tonta, idiota, de esas que no paran de reir y
-Dsus2
+
 no saben cuando callar.
 Bm                     F#m Bm                      F#m
 No la conozco y lo siento, pero ya me está cayendo mal.
@@ -119,33 +101,32 @@ Tonta, muy tonta, y algo fea que eso nunca viene mal
 D     Dsus    DsusX Dsus2 D     Dsus        DsusX
 Y espero que te canses pronto y me vengas a buscar.
 </pre>
-
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
-
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>
-
 </html>

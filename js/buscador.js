@@ -23,7 +23,8 @@ function filtrar() {
         const momentos = (li.dataset.momento || "").split(",").map(normalizar);
         const bib = normalizar(li.dataset.bib || "");
         const nold = normalizar(li.dataset.nold || "");
-        const nrcc = normalizar(li.dataset.rcc || "");
+        const nrcc = normalizar(li.dataset.nrcc || "");
+        const album = normalizar(li.dataset.album || "");
         const nnew = normalizar(li.dataset.nnew || "");
 
         let mostrar = false;
@@ -42,6 +43,8 @@ function filtrar() {
             mostrar = nnew.includes(texto);
         } else if (tipo === "nrcc") {
             mostrar = nrcc.includes(texto);
+        } else if (tipo === "album") {
+            mostrar = album.includes(texto);
         } else if (tipo === "todos") {
             mostrar = titulo.includes(texto) ||
                 autor.includes(texto) ||
@@ -49,7 +52,10 @@ function filtrar() {
                 bib.includes(texto) ||
                 nold.includes(texto) ||
                 nnew.includes(texto) ||
-                nrcc.includes(texto);
+                nrcc.includes(texto) ||
+                album.includes(texto);
+        } else {
+            mostrar = true;
         }
 
         li.style.display = mostrar ? "" : "none";
@@ -100,5 +106,17 @@ function filtrar() {
     });
 }
 
-buscador.addEventListener("keyup", filtrar);
-filtro.addEventListener("change", filtrar);
+// "input" detecta también pegar texto, borrar con el ratón o el autocorrector del móvil
+buscador.addEventListener("input", filtrar);
+
+// Ocultar las opciones del filtro para las que el índice aún no tiene datos
+// (p. ej. "Álbum" mientras los <li> no lleven data-album)
+const CAMPO_FILTRO = { autor: "author", momento: "momento", album: "album", nold: "nold", nnew: "nnew", nrcc: "nrcc" };
+Array.from(filtro.options).forEach(opcion => {
+    const campo = CAMPO_FILTRO[opcion.value];
+    if (campo && !Array.from(items).some(li => li.dataset[campo])) {
+        opcion.hidden = true;
+        opcion.disabled = true;
+    }
+});
+filtro.addEventListener("change", filtrar);

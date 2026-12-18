@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1" name="viewport" />
+        <title data-md="titulo"></title>
+        <script id="jml-metadata" type="application/json">
+{
+    "metadata_version": 2,
+    "titulo": "Sin rechistar",
+    "musica": {
+        "tono": null,
+        "cejilla": ""
+    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Cremalleras",
+            "num": 15,
+            "año": 2010
+        }
+    ],
+    "enlaces": {
+        "youtube": []
+    }
+}
+</script>
+        <link href="../../css/colores.css" rel="stylesheet" />
+        <link href="../../css/estilo.css" rel="stylesheet" />
+        <link href="../../css/estilo-texto.css" rel="stylesheet" />
+    </head>
+
+    <body>
+        <div class="cancion-header">
+            <h1 class="titulo" data-md="titulo"></h1>
+            <div class="tono">
+                <span data-md="musica.tono"> </span>
+                <span data-md="musica.cejilla"></span>
+            </div>
+        </div>
+        <div id="main-controls">
+            <button id="back-button" onclick="window.location.href='../../index.html'">← Volver</button>
+            <div id="controls-container">
+                <button onclick="bajarTono()">−</button>
+                <button onclick="subirTono()">+</button>
+                <button onclick="resetTono()">Reset</button>
+                <button onclick="toggleCifrado()">Do → C</button>
+            </div>
+        </div>
+        <pre>
+
+Soy uno más del montón, nunca he roto un plato.
+
+Voy por detrás del mejor, sigo bien sus pasos.
+
+Si hay que decir una verdad, bebo ron barato
+
+y no pido más, no hay nada más en el contrato.
+
+Soy jugador y además llevo buenas cartas.
+Voy de farol o quizás guardo otra baraja.
+Si hay que volver a empezar todo se desgasta
+y no para mal que estamos hechos de otra pasta.
+<span class="estribillo">
+
+Todo bien, no me puedo quejar,
+
+preparado para aterrizar.
+
+No sé quién, pero viene detrás
+
+sin rechistar.
+</span>
+Soy peleón, ya me ves, no me he vuelto loco.
+Sangre y sudor sin correr, siempre poco a poco.
+Autocontrol, que yo también saldré en la foto.
+
+Voy a dejar la mitad en mi vaso,
+siempre es mejor esperar por si acaso. (3 veces)
+</pre>
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
+            </a>
+        </div>
+        <table class="cancion-info">
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+    <script src="../../js/acordes.js"></script>
+    <script src="../../js/transponer.js"></script>
+    <script src="../../js/cambiar_tema.js"></script>
+    <script src="../../js/metadata.js"></script>
+</html>

@@ -7,20 +7,28 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Contra las cuerdas",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "C",
+        "cejilla": "cej2"
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Fuego cruzado",
+            "num": 5,
+            "año": 2014
+        },
+        {
+            "autor": "Sidecars",
+            "album": "Contra las cuerdas",
+            "num": 14,
+            "año": 2016
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,101 +55,97 @@
             </div>
         </div>
         <pre>
-Cej2
-
+<span class="solo">
 Intro: C (C - Csus2 - Fm - C - Cmaj7 - C)
-
+</span>
 C
 El día que la vi pasar llevaba allí una eternidad
-Fmaj7  C
-Y no paró.
-
+ Fmaj7 C
+y no paró.
 C
 Desnudos en la gran ciudad perdí toda mi autoridad,
-Fmaj7    C
-No soy mejor.
-
+   Fmaj7 C
+no soy mejor
 G                   Fmaj7          C   ( C  Csus2 Csus4  C )
-Que a un tiro a bocajarro en el pulmón,
-G                   Fmaj7       C      G
-Que un tiro a quemarropa al corazón,
-
+que a un tiro a bocajarro en el pulmón,
+G                  Fmaj7        C   G7
+que un tiro a quemarropa al corazón.
 <span class="estribillo">
-C                 Fmaj7
-Quédate cierra la puerta,
-Dm7    G           Cmaj7  C
+C                  Fmaj7
+Quédate, cierra la puerta,
+Dm7     G          Cmaj7  C
 lánzame contra las cuerdas,
-Em7     Am      Ammaj7    Am/G D/F# Dm  G
-Luego desátame, más de la cuenta, déjame,
-             Cmaj7 C
+Em7     Am     Ammaj7    Am/G  D/F# Dm  G
+luego desátame más de la cuenta,    déjame,
+          Cmaj7 C
 no te arrepientas.
 </span>
 Las noches del café Madrid brillabas como el éxtasis,
-Mejor me voy.
-
-No es fácil confiar en mí, no digas que no te advertí,
-Que soy mejor.
-
+mejor me voy.
+No es fácil confiar en mí, no digas que no te advertí
+que soy mejor
 G                    Fmaj7       C      G
-Que un tiro a quemarropa al corazón
-
+que un tiro a quemarropa al corazón.
 <span class="estribillo">
-Quédate cierra la puerta,
+Quédate, cierra la puerta,
 lánzame contra las cuerdas,
-Luego desátame, más de la cuenta, déjame,
+Luego desátame más de la cuenta, déjame,
 no te arrepientas.
 </span>
 C
-Subía como el buen cristal
+Subía como el buen cristal,
 Fmaj7
-Tan puro que da miedo probarlo
+tan puro que da miedo probarlo.
 G
 Mis dedos llenos de alquitrán
 C
-Sufrían por no mancillarlo
+sufrían por no mancillarlo.
 
 C
-De pequeña no aprendió a nadar
+De pequeña no aprendió a nadar,
 Fmaj7
-Hace poco que me lo ha contado
+hace poco que me lo ha contado.
 G
 Ven, que yo te enseñaré a volar
 Fmaj7
-Mientras vienen los demás a nado
-
+mientras vienen los demás a nado.
 <span class="estribillo">
-Quédate cierra la puerta,
+Quédate, cierra la puerta,
 lánzame contra las cuerdas,
-Luego desátame, más de la cuenta, déjame,
+luego desátame más de la cuenta, déjame,
 no te arrepientas.
+</span><span class="solo">
+Fm*  Fmaj7
+Dm  Fm
+Cmaj7  C
 </span>
-       Fm* - Fmaj7
-       Dm - Fm
-       Cmaj7 - C
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

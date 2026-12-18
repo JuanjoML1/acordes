@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Muy bien",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "A",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Sidecars",
+            "num": 3,
+            "año": 2008
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,95 +49,98 @@
             </div>
         </div>
         <pre>
+<span class="solo">
 Intro: A  E  (x2)
-
-A
+</span>
+    A
 Muy bien, eso es todo lo que he oído desde que
-                            E
+                           E
 decidiste acurrucarte a mi lado, muy bien.
    A
-Lo sé, nunca hemos tenido nada que perder
-                                  E
+Lo sé, nunca hemos tenido nada que perder,
+                                 E
 hace mucho tiempo ya me has levantado, me has levantado.
-     A
-Tal vez, si supieras decidir
-                          E                 B
-sin tener apuntado en la mano que decir.
-
-                     E  B                 E
-Y no puedo volver atrás, cómo decirte que yo
-
- A    E    B     E
-No quiero verte más
-A     E       B     E
-a mi lado al despertar,
-A    B      Cº   C#m
-sé que te cuidarán
-       D      B   A
-tienes esa habilidad.
-
-A  E
-
-      A
-Muy bien, me dijiste cada vez que pregunté
-                                  E
-sobre cómo estás y qué tal has estado, muy bien.
     A
-Lo sé, supiste cómo llegar,
-                        E                   B
-lo dejaste todo en mis manos y lo perdí
-
-                     E  B                 E
+Tal vez, si supieras decidir
+                         E
+sin tener apuntado en la mano que decir.
+<span class="estribillo">
+B                  E     B                E
 Y no puedo volver atrás, cómo decirte que yo
-
-No quiero verte más
+A  E      B     E
+no quiero verte más
+A    E       B     E
 a mi lado al despertar,
-sé que te cuidarán
+A  B      Cº   C#m
+sé que te cuidarán,
+       D     B   A
+tienes esa habilidad.
+</span><span class="solo">
+A  E
+</span>
+    A
+Muy bien, me dijiste cada vez que pregunté
+                                 E
+sobre cómo estás y qué tal has estado, muy bien.
+   A
+Lo sé, supiste cómo llegar,
+                       E
+lo dejaste todo en mis manos y lo perdí.
+<span class="estribillo">
+B                  E     B                E
+Y no puedo volver atrás, cómo decirte que yo
+no quiero verte más
+a mi lado al despertar,
+sé que te cuidarán,
 tienes esa habilidad.
 
 No quiero verte más
 a mi lado al despertar,
-sé que te cuidarán
+sé que te cuidarán,
        D      B   E    E7
 tienes esa habilidad.
-
+</span><span class="solo">
 ( B  E (x2)  C#m  E  C#m  E  B  E )
-
+</span><span class="estribillo">
 No quiero verte más
 a mi lado al despertar,
-sé que te cuidarán
+sé que te cuidarán,
        D      B   E
 tienes esa habilidad.
 
 No quiero verte más
 a mi lado al despertar,
-sé que te cuidarán
+sé que te cuidarán,
        D      B   A
 tienes esa habilidad.
+</span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

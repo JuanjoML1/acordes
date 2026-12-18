@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Todo es mentira",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "G",
+        "cejilla": "cej1"
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Cuestión de gravedad",
+            "num": 12,
+            "año": 2018
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,106 +49,106 @@
             </div>
         </div>
         <pre>
-Cej1
-
+<span class="solo">
 Intro: G  C (x4)
-
+</span>
    G             D                      Em
-Mentías cuando decías que era la última vez
-              D                  C
-Cuando me hablabas para toda la vida
-             Am                  D
-Mientras me hacías el amor, mentías
+Mentías cuando decías que era la última vez,
+            D                   C
+cuando me hablabas para toda la vida,
+              Am              D
+mientras me hacías el amor mentías.
 
-Llovía y me creí lo que quería creer
-Te vi venir y no busqué una salida
-Aunque quisieras ser sincera, mentías
-
+Llovía y me creí lo que quería creer,
+te vi venir y no busqué una salida,
+aunque quisieras ser sincera mentías.
 <span class="estribillo">
-         Em                  Bm
+         Em              Bm
 Prefiero no hacer más preguntas
-            C           G
-Ni apuntarte con el dedo
-Am              C             D
-No te conozco, no sé si quiero
+       C            G
+ni apuntarte con el dedo,
+Am             C            D
+no te conozco, no sé si quiero.
 
-G   Am          G         C
-Ya no voy a guardarte el sitio
-G   Am         Em        D
-Lo llenaré de polvo y vicio
-C             G
+G  Am           G        C
+Ya no voy a guardarte el sitio,
+G  Am         Em      D
+lo llenaré de polvo y vicio.
+C            G
 Ya no te sacaré de quicio
 Am   Em7       C        D
-Y no voy a guardarte el sitio
-</span>
+y no voy a guardarte el sitio.
+</span><span class="solo">
 ( G  C ) x2
-
-Sabías que yo tenía mucho más que perder
-Que todo es culpa de un impulso suicida
-Cuando decías la verdad, mentías
+</span>
+Sabías que yo tenía mucho más que perder,
+que todo es culpa de un impulso suicida,
+cuando decías la verdad mentías.
 
 Quería que nada fuera como la última vez
-Y no cortar tu droga con mercromina
-Ya da igual, todo es mentira
-
+y no cortar tu droga con mercromina,
+ya da igual, todo es mentira.
 <span class="estribillo">
-Am           Dsus4            D
-Lo reconozco me has cogido al vuelo
+Am            Dsus4            D
+Lo reconozco: me has cogido al vuelo,
 Am              C             D
-No te conozco, no sé si quiero
+no te conozco, no sé si quiero.
 
 G  Am           C        D
-Ya no voy a guardarte el sitio
+Ya no voy a guardarte el sitio,
 G  Am         C       D
-Lo llenaré de polvo y vicio
+lo llenaré de polvo y vicio.
 Em D         G     C
-Ya no te sacaré de quicio
+Ya no te sacaré de quicio,
 Am        D
-No va a hacer falta
+no va a hacer falta.
 
-Ya no voy a guardarte el sitio
-Lo llenaré de polvo y vicio
-Serás mi nuevo sacrificio
-Y no voy a guardarte el sitio
-</span>
+Ya no voy a guardarte el sitio,
+lo llenaré de polvo y vicio.
+Serás mi nuevo sacrificio,
+y no voy a guardarte el sitio.
+</span><span class="solo">
 ( Em  Bm  C  G  //  Em  Bm  C  D )
+</span><span class="estribillo">
+Ya no voy a guardarte el sitio,
+lo llenaré de polvo y vicio.
+Ya no te sacaré de quicio,
+no va a hacer falta.
 
-<span class="estribillo">
-Ya no voy a guardarte el sitio
-Lo llenaré de polvo y vicio
-Ya no te sacaré de quicio
-No va a hacer falta
-
-Ya no voy a guardarte el sitio
-Lo llenaré de polvo y vicio
-Serás mi nuevo sacrificio
-Y no voy a guardarte el sitio
-</span>
+Ya no voy a guardarte el sitio,
+lo llenaré de polvo y vicio.
+Serás mi nuevo sacrificio,
+y no voy a guardarte el sitio.
+</span><span class="solo">
 ( G  C (x3)  F-C-G )
+</span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

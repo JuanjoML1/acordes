@@ -7,20 +7,34 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Todos mis males",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "G",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Fuego cruzado",
+            "num": 8,
+            "año": 2014
+        },
+        {
+            "autor": "Sidecars",
+            "album": "Contra las cuerdas",
+            "num": 5,
+            "año": 2016
+        },
+        {
+            "autor": "Sidecars",
+            "album": "Cuestión de gravedad",
+            "num": 13,
+            "año": 2018
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,8 +61,9 @@
             </div>
         </div>
         <pre>
+<span class="solo">
 Intro: G
-
+</span>
 G                             C    (Cmaj7)
 Con la sinceridad de los suicidas,
                      D
@@ -59,7 +74,6 @@ que leerás algún día.
 No esperes encontrar mi despedida,
 yo no voy a marcharme
 hasta que tú me lo pidas.
-
 <span class="estribillo">
 Em               Am
 Ya casi no me desvelo,
@@ -86,7 +100,6 @@ aunque tú no me lo pidas.
 Tenía que cuidar mi doble vida,
 y no he podido darte
 lo que tu merecías.
-
 <span class="estribillo">
 Ya casi no me desvelo.
 Atándome una soga al cuello,
@@ -97,10 +110,9 @@ Déjalo estar, no pudo ser, tendré que acostumbrarme.
 Días de paz, lunas de miel, duraron un instante.
 ¿Quién va a curarme a mí todos mis males?
 Echo la vista atrás y sigo siendo el más cobarde.
-</span>
+</span><span class="solo">
 ( G  B7  Em-D-C  G  D-E )
-
-<span class="estribillo">
+</span><span class="estribillo">
          A            F#m     Bm             E
 Déjalo estar, no pudo ser, tendré que acostumbrarme.
         A             F#m     Bm          E
@@ -115,29 +127,32 @@ Echo la vista atrás.
 Echo la vista atrás, sigo siendo el más cobarde.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

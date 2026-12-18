@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Noches de guardia",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "F",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Ruido de fondo",
+            "num": 10,
+            "año": 2020
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,101 +49,99 @@
             </div>
         </div>
         <pre>
+<span class="solo">
 Intro: F  Fmaj7  Bb  Bb(E)  C
-
+</span>
 F                     Am7
-Dime qué hacer cuando todo está mal
-      Dm7                C                 Bb   C
-O si todo va bien, pero ya no soportas el bucle
- F                   C
-Debes saber que no tienes rival
-         Dm7
-Que lo puedo entender
+Dime qué hacer cuando todo está mal,
+     Dm7                C                 Bb    C
+o si todo va bien, pero ya no soportas el bucle.
+F                  C
+Debes saber que no tienes rival,
+       Dm7
+que lo puedo entender
         F7                   Bb
-Y que a veces nos ciegan las luces
-                F   Am
-Y el viento de cara
-Dm          D#
-Parece que ruge
-                C
-Las noches de guardia
-
+y que a veces nos ciegan las luces
+               F  Am Dm        D#
+y el viento de cara parece que ruge,
+              C
+las noches de guardia.
 <span class="estribillo">
-C                    Bb
-Que nadie cambie tu mundo
-  C                    F
-Que nadie lime tus garras
- C                Bb
-Mejor morirte de gusto
- C                     Dm   C-Dm
-Que envejecer con las ganas
-         C        Bb
-Mejor coger el impulso
- C                       F
-Si el viento aviva las llamas
-</span>
+C                   Bb
+Que nadie cambie tu mundo,
+C                  F
+que nadie lime tus garras,
+C                Bb
+mejor morirte de gusto
+C                     Dm    C Dm
+que envejecer con las ganas,
+        C        Bb
+mejor coger el impulso
+C                      F
+si el viento aviva las llamas.
+</span><span class="solo">
 ( F  Fmaj7  Bb  Bb(E)  C )
-
-Dime qué hacer cuando vas a explotar
-Todo está del revés y no sé devolverlo a su sitio
-Debes saber si te vuelve a pasar
-Que me puedes morder
-Y no voy a quejarme de vicio
-Si el viento de cara
-Nos saca de quicio
-Y gritas de rabia
-
-<span class="estribillo">
-C                  Bb
-Que no desvíen tu rumbo
- C                   Dm
-Aunque te cojan las balas
-Am                 Bb
-Aunque te tomen el pulso
-                   C
-Y notes que se dispara
-
-Que nadie cambie tu mundo
-Que nadie lime tus garras
-Mejor morirte de gusto
-Que envejecer con las ganas
-Mejor coger el impulso
-Si el viento aviva las llamas
 </span>
-( F  F+  F6  F7  Bb  C ) (x2)
-
+Dime qué hacer cuando vas a explotar,
+todo está del revés y no sé devolverlo a su sitio.
+Debes saber si te vuelve a pasar
+que me puedes morder
+y no voy a quejarme de vicio,
+si el viento de cara nos saca de quicio
+y gritas de rabia.
 <span class="estribillo">
-Que nadie cambie tu mundo
-Que nadie lime tus garras
-Mejor morirte de gusto
-Que envejecer con las ganas
-Mejor coger el impulso
-Si el viento aviva las llamas
+C                 Bb
+Que no desvíen tu rumbo
+C                   Dm
+aunque te cojan las balas,
+Am                 Bb
+aunque te tomen el pulso
+                  C
+y notes que se dispara.
+
+Que nadie cambie tu mundo,
+que nadie lime tus garras,
+mejor morirte de gusto
+que envejecer con las ganas,
+mejor coger el impulso
+si el viento aviva las llamas.
+</span><span class="solo">
+( F  F+  F6  F7  Bb  C ) (x2)
+</span><span class="estribillo">
+Que nadie cambie tu mundo,
+que nadie lime tus garras,
+mejor morirte de gusto
+que envejecer con las ganas,
+mejor coger el impulso
+si el viento aviva las llamas.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

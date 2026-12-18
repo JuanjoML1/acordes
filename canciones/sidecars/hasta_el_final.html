@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Hasta el final",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "G",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Fuego cruzado",
+            "num": 9,
+            "año": 2014
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,103 +49,97 @@
             </div>
         </div>
         <pre>
+<span class="solo">
 Intro: G  F  (x4)
-
-G           G+                    G             G+
+</span>
+G             G+                  G             G+
 Rubia de sal, cogiendo olas a la orilla del mar.
             C       D            G             F
 Desapareces sola, dejando que vuelen las horas.
 
 G             G+                    G            G+
 Placa inmortal, tú te paseas como estrella fugaz,
-                  C                                    D
+                  C                                       D
 mientras te miran todos. ¿Sabes cuánto pido para estar contigo?
-
 <span class="estribillo">
-G         G/F#           Am
-Una de arena y dos de cal
-     D
-para los vencidos.
-G         G/F#          Am
+G         G/F#        Am       D
+Una de arena y dos de cal para los vencidos.
+G          G/F#      Am
 Si a la primera sale mal,
-      D        C
-tendremos que quedarnos
-          G
-siempre hasta el final,
-  D                     G
+   D             C                 G
+tendremos que quedarnos siempre hasta el final,
+D                        G
 para comprobar que todo acaba.
-    C              G
+  C            G
 Besarnos antes de saltar,
-    D                 Em    D       A
+D                      Em    D      A
 para derramarnos la verdad sobre la cara
-      C            D
+      C                D
 y que ya no puedas escapar.
-</span>
+</span><span class="solo">
 ( G  F ) x2
-
+</span>
 Puedes pasar bajo mi tela y si te quieres marchar.
 Esto va a traer cola, ya tengo a punto mi pistola.
 
 Juego de azar, lo meto todo al trece y luego verás
 que no amaneces sola. ¿Sabes cuantos kilos pesan mis motivos?
-
 <span class="estribillo">
-Una de arena y dos de más
-para los vencidos.
+Una de arena y dos de más para los vencidos.
 Si a la primera sale mal,
-tendremos que quedarnos
-siempre hasta el final,
+tendremos que quedarnos siempre hasta el final,
 para comprobar que todo acaba.
 Besarnos antes de saltar,
 para derramarnos la verdad sobre la cara
 y que ya no puedas escapar.
-</span>
+</span><span class="solo">
 ( Em  D  A  C ) x2
-
-Em            D               A    C
+</span>
+Em          D              A      C
 Vamos a blindar nuestros ombligos,
-Em             D              A
+Em          D              A
 voy a acordonar nuestro destino.
 <span class="estribillo">
      C
 Para que no puedas irte
-      D        C
-tendremos que quedarnos
-          G
-siempre hasta el final,
-  D                     G
+   D             C                 G
+tendremos que quedarnos siempre hasta el final,
+D                        G
 para comprobar que todo acaba.
-    C              G
+  C            G
 Besarnos antes de saltar,
-    D                 Em    D       A
+D                      Em    D      A
 para derramarnos la verdad sobre la cara
       C            D   G   F  G  F  G
 y que ya no puedas escapar.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

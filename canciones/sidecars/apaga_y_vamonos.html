@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Apaga y vámonos",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "C",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Cremalleras",
+            "num": 4,
+            "año": 2010
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,77 +49,80 @@
             </div>
         </div>
         <pre>
-C
+  C
 Estalla y ve con Dios, ya sabe tu nombre, ya ha pasado lista.
-Estaba entre los dos andando en un hilo, corriendo con prisa.
-                      Cmaj7
-Con mesa para dos, la flor se marchita,
-   Em7                F                      C
-no encuentro salida y no sé si quisiera salir,
-F                       C             G
-esto no está hecho para mí, el sin ti.
-F                     C    Am
-Por si te pierdo dejaré señales de humo y fuego
-         G
-y mil prendas por el suelo.
 
+Estaba entre los dos andando en un hilo, corriendo con prisa,
+                      Cmaj7
+con mesa para dos, la flor se marchita,
+     Em7              F                   C
+no encuentro salida y no sé si quisiera salir,
+F                       C          G
+esto no está hecho para mí, el sin ti.
+F                    C    Am
+Por si te pierdo dejaré señales de humo y fuego
+      G
+y mil prendas por el suelo.
 <span class="estribillo">
 C     G       Dm7    F
-No te vamos a ver si sigues cayendo
+No te vamos a ver si sigues cayendo,
    C      G     Dm7                 G  C
-en vez de serte fiel, quiero verte comerme.
-</span>
+en vez de serte fiel quiero verte comerme.
+</span><span class="solo">
 ( C  Cmaj7 )
-
+</span>
 C
 Pesé tanto dolor que rompí la balanza y colgué la llamada,
+
 tal vez tenías razón, que yo andaba fuera de estar a tu vera.
                          Cmaj7
 Apaga y vámonos. Fue mi amor y tu lucha
-  Em7                    F                      C
-luchando en un ring para dos, que se aman a puñetazos,
+  Em7                    F                     C
+luchando en un ring para dos que se aman a puñetazos,
      F                        C           G
 inventándose un amor de contrabando no buscado.
-F                    C             Am
-Con corazones por el suelo, que confunden y lo saben
+F                    C            Am
+Con corazones por el suelo que confunden y lo saben
      G
 su nosotros con su ego.
-
 <span class="estribillo">
 C     G       Dm7    F
-No te vamos a ver si sigues cayendo
+No te vamos a ver si sigues cayendo,
    C      G     Dm7                 G  C
-en vez de serte fiel, quiero verte comerme.
+en vez de serte fiel quiero verte comerme.
 
 C     G       Dm7    F
-No te vamos a ver si sigues cayendo
+No te vamos a ver si sigues cayendo,
    C      G     Dm7                 G  C
-en vez de serte fiel, quiero verte comerme.
+en vez de serte fiel quiero verte comerme.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

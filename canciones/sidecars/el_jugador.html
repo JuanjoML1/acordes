@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "El jugador",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "A",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Sidecars",
+            "num": 1,
+            "año": 2008
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,83 +49,87 @@
             </div>
         </div>
         <pre>
+<span class="solo">
 Intro: A  D  A  D  Bm  E  C#  F#m
-
+</span>
 F#m                                        A
 Cansado sin mirar la hora, para mí no amanecía.
-F#m                                            A
+F#m                                           A
 Qué desesperación, la aguja del reloj no se movía.
-E     Bm           F#m     A     D     E       Fº    F#m
+E    Bm           F#m     A      D     E       Fº    F#m
 La paciencia terminó y la melodía desentona en mi canción.
 
-F#m                                        A
+F#m                                       A
 Las ganas de jugar subían a medida que perdía.
-F#m                                   A
+F#m                                  A
 Tuve que apostar, recuperar lo que tenía.
-E      Bm           F#m      A       D     E
+E     Bm            F#m      A        D   E
 Nunca fui buen perdedor y me resistía a decirte:
-
 <span class="estribillo">
-         A       D             A       D
+       A        D             A       D
 "Ya no puedo más, duele mucho respirar,
-           Bm        E                A     A7
+           Bm       E                A   A7
 nunca digo la verdad, no tengo esa facilidad.
-       D     E             A        F#m
+      D      E            A         F#m
 Qué necesidad de poner punto y final
-              Bm            E    Fº    F#m
+             Bm             E    Fº F#m
 sin saber lo que vendrá que ya está bien."
 </span>
-F#m                                          A
+F#m                                         A
 De tanto decorar verdades resultaron ser mentiras.
-F#m                                             A
+F#m                                            A
 Enfermo por jugar mi vida a ver la carta que salía.
-E      Bm           F#m      A       D     E
+E     Bm            F#m      A        D   E
 Nunca fui buen perdedor y me resistía a decirte:
 
 <span class="estribillo">
-         A       D             A       D
+       A        D             A       D
 "Ya no puedo más, duele mucho respirar,
-           Bm        E                A     A7
+           Bm       E                A   A7
 nunca digo la verdad, no tengo esa facilidad.
-       D     E             A        F#m
+      D      E            A         F#m
 Qué necesidad de poner punto y final
-              Bm            E         A
+             Bm             E       A
+sin saber lo que vendrá que ya está bien."
+</span><span class="solo">
+( B  E  B  E  B  E  A  F# )
+</span><span class="estribillo">
+       B        E             B       E
+"Ya no puedo más, duele mucho respirar,
+           C#m      F#               B   B7
+nunca digo la verdad, no tengo esa facilidad.
+      E      F#           B         G#m
+Qué necesidad de poner punto y final
+             C#m            F#   Gº G#m
 sin saber lo que vendrá que ya está bien."
 </span>
-( B  E  B  E  B  E  A  F# )
-
-         B       E             B       E
-"Ya no puedo más, duele mucho respirar,
-           C#m      F#                B     B7
-nunca digo la verdad, no tengo esa facilidad.
-       E     F#            B        G#m
-Qué necesidad de poner punto y final
-              C#m           F#    Gº    G#m
-sin saber lo que vendrá que ya está bien."
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

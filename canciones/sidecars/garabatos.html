@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Garabatos",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "G",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Ruido de fondo",
+            "num": 2,
+            "año": 2020
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,104 +49,105 @@
             </div>
         </div>
         <pre>
-G
+      G
 Te desvelas con el ruido
-D                    B               Em
-Y te asaltan los fantasmas de la noche
-D                                   C
-Aunque suenan familiares ya sus voces
-D
-Es lo malo conocido
+      D             B            Em
+y te asaltan los fantasmas de la noche,
+       D                        C
+aunque suenan familiares ya sus voces,
+      D
+es lo malo conocido.
 
-G
+      G
 Se amotinan los sentidos
-D                      B                  Em
-Cuando crees haber perdido un poco el norte
-D                                  A
-Y dibujas puertas sobre el horizonte
-C                       D
-Donde nada está prohibido
-
+       D              B               Em
+cuando crees haber perdido un poco el norte
+    D                          A
+y dibujas puertas sobre el horizonte
+      C              D
+donde nada está prohibido.
 <span class="estribillo">
-Am
+     Am
 Si salieras de tu realidad
      G/B
-Y lo vieras como los demás
-C                         D
-Ojalá pudiera ser testigo
+y lo vieras como los demás,
+   C                      D
+ojalá pudiera ser testigo.
 
-                 G                  D
-Aguanta un poco más y quédate al final
-              Am
-Dan ganas de volarlo por los aires
-C                   Cm          G
-Y dejar que nos arrastre el huracán
+                G                  D
+Aguanta un poco más y quédate al final,
+               Am
+dan ganas de volarlo por los aires
+    C            Cm             G
+y dejar que nos arrastre el huracán.
             B               Em           Emmaj7
 Espera mi señal y sigue caminando por el cable
        Em7            C#m7b5       Am      D
-Cuando notes que ha pasado el temporal
+cuando notes que ha pasado el temporal.
 </span>
-G
+      G
 Se disparan tus latidos
-D             B               Em
-Y tus sábanas parecen garabatos
-D                             C
-Te retumban los oídos hace rato
-D
-El estruendo de un suspiro
-
+      D         B         Em
+y tus sábanas parecen garabatos,
+     D                     C
+te retumban los oídos hace rato,
+     D
+el estruendo de un suspiro.
 <span class="estribillo">
 Si salieras de tu realidad
-Y lo vieras como los demás
-Ojalá pudiera ser testigo
+y lo vieras como los demás,
+ojalá pudiera ser testigo.
 
-Aguanta un poco más y quédate al final
-Dan ganas de volarlo por los aires
-Y dejar que nos arrastre el huracán
+Aguanta un poco más y quédate al final,
+dan ganas de volarlo por los aires
+y dejar que nos arrastre el huracán.
 Espera mi señal y sigue caminando por el cable
-Cuando notes que ha pasado el temporal
-</span>
+cuando notes que ha pasado el temporal.
+</span><span class="solo">
 (    )
-
-<span class="estribillo">
-Aguanta un poco más y quédate al final
-Dan ganas de volarlo por los aires
-Y dejar que nos arrastre el huracán
+</span><span class="estribillo">
+Aguanta un poco más y quédate al final,
+dan ganas de volarlo por los aires
+y dejar que nos arrastre el huracán.
             B               Em           Emmaj7
 Espera mi señal y sigue caminando por el cable
        Em7            C#m7b5       Em  Emmaj7  Em7  C#m7b5
-Cuando notes que ha pasado el temporal
+cuando notes que ha pasado el temporal.
 </span>
-Em                Emmaj7
-Volaremos por los aires
-Em7               C#m7b5         Em
-Dejaremos que lo arrastre el huracán
-
+    Em            Emmaj7
+Volaremos por los aires,
+    Em7           C#m7b5         Em
+dejaremos que lo arrastre el huracán.
+<span class="solo">
 Em  Emmaj7  Em7  C#m7b5  Em
+</span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

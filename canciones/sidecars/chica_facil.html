@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Chica fácil",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "G",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Sidecars",
+            "num": 7,
+            "año": 2008
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,22 +49,22 @@
             </div>
         </div>
         <pre>
+<span class="solo">
 Intro: G  F (x4)
-
-   G               C          D         G
-La primera vez, vestías tu sonrisa preferida
-C            D           G
+</span>
+      G           C          D         G
+La primera vez vestías tu sonrisa preferida,
+  C        D          G
 tenías una noche divertida,
-C            D           G           D
-reías hasta hacerme enloquecer
+  C           D            G   D7
+reías hasta hacerme enloquecer.
 
-    G            F           C           G
-Parecías ser, la chica más bonita de Almería
+    G           F           C           G
+Parecías ser la chica más bonita de Almería,
     C         D            G
 tan mala como guapa y lo sabías,
   F           C             G
-pero eso lo tenías que esconder
-
+pero eso lo tenías que esconder.
 <span class="estribillo">
      Em         C
 Si dejarte ir salió mucho más claro
@@ -71,54 +73,56 @@ que quedarme aquí solo pensando
    D/F#     C#º      D
 lo que pudo ser y no fue.
 
-G           C   G   D            C    D
-Tienes el sabor del rock, de camerino fácil
+G           C   G   D           C    D
+Tienes el sabor del rock de camerino fácil,
 G          C G  D             Am   C
-Llevas esa onda soul de princesita dócil.
+llevas esa onda soul de princesita dócil.
 </span>
 Me enteré que tú no habías sido la elegida,
-que así sueles pasar tu día a día
-Pensé que lo debía merecer.
+que así sueles pasar tu día a día,
+pensé que lo debía merecer.
 
-Te supe entender, así se puede resumir mi vida
-En un vigil de pelvis parecidas
-Pero ahora hemos cambiado de papel.
-
+Te supe entender, así se puede resumir mi vida,
+en un vigil de pelvis parecidas
+pero ahora hemos cambiado de papel.
 <span class="estribillo">
 Si dejarte ir salió mucho más claro
 que quedarme aquí solo pensando
-lo que pudo ser, y no fue.
+lo que pudo ser y no fue.
 
-Tienes el sabor del rock, de camerino fácil
-Llevas esa onda soul, de pricesita dócil
+Tienes el sabor del rock de camerino fácil,
+llevas esa onda soul de pricesita dócil.
 
-Sola con tu cinturón y con tu aspecto frágil
-Nadie quiere autocontrol con una chica fácil.
+Sola con tu cinturón y con tu aspecto frágil,
+nadie quiere autocontrol con una chica fácil.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

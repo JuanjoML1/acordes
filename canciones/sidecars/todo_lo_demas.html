@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Todo lo demás",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "A",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Sidecars",
+            "num": 10,
+            "año": 2008
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,79 +49,80 @@
             </div>
         </div>
         <pre>
-D           A             D             E
-uuuuuuuu   uuuuuuuuu     uuuuuuuuuuuuuuuuuuuu
-
-          A    D       G        D
+<span class="solo">
+Intro: D  A  D  E
+</span>
+        A      D       G         D
 Te veo aquí, callada, eres una monada.
-A               G    D   D#   E
+ A              G    D  D# E
 ¿Quieres que te diga qué decir?
-         A     D           G           D
+           A       D       G           D
 Es que sin nadie a tu lado tú no vales nada.
-E            D        G   G#   A
-necesitas que te digan ven aquí.
-
+E         D            G  G# A
+necesitas que te diga "ven aquí".
 <span class="estribillo">
-G              D                   A                  F#m
+G          D                  A              F#m
 Diciendo bobadas, cantando chorradas esperas conversación
-        Bm     C#m      D           D#º
-y llego yo, te toco, te froto poco a poco
-E
+        Bm     C#m      D            D#º
+y llego yo, te toco, te froto poco a poco,
+  E
 hagamos juntos esta canción.
 
              D  A
-Y todo lo demás, me sabe a poco.
-    D                  A
-si solo con pensar en ti ya me coloco.
-Bm                    G                     E
+Y todo lo demás me sabe a poco,
+    D                 A
+si sólo con pensar en ti ya me coloco.
+    Bm                G                     E
 No existe una droga mejor en cualquier situación, en cualquier situación.
 </span>
-Y luego voy, te tomo, recorro todo el lomo
+Y luego voy, te tomo, recorro todo el lomo,
 hago que grites, grites por mí.
 Es que si me he marchado, tu voz he sepultado,
-necesitas que te diga, "ven aquí".
-
+necesitas que te diga "ven aquí".
 <span class="estribillo">
 Diciendo bobadas, cantando chorradas esperas conversación
-y llego yo, te toco, te froto poco a poco.
+y llego yo, te toco, te froto poco a poco,
 hagamos juntos esta canción.
 
-Y todo lo demás, me sabe a poco.
-si solo con pensar en ti ya me coloco.
+Y todo lo demás me sabe a poco,
+si sólo con pensar en ti ya me coloco.
 No existe una droga mejor en cualquier situación, en cualquier situación.
 
-Y todo lo demás, me sabe a poco.
-si solo con pensar en ti ya me coloco.
+Y todo lo demás me sabe a poco,
+si sólo con pensar en ti ya me coloco.
 No existe una droga mejor en cualquier situación, en cualquier situación.
 
-Y todo lo demás, me sabe a poco.
-si solo con pensar en ti
-y todo lo demás, y todo lo demás. Todo lo demás
+Y todo lo demás me sabe a poco,
+si sólo con pensar en ti,
+y todo lo demás, y todo lo demás, todo lo demás.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

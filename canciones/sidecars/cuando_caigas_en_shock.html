@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Cuando caigas en shock",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "G",
+        "cejilla": "cej2"
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Cuestión de gravedad",
+            "num": 8,
+            "año": 2018
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,78 +49,77 @@
             </div>
         </div>
         <pre>
-Cej1
-
+<span class="solo">
 Intro: Am  C  G  D  Am  D  G
-
+</span>
 G                                Am
-No sé qué decir, soy consciente, pudo ser peor
-D                               G
-no lo vi venir y el tiempo no para
+No sé qué decir, soy consciente, pudo ser peor,
+D                             G
+no lo vi venir y el tiempo no para.
 G                                  Am
-Deja entrar la luz, sube y ponle altura al vértigo
-D                               G
+Deja entrar la luz, sube y ponle altura al vértigo,
+D                             G
 levantar tu cruz no sirvió de nada,
 C           G    Em      C         D
-vernos de pasada ni suplicar por favor
-
+vernos de pasada ni suplicar por favor.
 <span class="estribillo">
-    Am                       D                      G     Em
-Cerraré cuando salgas, cambiaré el nombre y la dirección
+     Am                      D                     G     Em
+Cerraré cuando salgas, cambiaré el nombre y la dirección,
     Am                     D                   G
-pagaré lo que valgas, llámame cuando caigas en shock
+pagaré lo que valgas, llámame cuando caigas en shock.
      Am                    D                   G    Em
-volveré a las andadas, dejaré que me partas en dos
+Volveré a las andadas, dejaré que me partas en dos,
       Am       D                G
-que importa si puedes permitírtelo
+qué importa si puedes permitírtelo.
 </span>
-Donde estabas tú cuando se rompió mi corazón
-Surcando el cielo azul no bajabas la mirada
-Vuelvo a amanecer otra vez desnudo y tóxico
-Tres meses después no ha cambiado nada
-Cuatro madrugadas para olvidarte mejor
-
+Donde estabas tú cuando se rompió mi corazón,
+surcando el cielo azul no bajabas la mirada.
+Vuelvo a amanecer otra vez desnudo y tóxico,
+tres meses después no ha cambiado nada.
+Cuatro madrugadas para olvidarte mejor.
 <span class="estribillo">
-Cerraré cuando salgas, cambiaré el nombre y la dirección
-pagaré lo que valgas, llámame cuando caigas en shock
-volveré a las andadas dejaré que me partas en dos
-que importa si puedes permitírtelo
-</span>
+Cerraré cuando salgas, cambiaré el nombre y la dirección,
+pagaré lo que valgas, llámame cuando caigas en shock.
+Volveré a las andadas, dejaré que me partas en dos,
+qué importa si puedes permitírtelo.
+</span><span class="solo">
 F C G D
 F C G D
 F C G D
 A#-F C-G D
-
-<span class="estribillo">
-Cerraré cuando salgas, cambiaré el nombre y la dirección
-pagaré lo que valgas, llámame cuando caigas en shock
-volveré a las andadas dejaré que me partas en dos
-que importa si puedes permitírtelo
+</span><span class="estribillo">
+Cerraré cuando salgas, cambiaré el nombre y la dirección,
+pagaré lo que valgas, llámame cuando caigas en shock.
+Volveré a las andadas, dejaré que me partas en dos,
+qué importa si puedes permitírtelo.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

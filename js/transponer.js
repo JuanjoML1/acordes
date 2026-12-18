@@ -1,194 +1,201 @@
 /* =====================================================
    transponer.js
-   Transposición robusta para cantoral HTML en <pre>
+   Transposición y cambio de cifrado para canciones en <pre>
+   Requiere acordes.js cargado previamente
    ===================================================== */
 
-/* Índice cromático */
-const NOTES_LATIN = ["Do", "Do#", "Re", "Mib", "Mi", "Fa", "Fa#", "Sol", "Sol#", "La", "Sib", "Si"];
-const NOTES_EN = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+/* =====================================================
+   1. GUARDAR ORIGINALES Y DETECTAR CIFRADO
+   ===================================================== */
 
-/* Mapa nota → índice */
-const NOTE_INDEX = {
-    "Do": 0, "Do#": 1, "Reb": 1,
-    "Re": 2, "Re#": 3, "Mib": 3,
-    "Mi": 4,
-    "Fa": 5, "Fa#": 6, "Solb": 6,
-    "Sol": 7, "Sol#": 8, "Lab": 8,
-    "La": 9, "La#": 10, "Sib": 10,
-    "Si": 11,
-    "C": 0, "C#": 1, "Db": 1,
-    "D": 2, "D#": 3, "Eb": 3,
-    "E": 4,
-    "F": 5, "F#": 6, "Gb": 6,
-    "G": 7, "G#": 8, "Ab": 8,
-    "A": 9, "A#": 10, "Bb": 10,
-    "B": 11
-};
-
-/* Regex acorde */
-const CHORD_REGEX =
-    /(Do#|Re#|Fa#|Sol#|La#|Reb|Mib|Solb|Lab|Sib|Do|Re|Mi|Fa|Sol|La|Si|C#|D#|F#|G#|A#|Db|Eb|Gb|Ab|Bb|C|D|E|F|G|A|B)(m|maj7|7|sus4|sus2|º7|º|\+|m7b5)?/g;
-
-/* Guardar originales y detectar cifrado */
 const PRE_ORIGINALS = [];
 const PRE_CIFRADOS = [];
+
 document.querySelectorAll("pre").forEach(pre => {
     const original = pre.innerHTML;
     PRE_ORIGINALS.push(original);
 
-    // Detectar cifrado a partir de los acordes originales
-    const esIngles = /\b(C|D|E|F|G|A|B)(#|b)?(m|maj7|7|sus4|sus2)?\b/.test(
-        original.replace(/<[^>]*>/g, "")
-    );
-
-    PRE_CIFRADOS.push(esIngles ? "english" : "latin");
+    let latinas = 0;
+    let inglesas = 0;
+    original.split("\n").forEach(linea => {
+        if (!isChordLine(linea)) return;
+        recorrerAcordes(linea, raiz => {
+            if (cifradoDeRaiz(raiz) === "latin") latinas++;
+            else inglesas++;
+        });
+    });
+    PRE_CIFRADOS.push(inglesas > latinas ? "english" : "latin");
 });
-let currentCifrado = null;
+
+let currentCifrado = PRE_CIFRADOS[0] || "latin";
 let currentSemitones = 0;
 
-/* Detecta si una línea es SOLO acordes */
-function isChordLine(line) {
-    const stripped = line
-        .replace(CHORD_REGEX, "")
-        .replace(/[()\[\]]/g, "")
-        .replace(/\s+/g, "");
-    return stripped.length === 0;
-}
+/* =====================================================
+   2. TONALIDAD ORIGINAL
+   =====================================================
+   Se toma de los metadatos (musica.tono) y, si no hay, del primer acorde.
+   Sirve para decidir si al transportar se escribe con # o con b
+   (p. ej. en Fa o en Sib se escribe Sib/Bb, no La#/A#). */
 
-/* Transpone acordes de una línea */
-function transposeLine(line, semitones, notesArray) {
-    return line.replace(CHORD_REGEX, (match, root, quality) => {
-        const index = NOTE_INDEX[root];
-        if (index === undefined) return match;
-        const newIndex = (index + semitones + 12) % 12;
-        return notesArray[newIndex] + (quality || "");
-    });
-}
+function leerTonalidad() {
+    let encontrada = null;
+    const guardar = (raiz, alt, tipo) => {
+        if (encontrada) return;
+        encontrada = {
+            indice: noteIndex(raiz, alt),
+            menor: /^(m(?!aj)|min)/.test(tipo || "")
+        };
+    };
 
-/* Transponer un <pre> completo */
-function transposePre(pre, semitones, notesArray) {
-
-    let html = pre.innerHTML;
-
-    /* 1️⃣ Guardar spans ag / gr */
-    const spanMap = [];
-    html = html.replace(
-        /<span class="(ag|gr)">.*?<\/span>/g,
-        match => {
-            const key = `@@SPAN${spanMap.length}@@`;
-            spanMap.push(match);
-            return key;
-        }
-    );
-
-    /* 2️⃣ Procesar por líneas */
-    const lines = html.split("\n").map(line =>
-        isChordLine(line)
-            ? transposeLine(line, semitones, notesArray)
-            : line
-    );
-
-    html = lines.join("\n");
-
-    /* 3️⃣ Restaurar spans */
-    spanMap.forEach((span, i) => {
-        html = html.replace(`@@SPAN${i}@@`, span);
-    });
-
-    pre.innerHTML = html;
-}
-
-/* Transponer todo */
-function transposeAll(semitones) {
-    currentSemitones += semitones;
-
-    document.querySelectorAll("pre").forEach((pre, i) => {
-        const cifrado = currentCifrado || PRE_CIFRADOS[i];
-
-        const notesArray = cifrado === "latin"
-            ? NOTES_LATIN
-            : NOTES_EN;
-
-        pre.innerHTML = PRE_ORIGINALS[i];
-        transposePre(pre, currentSemitones, notesArray);
-    });
-}
-
-/* Cambiar cifrado */
-function toggleCifrado() {
-    // Si todavía no se ha cambiado manualmente,
-    // partir del cifrado original de la primera canción.
-    if (currentCifrado === null) {
-        currentCifrado = PRE_CIFRADOS[0] || "latin";
+    const script = document.querySelector('script[type="application/json"][id$="-metadata"]');
+    if (script) {
+        try {
+            const tono = JSON.parse(script.textContent)?.musica?.tono;
+            if (tono) recorrerAcordes(String(tono), guardar);
+        } catch (e) { /* metadatos no válidos: se usa el primer acorde */ }
     }
-
-    currentCifrado = currentCifrado === "latin"
-        ? "english"
-        : "latin";
-
-    document.querySelectorAll("pre").forEach((pre, i) => {
-        const notesArray = currentCifrado === "latin"
-            ? NOTES_LATIN
-            : NOTES_EN;
-
-        pre.innerHTML = PRE_ORIGINALS[i];
-        transposePre(pre, currentSemitones, notesArray);
-    });
+    if (!encontrada) {
+        for (const html of PRE_ORIGINALS) {
+            for (const linea of html.split("\n")) {
+                if (isChordLine(linea)) recorrerAcordes(linea, guardar);
+                if (encontrada) return encontrada;
+            }
+        }
+    }
+    return encontrada;
 }
 
-/* Reset */
+const TONALIDAD = leerTonalidad();
+
+// Tonalidades que se escriben con bemoles (índice cromático de la tónica)
+const BEMOLES_MAYOR = new Set([0, 1, 3, 5, 8, 10]); // Do, Reb, Mib, Fa, Lab, Sib
+const BEMOLES_MENOR = new Set([0, 2, 3, 5, 7, 10]); // Dom, Rem, Mibm, Fam, Solm, Sibm
+
+function usarBemoles(semitonos) {
+    if (!TONALIDAD) return false;
+    const destino = (TONALIDAD.indice + semitonos + 120) % 12;
+    return TONALIDAD.menor ? BEMOLES_MENOR.has(destino) : BEMOLES_MAYOR.has(destino);
+}
+
+/* =====================================================
+   3. REESCRIBIR UNA NOTA
+   ===================================================== */
+
+function nuevaNota(raiz, alteracion) {
+    const origen = cifradoDeRaiz(raiz);
+    const indice = noteIndex(raiz, alteracion);
+
+    if (currentSemitones === 0) {
+        // Sin transportar: se respeta la escritura original (# o b)
+        if (origen === currentCifrado) return raiz + alteracion;
+        const bemol = alteracion === "b" || alteracion === "♭";
+        return nombreNota(indice, currentCifrado, bemol);
+    }
+    return nombreNota(indice + currentSemitones, currentCifrado, usarBemoles(currentSemitones));
+}
+
+/* =====================================================
+   4. PINTAR TODOS LOS <pre>
+   ===================================================== */
+
+function pintar() {
+    document.querySelectorAll("pre").forEach((pre, i) => {
+        const original = PRE_ORIGINALS[i];
+        if (original === undefined) return;
+        pre.innerHTML = original
+            .split("\n")
+            .map(linea => isChordLine(linea) ? reescribirAcordes(linea, nuevaNota) : linea)
+            .join("\n");
+    });
+    actualizarBotonCifrado();
+}
+
+/* =====================================================
+   5. API (usada por los botones de cada canción)
+   ===================================================== */
+
+function subirTono() {
+    currentSemitones = (currentSemitones + 1) % 12;
+    pintar();
+}
+
+function bajarTono() {
+    currentSemitones = (currentSemitones + 11) % 12;
+    pintar();
+}
+
 function resetTono() {
     currentSemitones = 0;
-    currentCifrado = null;
-
-    document.querySelectorAll("pre").forEach((pre, i) => {
-        pre.innerHTML = PRE_ORIGINALS[i];
-    });
+    pintar();
 }
 
-/* API */
-function subirTono() { transposeAll(1); }
-function bajarTono() { transposeAll(-1); }
+function toggleCifrado() {
+    currentCifrado = currentCifrado === "latin" ? "english" : "latin";
+    pintar();
+}
 
-/* =========================================================
-   AJUSTAR TAMAÑO DE LETRA (shrink-to-fit)
-   - El CSS manda: pre { font-size: clamp(0.75rem, 1.5vw, 1.5rem); }
-   - Esto solo recorta si el pre desborda (scroll horizontal).
-   - Nunca agranda: parte del tamaño que dé el clamp.
-   - Mínimo 11px para no hacerlo ilegible.
-   ========================================================= */
-const FONT_MIN_PX = 11;
+// Compatibilidad con el nombre antiguo
+function transposeAll(semitonos) {
+    currentSemitones = (currentSemitones + semitonos + 12) % 12;
+    pintar();
+}
 
-function ajustarPre(pre) {
-    // Volver al clamp antes de medir
-    pre.style.fontSize = "";
-    const disponible = pre.clientWidth;
-    if (disponible <= 0) return;
+/* =====================================================
+   6. BOTONES: TEXTO, ACCESIBILIDAD Y "VOLVER"
+   ===================================================== */
 
-    let size = parseFloat(getComputedStyle(pre).fontSize);
-    if (isNaN(size)) return;
+function botonCon(funcion) {
+    return document.querySelector(`#controls-container button[onclick^="${funcion}"]`);
+}
 
-    let guard = 40; // máx. 40 pasos de 0.5px = hasta -20px
-    while (guard-- > 0 && size > FONT_MIN_PX && pre.scrollWidth > disponible) {
-        size -= 0.5;
-        pre.style.fontSize = size + "px";
+function actualizarBotonCifrado() {
+    const boton = botonCon("toggleCifrado");
+    if (!boton) return;
+    const texto = currentCifrado === "latin" ? "Do → C" : "C → Do";
+    boton.textContent = texto;
+    boton.title = currentCifrado === "latin"
+        ? "Pasar a cifrado americano (C, D, E…)"
+        : "Pasar a cifrado latino (Do, Re, Mi…)";
+    boton.setAttribute("aria-label", boton.title);
+}
+
+function prepararBotones() {
+    const etiquetas = {
+        bajarTono: "Bajar medio tono",
+        subirTono: "Subir medio tono",
+        resetTono: "Volver al tono original"
+    };
+    Object.entries(etiquetas).forEach(([funcion, texto]) => {
+        const boton = botonCon(funcion);
+        if (boton) {
+            boton.title = texto;
+            boton.setAttribute("aria-label", texto);
+        }
+    });
+    actualizarBotonCifrado();
+
+    // "Volver": si se llegó desde el índice, volver atrás conserva la búsqueda
+    // y la posición; si no (enlace directo), se abre el índice.
+    const volver = document.getElementById("back-button");
+    if (volver) {
+        volver.setAttribute("aria-label", "Volver al índice");
+        volver.onclick = () => {
+            let desdeIndice = false;
+            try {
+                const ref = new URL(document.referrer);
+                const indice = new URL("../../index.html", location.href);
+                const base = indice.pathname.replace(/index\.html$/, "");
+                desdeIndice = ref.origin === indice.origin &&
+                    (ref.pathname === indice.pathname || ref.pathname === base);
+            } catch (e) { /* sin referrer */ }
+
+            if (desdeIndice && history.length > 1) {
+                history.back();
+            } else {
+                window.location.href = "../../index.html";
+            }
+        };
     }
 }
 
-function ajustarTodasLasCanciones() {
-    document.querySelectorAll("pre").forEach(ajustarPre);
-}
-
-/* Carga inicial */
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", ajustarTodasLasCanciones);
-} else {
-    ajustarTodasLasCanciones();
-}
-
-/* Resize global con debounce (no un observer por pre) */
-let _ajusteT = null;
-window.addEventListener("resize", () => {
-    clearTimeout(_ajusteT);
-    _ajusteT = setTimeout(ajustarTodasLasCanciones, 150);
-});
+prepararBotones();

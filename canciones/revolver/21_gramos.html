@@ -7,20 +7,28 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "21 gramos",
     "musica": {
         "tono": null,
-        "cejilla": null
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Revólver",
-        "album": "21 gramos, Básico IV",
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Revólver",
+            "album": "21 gramos",
+            "num": 8,
+            "año": 2008
+        },
+        {
+            "autor": "Revólver",
+            "album": "Básico IV",
+            "num": 6,
+            "año": 2019
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -57,7 +65,7 @@ Intro: F6  F  F(b5)  F  E // F6  F  F(b5)  F  F#sus4  B
 </span>
 E
 No fue fácil, aunque me dejé la piel
-                 Dcej2/G#    Dcej2/G       F#m
+                 Dcej2/G#    Dmcej2/G      F#m
 y la voz de bar en bar con un sueño por cumplir.
        B7
 No fue fácil trazar una línea recta
@@ -113,29 +121,32 @@ Si mi alma se larga y me deja en la calle desierta
 21 gramos de más en el aire y de menos en mí.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

@@ -7,20 +7,22 @@
         <title data-md="titulo"></title>
         <script id="jml-metadata" type="application/json">
 {
-    "metadata_version": 1,
+    "metadata_version": 2,
     "titulo": "Fantasías delirantes",
     "musica": {
-        "tono": null,
-        "cejilla": null
+        "tono": "D",
+        "cejilla": ""
     },
-    "origen": {
-        "autor": "Sidecars",
-        "album": null,
-        "num": null,
-        "año": null
-    },
+    "origen": [
+        {
+            "autor": "Sidecars",
+            "album": "Contra las cuerdas",
+            "num": 9,
+            "año": 2016
+        }
+    ],
     "enlaces": {
-        "youtube": null
+        "youtube": []
     }
 }
 </script>
@@ -47,8 +49,9 @@
             </div>
         </div>
         <pre>
+<span class="solo">
 Intro: D  Bm (x2)
-
+</span>
 D                         Bm
 No me pidas que me calme, no hay herida y veo sangre.
 G                     A             A7
@@ -56,7 +59,6 @@ Acordamos un empate y debo estar perdiendo puntos.
 
 Trapecistas en el aire, nunca dejes de agarrarme.
 Dame pistas, lanza un cable, solo tú podrás salvarme.
-
 <span class="estribillo">
 D
 Voy a cazarte al vuelo,
@@ -64,17 +66,14 @@ Bm
 te cubriré de versos,
 G
 prometo hacerme de rogar
-A      G
-y miento,
-A       D
-lo siento.
+  A   G      A   D
+y miento, lo siento.
 </span>
 Cada día más distante, no me miras como antes,
 fantasías delirantes, pueden destrozar mi mundo.
 
 Si aparecen, nuevo lastre. Nunca dejes de avisarme.
 Cuando empiece el combate solo tú podrás salvarme.
-
 <span class="estribillo">
 D
 Voy a cazarte al vuelo,
@@ -82,7 +81,7 @@ Bm
 te cubriré de versos,
 G
 prometo hacerme de rogar
-A
+  A
 y miento.
 
 D
@@ -91,10 +90,8 @@ Bm
 para llevarte lejos
 G
 y confesarte la verdad
-A       G
-lo siento.
-A       D
-Lo siento.
+   A   G      A   D
+lo siento, lo siento.
 
 D
 Quisiera ser el vuelo
@@ -102,7 +99,7 @@ Bm
 esclavo de tus huesos
 G
 si no me dejas terminar
-A
+  A
 reviento.
 
 D
@@ -111,7 +108,7 @@ Bm
 te cubriré de versos
 G
 prometo hacerme de rogar.
-A
+  A
 Y miento.
 
 D
@@ -120,35 +117,36 @@ Bm
 para llevarte lejos
 G
 y confesarte la verdad
-A       G
-lo siento.
-A       D
-Lo siento.
+   A   G      A   D
+lo siento, lo siento.
 </span>
 </pre>
-        <div class="youtube">
-            <a aria-label="Escuchar esta canción" class="youtube-button" data-md-href="enlaces.youtube" target="_blank" title="Escuchar esta canción">
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
             </a>
         </div>
         <table class="cancion-info">
-            <tr>
-                <th>Autor</th>
-                <td data-md="origen.autor"></td>
-            </tr>
-            <tr>
-                <th>Álbum</th>
-                <td data-md="origen.album"></td>
-            </tr>
-            <tr>
-                <th>Nº</th>
-                <td data-md="origen.num"></td>
-            </tr>
-            <tr>
-                <th>Año</th>
-                <td data-md="origen.año"></td>
-            </tr>
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
         </table>
     </body>
+    <script src="../../js/acordes.js"></script>
     <script src="../../js/transponer.js"></script>
     <script src="../../js/cambiar_tema.js"></script>
     <script src="../../js/metadata.js"></script>

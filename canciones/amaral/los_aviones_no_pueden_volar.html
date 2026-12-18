@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1" name="viewport" />
+        <title data-md="titulo"></title>
+        <script id="jml-metadata" type="application/json">
+{
+    "metadata_version": 2,
+    "titulo": "Los aviones no pueden volar",
+    "musica": {
+        "tono": null,
+        "cejilla": ""
+    },
+    "origen": [
+        {
+            "autor": "Amaral",
+            "album": "Una pequeña parte del mundo",
+            "num": 4,
+            "año": 2000
+        }
+    ],
+    "enlaces": {
+        "youtube": []
+    }
+}
+</script>
+        <link href="../../css/colores.css" rel="stylesheet" />
+        <link href="../../css/estilo.css" rel="stylesheet" />
+        <link href="../../css/estilo-texto.css" rel="stylesheet" />
+    </head>
+
+    <body>
+        <div class="cancion-header">
+            <h1 class="titulo" data-md="titulo"></h1>
+            <div class="tono">
+                <span data-md="musica.tono"> </span>
+                <span data-md="musica.cejilla"></span>
+            </div>
+        </div>
+        <div id="main-controls">
+            <button id="back-button" onclick="window.location.href='../../index.html'">← Volver</button>
+            <div id="controls-container">
+                <button onclick="bajarTono()">−</button>
+                <button onclick="subirTono()">+</button>
+                <button onclick="resetTono()">Reset</button>
+                <button onclick="toggleCifrado()">Do → C</button>
+            </div>
+        </div>
+        <pre>
+      A         E
+Los aviones no pueden volar,
+D                E
+pero ellos no lo saben, no lo saben.
+A                    E
+Se balancean en la aurora boreal
+  D             E
+o se deslizan encima de las nubes.
+A               E    D           A
+No hay nada imposible si tu lo deseas,
+              E    D                 F#
+podemos ser felices aunque tú no lo creas.
+B               A
+Quiero verte bailar, oh chico, chica
+B              A    E
+quiero verte volar.
+B             A              E     A  E  D  E  A  E
+Quiero verte reir y nunca llorar.
+A               E
+Los aviones son barcos en el mar,
+D                E
+que se perdieron en el horizonte,
+A               E
+se olvidaron de como regresar,
+D               F#
+son lagrimas de nieve.
+No hay nada imposible si tu lo deseas,
+podemos ser felices aunque tu no lo creas.
+Quiero verte bailar oh chico, chica
+quiero verte volar,
+quiero verte reir y nunca llorar.
+B               A
+Quiero verte bailar
+               B             A     E
+pintando un arcoiris de libertad,
+B             A              E
+quiero verte reir y nunca llorar.
+Quiero verte bailar,...
+</pre>
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
+            </a>
+        </div>
+        <table class="cancion-info">
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+    <script src="../../js/acordes.js"></script>
+    <script src="../../js/transponer.js"></script>
+    <script src="../../js/cambiar_tema.js"></script>
+    <script src="../../js/metadata.js"></script>
+</html>
