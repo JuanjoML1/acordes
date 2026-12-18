@@ -63,7 +63,7 @@ function actualizarAlturaBarra() {
     const header = document.getElementById("barra-superior");
     const barra = document.getElementById("barra-fija");
 
-    const movil = window.matchMedia("(max-width: 700px)").matches;
+    const movil = window.matchMedia("(max-width: 768px)").matches;
     const altoHeader = (movil && header) ? Math.ceil(header.getBoundingClientRect().height) : 0;
 
     if (!barra) {

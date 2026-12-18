@@ -104,14 +104,12 @@ document.addEventListener("DOMContentLoaded", () => {
     function updateAcordesBtn() {
         if (!btnAcordes) return;
         const mostrar = getMostrarAcordes();
-        btnAcordes.textContent = "🎸";
-        btnAcordes.style.opacity = mostrar ? "1" : "0.4";
-        btnAcordes.style.filter = mostrar
-            ? "none"
-            : "grayscale(100%)";
+        // El icono muestra el modo actual: 🎤 cantar (solo letra), 🎸 tocar (con acordes)
+        btnAcordes.textContent = mostrar ? "🎸" : "🎤";
         btnAcordes.title = mostrar
-            ? "Ocultar acordes (modo gente)"
-            : "Mostrar acordes (modo músico)";
+            ? "Modo tocar: con acordes (pulsa para cantar, solo letra)"
+            : "Modo cantar: solo letra (pulsa para tocar, con acordes)";
+        btnAcordes.setAttribute("aria-label", btnAcordes.title);
         btnAcordes.setAttribute(
             "aria-pressed",
             mostrar ? "true" : "false"
@@ -192,3 +190,34 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+
+/* =====================================================
+   6. INSTRUMENTO: GUITARRA / UKELELE (botón G/U del índice)
+   =====================================================
+   Guarda la preferencia "instrumento" (guitarra / ukelele).
+   transponer.js la lee al abrir cada canción y, en ukelele,
+   la transporta −5 semitonos. */
+
+document.addEventListener("DOMContentLoaded", () => {
+    const btn = document.getElementById("btn-instrumento");
+    if (!btn) return;
+
+    const esUkelele = () => leerPreferencia("instrumento") === "ukelele";
+
+    function actualizar() {
+        const uke = esUkelele();
+        // La letra muestra el instrumento actual: G guitarra, U ukelele/guitarlele
+        btn.textContent = uke ? "U" : "G";
+        btn.title = uke
+            ? "Ukelele/guitarlele: canciones a −5 (pulsa para guitarra)"
+            : "Guitarra: tono original (pulsa para ukelele/guitarlele)";
+        btn.setAttribute("aria-label", btn.title);
+        btn.setAttribute("aria-pressed", uke ? "true" : "false");
+    }
+
+    actualizar();
+    btn.addEventListener("click", () => {
+        guardarPreferencia("instrumento", esUkelele() ? "guitarra" : "ukelele");
+        actualizar();
+    });
+});

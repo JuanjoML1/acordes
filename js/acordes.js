@@ -41,7 +41,8 @@ const NOTES_EN = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B
 
 const RAIZ = "(Do|Re|Mi|Fa|Sol|La|Si|[A-G])";
 const ALTERACION = "([#b♯♭]?)";
-const TIPO = "((?:maj|min|dim|aug|sus|add|m|M|º|°|ø|\\+|[b#♭♯](?=\\d)|\\d{1,2})*)";
+// "cejN" = forma con cejilla (p. ej. Dcej2/G#)
+const TIPO = "((?:maj|min|dim|aug|sus|add|cej\\d{1,2}|m|M|º|°|ø|\\+|[b#♭♯](?=\\d)|\\d{1,2})*)";
 const BAJO = "(?:\\/(Do|Re|Mi|Fa|Sol|La|Si|[A-G])([#b♯♭]?))?";
 const LETRA = "A-Za-zÀ-ÖØ-öø-ÿ0-9#♯♭";
 
@@ -82,7 +83,8 @@ const NOTE_INDEX = {};
    =====================================================
    Una línea es de acordes si, quitando acordes y "adornos", no queda nada.
    Adornos admitidos: una etiqueta inicial ("Intro:", "Solo 2:", "Final:"),
-   repeticiones (x2, (x2), bis), separadores ( - / // | , . : * ) y paréntesis. */
+   repeticiones (x2, (x2), bis), anotaciones entre paréntesis pegadas al
+   acorde como F(b5) o F#(2B), separadores ( - / // | , . : * ) y paréntesis. */
 
 function textoPlano(linea) {
     return linea
@@ -107,6 +109,7 @@ function isChordLine(linea) {
 
     const resto = texto
         .replace(/\(?\s*[x×]\s*\d+\s*\)?/gi, "")
+        .replace(/\([b#♭♯+\-]?\d+[A-Za-z]*\)/g, "")
         .replace(/\bbis\b/gi, "")
         .replace(/[()[\]{}|\-–\/\\,.;:*%~…_>]/g, "")
         .replace(/\s+/g, "");

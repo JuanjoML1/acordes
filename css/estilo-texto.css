@@ -1,17 +1,26 @@
+/* =====================================================
+   estilo-texto.css
+   Tipografía, listas del índice y texto de las canciones.
+   Común a los dos cancioneros.
+   ===================================================== */
+
 html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    font-size: 16px;
+    box-sizing: border-box;
     max-width: 90%;
     margin: 0 auto;
     padding: 20px;
-    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
 }
 
+/* -----------------------------------------------------
+   Listas de canciones del índice
+   ----------------------------------------------------- */
 .lista {
     list-style: none;
     padding: 0;
@@ -20,52 +29,16 @@ body {
 
 .lista a {
     display: block;
-    text-align: center;
     padding: 0.5em 1em;
     margin: 0.2em 0;
+    text-align: center;
     text-decoration: none;
     border-radius: 4px;
 }
 
-pre {
-    font-size: clamp(0.5rem, 1.2vw, 1.5rem);
-    line-height: 1.2;
-    width: fit-content;
-    max-width: 100%;
-    margin: 0 auto;
-    box-sizing: border-box;
-}
-
-pre .estribillo {
-    font-weight: bold;
-    color: var(--estribillo);
-}
-
-pre .solo {
-    color: var(--solo);
-}
-
-pre .puente {
-    font-weight: bold;
-    color: var(--puente);
-}
-
-pre .gr {
-    color: var(--acorde-gr);
-    text-decoration: underline;
-    text-decoration-style: double;
-}
-
-pre .ag {
-    color: var(--acorde-ag);
-    text-decoration: overline;
-}
-
-pre.original {
-    font-style: italic;
-    color: var(--texto);
-}
-
+/* -----------------------------------------------------
+   Cabecera de la canción
+   ----------------------------------------------------- */
 .cancion-header .numeros {
     min-width: 80px;
     font-size: clamp(0.75rem, 1.5vw, 1.5rem);
@@ -74,19 +47,91 @@ pre.original {
 
 .cancion-header .titulo {
     flex: 1;
-    text-align: center;
     margin: 0;
+    text-align: center;
     font-size: clamp(1.2rem, 4vw, 2.5rem);
 }
 
 .cancion-header .tono {
     flex: 1 0 100%;
-    min-width: 80px;
+    margin-top: 4px;
     text-align: center;
     font-size: clamp(0.85rem, 1.8vw, 1.75rem);
-    margin-top: 4px;
 }
 
+/* -----------------------------------------------------
+   Texto de la canción (<pre>)
+   ----------------------------------------------------- */
+pre {
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    font-size: clamp(0.5rem, 1.2vw, 1.5rem);
+    line-height: 1.2;
+}
+
+pre.original {
+    font-style: italic;
+    color: var(--texto);
+}
+
+pre .estribillo {
+    font-weight: bold;
+    color: var(--estribillo);
+}
+
+pre .puente {
+    font-weight: bold;
+    color: var(--puente);
+}
+
+pre .solo {
+    color: var(--solo);
+}
+
+pre .gr {
+    color: var(--acorde-gr);
+    text-decoration: underline double;
+}
+
+pre .ag {
+    color: var(--acorde-ag);
+    text-decoration: overline;
+}
+
+/* PC y tablet en horizontal: la canción en dos columnas */
+@media (min-width: 769px) {
+    pre {
+        column-count: 2;
+        column-gap: 3vw;
+        column-fill: balance;
+    }
+}
+
+/* Móvil y tablet en vertical (una sola columna): letra legible.
+   - Sin acordes (lo normal para la gente): letra grande y las líneas
+     largas bajan a la siguiente en vez de salirse de la pantalla.
+   - Con acordes (body.con-acordes, lo pone cambiar_tema.js): hay que
+     conservar las columnas, así que la letra es algo menor y, si una
+     línea no cabe, se desplaza el texto de lado dentro del recuadro. */
+@media (max-width: 768px) {
+    pre {
+        font-size: clamp(0.95rem, 4.2vw, 1.15rem);
+        white-space: pre-wrap;
+        overflow-wrap: break-word;
+    }
+
+    body.con-acordes pre {
+        font-size: clamp(0.65rem, 2.8vw, 1rem);
+        white-space: pre;
+        overflow-x: auto;
+    }
+}
+
+/* -----------------------------------------------------
+   Ficha de la canción (autor, álbum, números…)
+   ----------------------------------------------------- */
 .cancion-info {
     width: auto;
     max-width: 600px;
@@ -100,12 +145,12 @@ pre.original {
     padding: 0.4em 0.7em;
 }
 
-.cancion-info .inicio-edicion {
-    border-top: 1px solid var(--estribillo);
-}
-
 .cancion-info th {
     font-weight: bold;
     text-align: right;
     border-right: 1px solid var(--estribillo);
+}
+
+.cancion-info .inicio-edicion {
+    border-top: 1px solid var(--estribillo);
 }
