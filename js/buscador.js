@@ -119,4 +119,60 @@ Array.from(filtro.options).forEach(opcion => {
         opcion.disabled = true;
     }
 });
-filtro.addEventListener("change", filtrar);
+filtro.addEventListener("change", filtrar);
+
+/* =====================================================
+   RECORDAR BÚSQUEDA Y POSICIÓN DEL ÍNDICE
+   =====================================================
+   Al salir del índice (p. ej. al abrir una canción) se guarda, solo
+   para esta pestaña, lo escrito en el buscador, el filtro, las casillas
+   y la posición de la página. Al volver al índice (botón "Volver",
+   "atrás" del navegador o recargando) se recupera todo. */
+
+const CLAVE_INDICE = "indice@" + location.pathname.replace(/[^/]*$/, "");
+
+// Nos encargamos nosotros de la posición, para que el navegador no la mueva
+if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+}
+
+function guardarEstadoIndice() {
+    const estado = { y: window.scrollY, campos: {} };
+    document.querySelectorAll("#barra-fija input, #barra-fija select").forEach(el => {
+        if (el.id) estado.campos[el.id] = el.type === "checkbox" ? el.checked : el.value;
+    });
+    try {
+        sessionStorage.setItem(CLAVE_INDICE, JSON.stringify(estado));
+    } catch (e) { /* sin sessionStorage no se recuerda */ }
+}
+
+function restaurarEstadoIndice() {
+    let estado = null;
+    try {
+        estado = JSON.parse(sessionStorage.getItem(CLAVE_INDICE));
+    } catch (e) { /* nada guardado */ }
+    if (!estado) return;
+
+    // Primero los campos (se lanzan sus eventos para que se apliquen
+    // el filtro de búsqueda y las casillas de números/autor)
+    Object.entries(estado.campos || {}).forEach(([id, valor]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.type === "checkbox") {
+            el.checked = Boolean(valor);
+            el.dispatchEvent(new Event("change"));
+        } else {
+            el.value = valor;
+            el.dispatchEvent(new Event(el.tagName === "SELECT" ? "change" : "input"));
+        }
+    });
+
+    // Después la posición: al pintar y otra vez cuando la cabecera ya
+    // tiene su altura definitiva (fuentes cargadas)
+    const irAPosicion = () => window.scrollTo(0, estado.y || 0);
+    requestAnimationFrame(irAPosicion);
+    setTimeout(irAPosicion, 350);
+}
+
+window.addEventListener("pagehide", guardarEstadoIndice);
+window.addEventListener("load", restaurarEstadoIndice);

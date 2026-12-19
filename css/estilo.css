@@ -17,8 +17,11 @@ body {
     color: var(--texto);
 }
 
+/* Ocultar un elemento. Lleva !important porque reglas más específicas
+   como "#lateral-controles button { display: flex }" la anulaban y los
+   botones con class="oculto" seguían viéndose. */
 .oculto {
-    display: none;
+    display: none !important;
 }
 
 hr {
