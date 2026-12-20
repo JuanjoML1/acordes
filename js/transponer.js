@@ -269,3 +269,107 @@ document.addEventListener("DOMContentLoaded", () => {
         actualizarAvisoInstrumento();
     }
 });
+
+/* =====================================================
+   8. TAMAÑO DE LETRA AJUSTADO AL ANCHO
+   =====================================================
+   La letra de cada <pre> se calcula para que su línea más larga ocupe
+   justo el ancho disponible (o el de cada columna, en PC con dos
+   columnas). Así nunca hay barra de desplazamiento lateral ni se solapan
+   las columnas: poco texto por línea → letra grande, mucho → pequeña.
+   Se recalcula al transportar, al ocultar/mostrar acordes, al cambiar el
+   tamaño de la ventana o girar el móvil. */
+
+const LETRA_MIN = 9;           // px (igual en modo cantar y tocar): por debajo,
+                               //     las líneas que no caben se parten
+const LETRA_MIN_COLUMNAS = 14; // px: si en dos columnas la letra quedaría más
+                               //     pequeña, se usa una sola columna
+const LETRA_MAX_PC = 28;       // px
+const LETRA_MAX_MOVIL = 22;    // px
+
+document.body.classList.add("pagina-cancion");
+
+let anchoCaracter = null;      // ancho de un carácter con letra de 100 px
+
+function medirAnchoCaracter(pre) {
+    if (anchoCaracter) return anchoCaracter;
+    const lienzo = document.createElement("canvas").getContext("2d");
+    lienzo.font = "100px " + getComputedStyle(pre).fontFamily;
+    anchoCaracter = lienzo.measureText("MMMMMMMMMM").width / 10;
+    return anchoCaracter;
+}
+
+// Tamaño (px) con el que "caracteres" ocupan justo "ancho" px
+function tamañoParaAncho(ancho, caracteres, pre) {
+    // 0.985: pequeño margen para redondeos de cada navegador
+    return Math.floor((ancho * 0.985) / (caracteres * medirAnchoCaracter(pre) / 100) * 10) / 10;
+}
+
+function ajustarLetra() {
+    const movil = window.matchMedia("(max-width: 768px)").matches;
+    const maximo = movil ? LETRA_MAX_MOVIL : LETRA_MAX_PC;
+    const minimo = LETRA_MIN;
+
+    document.querySelectorAll("pre").forEach(pre => {
+        const lineas = pre.textContent.split("\n").map(l => l.replace(/\s+$/, ""));
+        const caracteres = Math.max(1, ...lineas.map(l => l.length));
+
+        // Ancho disponible: el del contenedor, sin su relleno
+        const padre = pre.parentElement;
+        const estiloPadre = getComputedStyle(padre);
+        const disponible = padre.clientWidth -
+            parseFloat(estiloPadre.paddingLeft) - parseFloat(estiloPadre.paddingRight);
+
+        // Columnas según el CSS (2 en PC, 1 en móvil)
+        pre.style.columnCount = "";
+        const estilo = getComputedStyle(pre);
+        let columnas = parseInt(estilo.columnCount, 10) || 1;
+        let hueco = columnas > 1 ? (parseFloat(estilo.columnGap) || 0) : 0;
+        let tamaño = tamañoParaAncho((disponible - hueco * (columnas - 1)) / columnas, caracteres, pre);
+
+        // Si en dos columnas la letra queda pequeña, mejor una sola columna
+        if (columnas > 1 && tamaño < Math.max(minimo, LETRA_MIN_COLUMNAS)) {
+            pre.style.columnCount = "1";
+            columnas = 1;
+            hueco = 0;
+            tamaño = tamañoParaAncho(disponible, caracteres, pre);
+        }
+
+        tamaño = Math.min(tamaño, maximo);
+
+        // Si ni así cabe, letra mínima y las líneas largas bajan a la siguiente
+        const partir = tamaño < minimo;
+        if (partir) tamaño = minimo;
+        pre.classList.toggle("pre-partir", partir);
+        pre.style.fontSize = tamaño + "px";
+
+        // Con columnas, el <pre> mide lo justo para sus columnas y queda centrado
+        if (columnas > 1) {
+            const anchoLinea = caracteres * medirAnchoCaracter(pre) * tamaño / 100;
+            pre.style.width = Math.min(disponible, columnas * anchoLinea + hueco * (columnas - 1) + 4) + "px";
+        } else {
+            pre.style.width = "";
+        }
+    });
+}
+
+// Recalcular cuando cambia el contenido de algún <pre> (transponer,
+// ocultar acordes, cambiar de cifrado…), agrupando cambios seguidos
+let ajustePendiente = false;
+function programarAjuste() {
+    if (ajustePendiente) return;
+    ajustePendiente = true;
+    requestAnimationFrame(() => {
+        ajustePendiente = false;
+        ajustarLetra();
+    });
+}
+
+const observador = new MutationObserver(programarAjuste);
+document.querySelectorAll("pre").forEach(pre =>
+    observador.observe(pre, { childList: true, characterData: true, subtree: true })
+);
+window.addEventListener("resize", programarAjuste);
+window.addEventListener("load", programarAjuste);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(programarAjuste);
+programarAjuste();

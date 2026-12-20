@@ -122,12 +122,14 @@ Array.from(filtro.options).forEach(opcion => {
 filtro.addEventListener("change", filtrar);
 
 /* =====================================================
-   RECORDAR BÚSQUEDA Y POSICIÓN DEL ÍNDICE
+   RECORDAR LA POSICIÓN DEL ÍNDICE
    =====================================================
-   Al salir del índice (p. ej. al abrir una canción) se guarda, solo
-   para esta pestaña, lo escrito en el buscador, el filtro, las casillas
-   y la posición de la página. Al volver al índice (botón "Volver",
-   "atrás" del navegador o recargando) se recupera todo. */
+   Al abrir una canción se guarda (solo para esta pestaña) en qué canción
+   se pinchó y a qué altura de la pantalla estaba. Al volver al índice
+   (botón "Volver", "atrás" del navegador o recargando):
+     - el buscador se vacía y se ve la lista completa;
+     - la página se coloca con esa canción a la misma altura que tenía.
+   Las casillas (NSB, Nuevo, RCCE, Autor) se mantienen como estaban. */
 
 const CLAVE_INDICE = "indice@" + location.pathname.replace(/[^/]*$/, "");
 
@@ -136,14 +138,33 @@ if ("scrollRestoration" in history) {
     history.scrollRestoration = "manual";
 }
 
+let ultimaCancion = null;   // { href, top } del último enlace pulsado
+
+document.addEventListener("click", e => {
+    const enlace = e.target.closest(".lista a");
+    if (enlace) {
+        ultimaCancion = {
+            href: enlace.getAttribute("href"),
+            top: enlace.getBoundingClientRect().top
+        };
+    }
+});
+
 function guardarEstadoIndice() {
-    const estado = { y: window.scrollY, campos: {} };
-    document.querySelectorAll("#barra-fija input, #barra-fija select").forEach(el => {
-        if (el.id) estado.campos[el.id] = el.type === "checkbox" ? el.checked : el.value;
+    const estado = { y: window.scrollY, cancion: ultimaCancion, casillas: {} };
+    document.querySelectorAll('#barra-fija input[type="checkbox"]').forEach(el => {
+        if (el.id) estado.casillas[el.id] = el.checked;
     });
     try {
         sessionStorage.setItem(CLAVE_INDICE, JSON.stringify(estado));
     } catch (e) { /* sin sessionStorage no se recuerda */ }
+}
+
+function vaciarBuscador() {
+    if (buscador.value !== "") {
+        buscador.value = "";
+        filtrar();
+    }
 }
 
 function restaurarEstadoIndice() {
@@ -151,28 +172,38 @@ function restaurarEstadoIndice() {
     try {
         estado = JSON.parse(sessionStorage.getItem(CLAVE_INDICE));
     } catch (e) { /* nada guardado */ }
+
+    vaciarBuscador();
     if (!estado) return;
 
-    // Primero los campos (se lanzan sus eventos para que se apliquen
-    // el filtro de búsqueda y las casillas de números/autor)
-    Object.entries(estado.campos || {}).forEach(([id, valor]) => {
+    Object.entries(estado.casillas || {}).forEach(([id, marcada]) => {
         const el = document.getElementById(id);
         if (!el) return;
-        if (el.type === "checkbox") {
-            el.checked = Boolean(valor);
-            el.dispatchEvent(new Event("change"));
-        } else {
-            el.value = valor;
-            el.dispatchEvent(new Event(el.tagName === "SELECT" ? "change" : "input"));
-        }
+        el.checked = Boolean(marcada);
+        el.dispatchEvent(new Event("change"));
     });
 
-    // Después la posición: al pintar y otra vez cuando la cabecera ya
-    // tiene su altura definitiva (fuentes cargadas)
-    const irAPosicion = () => window.scrollTo(0, estado.y || 0);
+    // Con la lista completa, se busca la canción pulsada y se deja a la
+    // misma altura de pantalla; si no aparece, se usa la posición guardada
+    const irAPosicion = () => {
+        const c = estado.cancion;
+        const enlace = c && Array.from(document.querySelectorAll(".lista a"))
+            .find(a => a.getAttribute("href") === c.href && a.offsetParent);
+        if (enlace) {
+            window.scrollTo(0, window.scrollY + enlace.getBoundingClientRect().top - c.top);
+        } else {
+            window.scrollTo(0, estado.y || 0);
+        }
+    };
     requestAnimationFrame(irAPosicion);
     setTimeout(irAPosicion, 350);
 }
 
 window.addEventListener("pagehide", guardarEstadoIndice);
 window.addEventListener("load", restaurarEstadoIndice);
+
+// Si el navegador devuelve la página tal cual estaba (caché de "atrás"),
+// también se vacía el buscador y se recoloca
+window.addEventListener("pageshow", e => {
+    if (e.persisted) restaurarEstadoIndice();
+});

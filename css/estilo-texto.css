@@ -62,13 +62,33 @@ body {
 /* -----------------------------------------------------
    Texto de la canción (<pre>)
    ----------------------------------------------------- */
+/* El tamaño de letra lo calcula transponer.js para que la línea más
+   larga quepa justo en el ancho disponible (sin barra de desplazamiento):
+   poco texto por línea → letra grande; líneas largas → letra pequeña.
+   Este valor solo se ve un instante, o si no hay JavaScript. */
 pre {
     box-sizing: border-box;
     width: fit-content;
     max-width: 100%;
     margin: 0 auto;
-    font-size: clamp(0.5rem, 1.2vw, 1.5rem);
+    font-size: 1rem;
     line-height: 1.2;
+    white-space: pre;
+    overflow: visible;
+}
+
+/* Si ni con la letra mínima cabe, la línea baja a la siguiente
+   (mejor que tener que desplazarse de lado mientras se toca) */
+pre.pre-partir {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Canciones: se aprovecha todo el ancho de la pantalla
+   (transponer.js pone esta clase en <body>) */
+body.pagina-cancion {
+    max-width: none;
+    padding: 16px 2vw;
 }
 
 pre.original {
@@ -106,26 +126,6 @@ pre .ag {
         column-count: 2;
         column-gap: 3vw;
         column-fill: balance;
-    }
-}
-
-/* Móvil y tablet en vertical (una sola columna): letra legible.
-   - Sin acordes (lo normal para la gente): letra grande y las líneas
-     largas bajan a la siguiente en vez de salirse de la pantalla.
-   - Con acordes (body.con-acordes, lo pone cambiar_tema.js): hay que
-     conservar las columnas, así que la letra es algo menor y, si una
-     línea no cabe, se desplaza el texto de lado dentro del recuadro. */
-@media (max-width: 768px) {
-    pre {
-        font-size: clamp(0.95rem, 4.2vw, 1.15rem);
-        white-space: pre-wrap;
-        overflow-wrap: break-word;
-    }
-
-    body.con-acordes pre {
-        font-size: clamp(0.65rem, 2.8vw, 1rem);
-        white-space: pre;
-        overflow-x: auto;
     }
 }
 

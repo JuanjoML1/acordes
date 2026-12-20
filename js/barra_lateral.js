@@ -1,49 +1,54 @@
-const btnMenu = document.getElementById("btn-menu");
-const menu = document.getElementById("secciones-lateral");
+/* =====================================================
+   barra_lateral.js
+   Menús laterales que se abren desde la botonera:
+     ☰  secciones del índice      (#secciones-lateral)
+     ⚙️  herramientas              (#tools-lateral)
+     G/U instrumento               (#instrumento-lateral)
+   Solo puede haber uno abierto. Se cierran al elegir una opción,
+   al pulsar fuera o al volver a pulsar su botón.
+   ===================================================== */
 
-const btnTools = document.getElementById("btn-tools");
-const tools = document.getElementById("tools-lateral");
+const MENUS = [
+    ["btn-menu", "secciones-lateral"],
+    ["btn-tools", "tools-lateral"],
+    ["btn-instrumento", "instrumento-lateral"]
+]
+    .map(([boton, menu]) => ({
+        boton: document.getElementById(boton),
+        menu: document.getElementById(menu)
+    }))
+    .filter(m => m.boton && m.menu);   // solo los que existen en esta página
 
-// Abrir/cerrar menús al hacer click en los botones (solo si existen en la página)
-if (btnMenu && menu) {
-    btnMenu.addEventListener("click", (e) => {
-        menu.classList.toggle("abierto");
-        tools?.classList.remove("abierto");
-        e.stopPropagation(); // evita que el clic se propague al document
+function cerrarMenus(excepto) {
+    MENUS.forEach(m => {
+        if (m === excepto) return;
+        m.menu.classList.remove("abierto");
+        m.boton.setAttribute("aria-expanded", "false");
     });
 }
 
-if (btnTools && tools) {
-    btnTools.addEventListener("click", (e) => {
-        tools.classList.toggle("abierto");
-        menu?.classList.remove("abierto");
-        e.stopPropagation(); // evita que el clic se propague al document
-    });
-}
+MENUS.forEach(m => {
+    m.boton.setAttribute("aria-haspopup", "true");
+    m.boton.setAttribute("aria-controls", m.menu.id);
+    m.boton.setAttribute("aria-expanded", "false");
 
-// Cerrar menús al pinchar en un enlace interno (ej. btn-indice a un h2)
-menu?.querySelectorAll("a").forEach((a) => {
-    a.addEventListener("click", () => {
-        menu.classList.remove("abierto");
+    m.boton.addEventListener("click", (e) => {
+        const abierto = m.menu.classList.toggle("abierto");
+        m.boton.setAttribute("aria-expanded", abierto ? "true" : "false");
+        cerrarMenus(m);
+        e.stopPropagation(); // evita que el clic llegue al document y lo cierre
     });
-});
 
-tools?.querySelectorAll("a").forEach((a) => {
-    a.addEventListener("click", () => {
-        tools.classList.remove("abierto");
+    // Cerrar al elegir una opción (enlace a una sección, herramienta o instrumento)
+    m.menu.querySelectorAll("a, button").forEach(el => {
+        el.addEventListener("click", () => cerrarMenus(null));
     });
 });
 
-// Cerrar menús al hacer click fuera
+// Cerrar al pinchar fuera de los menús y de sus botones
 document.addEventListener("click", (e) => {
-    // si el clic NO es dentro de los menús ni en los botones
-    if ((!menu || !menu.contains(e.target)) &&
-        (!tools || !tools.contains(e.target)) &&
-        e.target !== btnMenu &&
-        e.target !== btnTools) {
-        menu?.classList.remove("abierto");
-        tools?.classList.remove("abierto");
-    }
+    const dentro = MENUS.some(m => m.menu.contains(e.target) || m.boton.contains(e.target));
+    if (!dentro) cerrarMenus(null);
 });
 
 //Botón "home"

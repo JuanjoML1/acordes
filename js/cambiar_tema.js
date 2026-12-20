@@ -192,32 +192,38 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* =====================================================
-   6. INSTRUMENTO: GUITARRA / UKELELE (botón G/U del índice)
+   6. INSTRUMENTO: GUITARRA / UKELELE
    =====================================================
-   Guarda la preferencia "instrumento" (guitarra / ukelele).
-   transponer.js la lee al abrir cada canción y, en ukelele,
-   la transporta −5 semitonos. */
+   El botón G/U del índice abre un menú lateral (#instrumento-lateral,
+   lo abre y cierra barra_lateral.js) con las dos opciones.
+   Al elegir una se guarda la preferencia "instrumento" (guitarra /
+   ukelele); transponer.js la lee al abrir cada canción y, en ukelele,
+   la transporta −5 semitonos. El botón muestra la letra del
+   instrumento elegido: G guitarra, U ukelele/guitarlele. */
 
 document.addEventListener("DOMContentLoaded", () => {
     const btn = document.getElementById("btn-instrumento");
     if (!btn) return;
+    const opciones = document.querySelectorAll(".opcion-instrumento");
 
-    const esUkelele = () => leerPreferencia("instrumento") === "ukelele";
+    const actual = () => leerPreferencia("instrumento") === "ukelele" ? "ukelele" : "guitarra";
 
     function actualizar() {
-        const uke = esUkelele();
-        // La letra muestra el instrumento actual: G guitarra, U ukelele/guitarlele
+        const instrumento = actual();
+        const uke = instrumento === "ukelele";
         btn.textContent = uke ? "U" : "G";
-        btn.title = uke
-            ? "Ukelele/guitarlele: canciones a −5 (pulsa para guitarra)"
-            : "Guitarra: tono original (pulsa para ukelele/guitarlele)";
+        btn.title = (uke ? "Instrumento: ukelele/guitarlele (−5)" : "Instrumento: guitarra") +
+            ". Pulsa para elegir";
         btn.setAttribute("aria-label", btn.title);
-        btn.setAttribute("aria-pressed", uke ? "true" : "false");
+        btn.removeAttribute("aria-pressed");
+        opciones.forEach(o =>
+            o.setAttribute("aria-pressed", o.dataset.instrumento === instrumento ? "true" : "false")
+        );
     }
 
     actualizar();
-    btn.addEventListener("click", () => {
-        guardarPreferencia("instrumento", esUkelele() ? "guitarra" : "ukelele");
+    opciones.forEach(o => o.addEventListener("click", () => {
+        guardarPreferencia("instrumento", o.dataset.instrumento);
         actualizar();
-    });
+    }));
 });

@@ -18,7 +18,7 @@
                 <button id="btn-home" class="oculto" title="Inicio" aria-label="Inicio">🏠</button>
                 <button id="btn-menu" title="Índice de secciones" aria-label="Índice de secciones">☰</button>
                 <button id="btn-acordes" title="Cantar o tocar" aria-label="Cantar o tocar">🎤</button>
-                <button id="btn-instrumento" class="btn-letra" title="Guitarra o ukelele" aria-label="Guitarra o ukelele">G</button>
+                <button id="btn-instrumento" class="btn-letra" title="Instrumento" aria-label="Instrumento">G</button>
             </div>
         </header>
         <div id="barra-fija">
@@ -61,6 +61,18 @@
             <a href="#mclan" class="btn-indice">MClan</a>
             <a href="#jlper" class="btn-indice">José Luis Perales</a>
             <a href="#otros" class="btn-indice">Otros</a>
+        </div>
+
+        <div id="instrumento-lateral" role="group" aria-label="Instrumento">
+            <p class="menu-titulo">Instrumento</p>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="guitarra">
+                <span>G · Guitarra</span>
+                <small>Tono original</small>
+            </button>
+            <button type="button" class="btn-indice opcion-instrumento" data-instrumento="ukelele">
+                <span>U · Ukelele / guitarlele</span>
+                <small>Transportado −5 semitonos</small>
+            </button>
         </div>
 
         <span class="ancla-seccion" id="rev" aria-hidden="true"></span>
