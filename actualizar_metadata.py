@@ -1,11 +1,36 @@
+"""
+actualizar_metadata.py
+Mete en cada canción (canciones/<carpeta>/<fichero>.html) los metadatos de
+ignore/Acordes_metadatos.xlsx, el Excel de tres tablas creado con
+migrar_excel.py:
 
-from pathlib import Path
-from copy import deepcopy
+  Canciones  título, autor, tono, cejilla, carpeta, ruta
+  Álbumes    autor, álbum, año
+  Pistas     canción ("Título (Autor)"), álbum, con, nº, año, link
+
+En cada HTML:
+  - reescribe el bloque <script id="jml-metadata" type="application/json">
+    (lo crea si no existe), con la misma estructura de siempre (versión 2);
+  - deja vacío el <title data-md="titulo">: el título lo pone metadata.js;
+  - no toca nada más del fichero y solo lo guarda si algo ha cambiado.
+
+No hace falta abrir y guardar el Excel en Excel después de crearlo: las
+columnas con fórmula (carpeta, ruta, clave, nombre, id) se calculan aquí
+igual que en Excel.
+
+Uso (desde la carpeta del repositorio; el Excel puede estar abierto):
+    python actualizar_metadata.py             -> actualiza las canciones
+    python actualizar_metadata.py --simular   -> solo dice qué cambiaría
+"""
+
+import argparse
+import html as html_lib
 import json
+import re
+from copy import deepcopy
+from pathlib import Path
 
-from bs4 import BeautifulSoup
 from openpyxl import load_workbook
-
 
 # ============================================================
 # CONFIGURACIÓN
@@ -13,782 +38,310 @@ from openpyxl import load_workbook
 
 BASE = Path(__file__).resolve().parent
 
-EXCEL = BASE / "ignore" / "Checklist.xlsx"
-HOJA = "CancionesDB"
-
+EXCEL = BASE / "ignore" / "Acordes_metadatos.xlsx"
 CARPETA_CANCIONES = BASE / "canciones"
 
-VERBOSE = True
-
-
-# ============================================================
-# PLANTILLA DE METADATOS
-# ============================================================
+ID_METADATA = "jml-metadata"
+NOMBRE_SINGLE = "Single"   # lo que se muestra como álbum en las canciones sueltas
 
 PLANTILLA = {
     "metadata_version": 2,
-
     "titulo": None,
-
     "musica": {
         "tono": None,
         "cejilla": None
     },
-
     "origen": [],
-
     "enlaces": {
         "youtube": []
     }
 }
 
+RE_BLOQUE = re.compile(
+    r'(<script\b[^>]*\bid="' + ID_METADATA + r'"[^>]*>)(.*?)(</script>)', re.S)
+RE_TITLE = re.compile(r'(<title\b[^>]*>)(.*?)(</title>)', re.S)
+
 
 # ============================================================
-# FUNCIONES AUXILIARES
+# UTILIDADES
 # ============================================================
-
-def sincronizar_metadata(plantilla, metadata):
-    """
-    Sincroniza un JSON con la plantilla.
-
-    - Añade los campos nuevos.
-    - Conserva los valores existentes.
-    - Elimina los campos que ya no existen.
-    - Gestiona diccionarios y listas.
-    """
-
-    if isinstance(plantilla, dict):
-
-        if not isinstance(metadata, dict):
-            metadata = {}
-
-        resultado = {}
-
-        for clave, valor_plantilla in plantilla.items():
-
-            resultado[clave] = sincronizar_metadata(
-                valor_plantilla,
-                metadata.get(clave)
-            )
-
-        return resultado
-
-    if isinstance(plantilla, list):
-
-        if isinstance(metadata, list):
-            return deepcopy(metadata)
-
-        return deepcopy(plantilla)
-
-    if metadata is not None:
-        return deepcopy(metadata)
-
-    return deepcopy(plantilla)
-
 
 def limpiar(valor):
-    """
-    Convierte valores vacíos del Excel en None.
-    """
-
-    if valor is None:
-        return None
-
+    """Celdas vacías → None; quita espacios sobrantes."""
     if isinstance(valor, str):
-
         valor = valor.strip()
-
-        if valor == "":
-            return None
-
+        return valor or None
     return valor
 
 
-def cargar_excel():
-
-    print("Abriendo Excel...")
-
-    wb = load_workbook(
-        EXCEL,
-        data_only=True
-    )
-
-    if HOJA not in wb.sheetnames:
-        raise ValueError(
-            f"No existe la hoja '{HOJA}' en el Excel."
-        )
-
-    ws = wb[HOJA]
-
-    print(f"Hoja: {HOJA}")
-
-    return ws
+def es_formula(valor):
+    return isinstance(valor, str) and valor.startswith("=")
 
 
-def obtener_columnas(ws):
-
-    cabecera = next(
-        ws.iter_rows(
-            min_row=1,
-            max_row=1,
-            values_only=True
-        )
-    )
-
-    columnas = {}
-
-    for i, nombre in enumerate(cabecera):
-
-        if nombre is not None:
-            columnas[str(nombre).strip()] = i
-
-    return columnas
+def slug(texto):
+    """Igual que las fórmulas de carpeta y ruta del Excel."""
+    t = str(texto).lower()
+    for a, b in (("á", "a"), ("é", "e"), ("í", "i"), ("ó", "o"), ("ú", "u"), (" ", "_"),
+                 ("¿", ""), ("?", ""), ("¡", ""), ("!", ""), (",", "")):
+        t = t.replace(a, b)
+    return t
 
 
-def leer_filas(ws):
-
-    return list(
-        ws.iter_rows(
-            min_row=2,
-            values_only=True
-        )
-    )
+def autor_principal(autor):
+    """'Conchita, Bebe' → 'Conchita' (como TEXTBEFORE en la fórmula)."""
+    return str(autor or "").split(",")[0].strip()
 
 
-def agrupar_canciones(filas):
-    """
-    Agrupa las filas del Excel por carpeta y ruta.
+def sincronizar_metadata(plantilla, metadata):
+    """Añade campos nuevos, conserva valores y elimina campos que ya no existen."""
+    if isinstance(plantilla, dict):
+        if not isinstance(metadata, dict):
+            metadata = {}
+        return {clave: sincronizar_metadata(valor, metadata.get(clave))
+                for clave, valor in plantilla.items()}
+    if isinstance(plantilla, list):
+        return deepcopy(metadata) if isinstance(metadata, list) else deepcopy(plantilla)
+    return deepcopy(metadata) if metadata is not None else deepcopy(plantilla)
 
-    Cada grupo representa un único HTML.
-    Cada fila del grupo representa una edición.
-    """
 
-    canciones = {}
+def tipo_enlace(url):
+    return "Spotify" if "spotify" in str(url).lower() else "YouTube"
 
-    for fila in filas:
 
-        carpeta = limpiar(
-            fila[COLUMNAS["carpeta"]]
-        )
+# ============================================================
+# LEER EL EXCEL
+# ============================================================
 
-        ruta = limpiar(
-            fila[COLUMNAS["ruta"]]
-        )
+def leer_tabla(wb, hoja):
+    """Filas de una hoja como diccionarios (fórmulas sin calcular: texto '=...')."""
+    if hoja not in wb.sheetnames:
+        raise SystemExit(f"No existe la hoja '{hoja}' en {EXCEL.name}")
+    filas = list(wb[hoja].iter_rows(values_only=True))
+    cabecera = [str(c).strip() if c is not None else None for c in filas[0]]
+    return [dict(zip(cabecera, f)) for f in filas[1:] if any(v is not None for v in f)]
 
-        if carpeta is None or ruta is None:
+
+def leer_excel(avisos):
+    wb = load_workbook(EXCEL, read_only=True)   # sin data_only: se leen las fórmulas
+
+    # --- Canciones ---
+    canciones = {}          # clave → datos
+    por_nombre = {}         # "Título (Autor)" → clave
+    for fila in leer_tabla(wb, "Canciones"):
+        titulo, autor = limpiar(fila.get("Título")), limpiar(fila.get("Autor"))
+        if titulo is None:
             continue
+        carpeta, ruta = fila.get("carpeta"), fila.get("ruta")
+        # Columnas con fórmula: se calculan aquí; si están escritas a mano, se respetan
+        carpeta = (slug(autor_principal(autor)) if es_formula(carpeta) or carpeta is None
+                   else limpiar(carpeta))
+        ruta = slug(titulo) + ".html" if es_formula(ruta) or ruta is None else limpiar(ruta)
+        clave = f"{carpeta}/{ruta}"
+        if clave in canciones:
+            avisos.append(f"Dos filas de Canciones con el mismo fichero: {clave}")
+            continue
+        canciones[clave] = {"titulo": titulo, "autor": autor,
+                            "tono": limpiar(fila.get("Tono")),
+                            "cejilla": limpiar(fila.get("Cejilla")),
+                            "html": limpiar(fila.get("html")),
+                            "pistas": []}
+        por_nombre[f"{titulo} ({autor})"] = clave
 
-        clave = (str(carpeta), str(ruta))
+    # --- Álbumes ---
+    albumes = {}
+    for fila in leer_tabla(wb, "Álbumes"):
+        autor, album = limpiar(fila.get("Autor")), limpiar(fila.get("Álbum"))
+        if album is not None:
+            albumes[f"{autor} — {album}"] = {"autor": autor, "album": album,
+                                             "año": limpiar(fila.get("Año"))}
 
-        if clave not in canciones:
-            canciones[clave] = []
+    # --- Pistas ---
+    for n, fila in enumerate(leer_tabla(wb, "Pistas"), start=2):
+        nombre = limpiar(fila.get("canción"))
+        if nombre is None:
+            continue
+        clave = por_nombre.get(nombre)
+        if clave is None:
+            avisos.append(f"Pistas fila {n}: no hay ninguna canción '{nombre}' en Canciones")
+            continue
+        id_album = limpiar(fila.get("álbum"))
+        if id_album is not None and id_album not in albumes:
+            avisos.append(f"Pistas fila {n}: no existe el álbum '{id_album}' en Álbumes")
+            continue
+        canciones[clave]["pistas"].append({
+            "album": albumes.get(id_album),
+            "con": limpiar(fila.get("con")),
+            "num": limpiar(fila.get("Nº")),
+            "año": limpiar(fila.get("Año")),
+            "link": limpiar(fila.get("link")),
+        })
 
-        canciones[clave].append(fila)
-
+    wb.close()
     return canciones
 
 
-def ruta_html(carpeta, ruta):
-    ruta = Path(str(ruta))
-    
-    # Si la ruta ya comienza por "canciones/"
-    if ruta.parts and ruta.parts[0] == "canciones":
-        return BASE / ruta
-
-    # Si la ruta ya es absoluta
-    if ruta.is_absolute():
-        return ruta
-
-    # Si es relativa, construirla con carpeta y ruta
-    return CARPETA_CANCIONES / str(carpeta) / ruta
-
-
-def cargar_html(ruta):
-
-    texto = ruta.read_text(
-        encoding="utf8"
-    )
-
-    return BeautifulSoup(
-        texto,
-        "lxml"
-    )
-
-
-def guardar_html(soup, ruta):
-
-    ruta.write_text(
-        str(soup),
-        encoding="utf8"
-    )
-
-
 # ============================================================
-# GESTIÓN DE METADATOS
+# CONSTRUIR LOS METADATOS DE UNA CANCIÓN
 # ============================================================
 
-def obtener_metadata(soup):
+def construir_origen(cancion):
     """
-    Devuelve:
-        script,
-        metadata
-
-    Si no existe el bloque JSON, lo crea.
+    Una entrada por pista, ordenadas por año:
+      autor: el del álbum (o el de la canción, en los singles), con los
+             colaboradores detrás ("Revólver, Amaral"), como hasta ahora;
+      album: el álbum, o "Single" en las canciones sueltas.
+    Si la canción no tiene pistas, una entrada solo con su autor.
     """
-
-    script = soup.find(
-        "script",
-        id="jml-metadata"
-    )
-
-    if script is None:
-
-        metadata = deepcopy(PLANTILLA)
-
-        script = soup.new_tag(
-            "script",
-            id="jml-metadata"
-        )
-
-        script["type"] = "application/json"
-
-        head = soup.head
-
-        if head is None:
-            raise RuntimeError(
-                "El HTML no tiene <head>."
-            )
-
-        head.append(script)
-
-    else:
-
-        try:
-
-            contenido = script.string or script.get_text()
-
-            metadata = json.loads(contenido)
-
-        except Exception:
-
-            print("   ⚠ JSON corrupto. Se crea uno nuevo.")
-
-            metadata = deepcopy(PLANTILLA)
-
-    return script, metadata
+    origen = []
+    for p in cancion["pistas"]:
+        album = p["album"]
+        autor = album["autor"] if album else autor_principal(cancion["autor"])
+        if p["con"]:
+            autor = f"{autor}, {p['con']}"
+        origen.append({
+            "autor": autor,
+            "album": album["album"] if album else NOMBRE_SINGLE,
+            "num": p["num"],
+            "año": p["año"] if p["año"] is not None else (album["año"] if album else None),
+        })
+    if not origen:
+        origen.append({"autor": cancion["autor"], "album": None, "num": None, "año": None})
+    origen.sort(key=lambda e: (e["año"] is None, e["año"] or 0))
+    return origen
 
 
-def guardar_metadata(script, metadata):
-
-    script.string = (
-        "\n"
-        + json.dumps(
-            metadata,
-            indent=4,
-            ensure_ascii=False
-        )
-        + "\n"
-    )
-
-
-# ============================================================
-# CONSTRUCCIÓN DE EDICIONES
-# ============================================================
-
-def construir_ediciones(filas_cancion):
-    """
-    Genera una lista de ediciones a partir de las filas
-    correspondientes a una misma canción.
-    """
-
-    ediciones = []
-
-    for fila in filas_cancion:
-
-        edicion = {
-            "autor": limpiar(
-                fila[COLUMNAS["Autor"]]
-            ),
-
-            "album": limpiar(
-                fila[COLUMNAS["Álbum"]]
-            ),
-
-            "num": limpiar(
-                fila[COLUMNAS["Nº"]]
-            ),
-
-            "año": limpiar(
-                fila[COLUMNAS["Año"]]
-            )
-        }
-
-        # Evitar ediciones completamente vacías
-        if any(
-            valor is not None
-            for valor in edicion.values()
-        ):
-
-            ediciones.append(edicion)
-
-    return ediciones
-
-
-# ============================================================
-# CONSTRUCCIÓN DE ENLACES YOUTUBE
-# ============================================================
-
-def construir_enlaces(filas_cancion, metadata):
-    """
-    Genera la lista de enlaces de YouTube.
-
-    - Si no existe la columna 'link', conserva los enlaces actuales.
-    - Si existe, recoge todos los enlaces no vacíos del Excel.
-    - Evita duplicados.
-    - Si existe la columna 'tipo', la utiliza.
-    """
-
-    if "link" not in COLUMNAS:
-
-        return metadata["enlaces"]["youtube"]
-
-    enlaces = []
-    enlaces_vistos = set()
-
-    for fila in filas_cancion:
-
-        url = limpiar(
-            fila[COLUMNAS["link"]]
-        )
-
-        if url is None:
-            continue
-
-        # Tipo de enlace opcional
-        if "tipo" in COLUMNAS:
-
-            tipo = limpiar(
-                fila[COLUMNAS["tipo"]]
-            )
-
-        else:
-
-            tipo = "YouTube"
-
-        if tipo is None:
-            tipo = "YouTube"
-
-        clave = (str(tipo), str(url))
-
-        if clave not in enlaces_vistos:
-
-            enlaces.append({
-                "tipo": tipo,
-                "url": url
-            })
-
-            enlaces_vistos.add(clave)
-
+def construir_enlaces(cancion):
+    enlaces, vistos = [], set()
+    for p in cancion["pistas"]:
+        if p["link"] and p["link"] not in vistos:
+            vistos.add(p["link"])
+            enlaces.append({"tipo": tipo_enlace(p["link"]), "url": p["link"]})
     return enlaces
 
 
-# ============================================================
-# VERIFICACIÓN DE ESTRUCTURA
-# ============================================================
-
-def verificar_estructura(metadata):
-    """
-    Comprueba que el JSON tiene la estructura esperada.
-    """
-
-    if not isinstance(metadata, dict):
-        raise ValueError(
-            "El JSON no contiene un objeto."
-        )
-
-    # Campos principales
-    for clave in PLANTILLA:
-
-        if clave not in metadata:
-            raise ValueError(
-                f"Falta el campo: {clave}"
-            )
-
-    # Música
-    if not isinstance(metadata["musica"], dict):
-        raise ValueError(
-            "'musica' no es un objeto."
-        )
-
-    for campo in ("tono", "cejilla"):
-
-        if campo not in metadata["musica"]:
-            raise ValueError(
-                f"Falta el campo musica.{campo}"
-            )
-
-    # Origen
-    if not isinstance(metadata["origen"], list):
-        raise ValueError(
-            "'origen' no es una lista."
-        )
-
-    for i, edicion in enumerate(metadata["origen"]):
-
-        if not isinstance(edicion, dict):
-            raise ValueError(
-                f"Edición {i} no es un objeto."
-            )
-
-        for campo in ("autor", "album", "num", "año"):
-
-            if campo not in edicion:
-                raise ValueError(
-                    f"Falta {campo} en la edición {i}."
-                )
-
-    # Enlaces
-    if not isinstance(metadata["enlaces"], dict):
-        raise ValueError(
-            "'enlaces' no es un objeto."
-        )
-
-    if not isinstance(
-        metadata["enlaces"].get("youtube"),
-        list
-    ):
-        raise ValueError(
-            "'enlaces.youtube' no es una lista."
-        )
-
-    for i, enlace in enumerate(metadata["enlaces"]["youtube"]):
-
-        if not isinstance(enlace, dict):
-            raise ValueError(
-                f"Enlace {i} no es un objeto."
-            )
-
-        for campo in ("tipo", "url"):
-
-            if campo not in enlace:
-                raise ValueError(
-                    f"Falta {campo} en el enlace {i}."
-                )
-
-
-# ============================================================
-# INICIO
-# ============================================================
-
-print("=" * 60)
-print("ACTUALIZAR METADATA")
-print("=" * 60)
-
-ws = cargar_excel()
-
-COLUMNAS = obtener_columnas(ws)
-
-FILAS = leer_filas(ws)
-
-
-# Comprobar columnas obligatorias
-
-COLUMNAS_OBLIGATORIAS = [
-    "Título",
-    "Tono",
-    "Cejilla",
-    "Autor",
-    "Álbum",
-    "Nº",
-    "Año",
-    "carpeta",
-    "ruta"
-]
-
-faltan = [
-    columna
-    for columna in COLUMNAS_OBLIGATORIAS
-    if columna not in COLUMNAS
-]
-
-if faltan:
-
-    raise ValueError(
-        "Faltan columnas obligatorias en Excel: "
-        + ", ".join(faltan)
-    )
-
-
-CANCIONES = agrupar_canciones(FILAS)
-
-TOTAL = len(CANCIONES)
-
-FILAS_PROCESADAS = sum(
-    len(filas)
-    for filas in CANCIONES.values()
-)
-
-OMITIDAS = len(FILAS) - FILAS_PROCESADAS
-
-print(f"Filas en Excel: {len(FILAS)}")
-print(f"Canciones diferentes: {TOTAL}")
-print(f"Filas omitidas: {OMITIDAS}")
-
-print("\nColumnas detectadas:")
-
-for columna in COLUMNAS:
-    print("  •", columna)
-
-print("\nPreparado para comenzar.")
-
-
-# ============================================================
-# SINCRONIZAR CANCIONES
-# ============================================================
-
-actualizadas = 0
-sin_cambios = 0
-errores = 0
-
-print()
-print("=" * 60)
-print("SINCRONIZANDO CANCIONES...")
-print()
-
-
-for i, ((carpeta, ruta), filas_cancion) in enumerate(
-    CANCIONES.items(),
-    start=1
-):
-
-    html = ruta_html(carpeta, ruta)
-
-    print(
-        f"[{i}/{TOTAL}] {ruta} "
-        f"({len(filas_cancion)} ediciones)"
-    )
-
-    if not html.exists():
-
-        print("   ❌ No existe el HTML")
-
-        errores += 1
-        continue
-
+def leer_json(texto):
     try:
+        return json.loads(texto)
+    except Exception:
+        return None   # vacío, corrupto o con formato de Python (None): se rehace
 
-        soup = cargar_html(html)
 
-        html_original = str(soup)
+def json_con_formato(metadata, salto):
+    texto = "\n" + json.dumps(metadata, indent=4, ensure_ascii=False) + "\n"
+    return texto.replace("\n", salto)
 
-        script, metadata = obtener_metadata(soup)
 
-        # --------------------------------------
-        # SINCRONIZAR ESTRUCTURA
-        # --------------------------------------
+def actualizar_html(texto, cancion):
+    """Devuelve el HTML con los metadatos al día (y el <title> vacío)."""
+    salto = "\r\n" if "\r\n" in texto else "\n"
+    bloque = RE_BLOQUE.search(texto)
+    anterior = leer_json(bloque.group(2)) if bloque else None
 
-        metadata = sincronizar_metadata(
-            PLANTILLA,
-            metadata
-        )
+    metadata = sincronizar_metadata(PLANTILLA, anterior)
+    metadata["metadata_version"] = PLANTILLA["metadata_version"]
+    metadata["titulo"] = cancion["titulo"]
+    metadata["musica"]["tono"] = cancion["tono"]
+    metadata["musica"]["cejilla"] = "" if cancion["cejilla"] is None else str(cancion["cejilla"])
+    metadata["origen"] = construir_origen(cancion)
+    metadata["enlaces"]["youtube"] = construir_enlaces(cancion)
 
-        metadata["metadata_version"] = (
-            PLANTILLA["metadata_version"]
-        )
+    json_nuevo = json_con_formato(metadata, salto)
+    if bloque:
+        texto = texto[:bloque.start(2)] + json_nuevo + texto[bloque.end(2):]
+    else:
+        # Si no hay bloque de metadatos, se crea al final del <head>
+        posicion = texto.lower().find("</head>")
+        if posicion < 0:
+            raise ValueError("el HTML no tiene </head>")
+        inicio_linea = texto.rfind("\n", 0, posicion) + 1
+        script = (f'        <script id="{ID_METADATA}" type="application/json">'
+                  f"{json_nuevo}</script>{salto}")
+        texto = texto[:inicio_linea] + script + texto[inicio_linea:]
 
-        # --------------------------------------
-        # DATOS GENERALES DE LA CANCIÓN
-        # --------------------------------------
-
-        primera_fila = filas_cancion[0]
-
-        metadata["titulo"] = limpiar(
-            primera_fila[COLUMNAS["Título"]]
-        )
-
-        metadata["musica"]["tono"] = limpiar(
-            primera_fila[COLUMNAS["Tono"]]
-        )
-
-        cejilla = limpiar(primera_fila[COLUMNAS["Cejilla"]])
-        metadata["musica"]["cejilla"] = (
-            "" if cejilla is None else str(cejilla)
-        )
-
-        # --------------------------------------
-        # EDICIONES
-        # --------------------------------------
-
-        metadata["origen"] = construir_ediciones(
-            filas_cancion
-        )
-
-        # --------------------------------------
-        # ENLACES YOUTUBE
-        # --------------------------------------
-
-        metadata["enlaces"]["youtube"] = construir_enlaces(
-            filas_cancion,
-            metadata
-        )
-
-        # --------------------------------------
-        # VERIFICAR ANTES DE GUARDAR
-        # --------------------------------------
-
-        verificar_estructura(metadata)
-
-        # --------------------------------------
-        # GUARDAR METADATA
-        # --------------------------------------
-
-        guardar_metadata(
-            script,
-            metadata
-        )
-
-        # --------------------------------------
-        # GUARDAR HTML SOLO SI CAMBIÓ
-        # --------------------------------------
-
-        html_nuevo = str(soup)
-
-        if html_original != html_nuevo:
-
-            guardar_html(soup, html)
-
-            actualizadas += 1
-
-            print(
-                f"   ✓ Actualizada "
-                f"({len(metadata['origen'])} ediciones, "
-                f"{len(metadata['enlaces']['youtube'])} enlaces)"
-            )
-
-        else:
-
-            sin_cambios += 1
-
-            print("   · Sin cambios")
-
-    except Exception as e:
-
-        errores += 1
-
-        print(f"   ❌ {e}")
+    # El <title data-md="titulo"> va vacío: lo rellena metadata.js con el JSON
+    texto = RE_TITLE.sub(lambda m: m.group(1) + m.group(3) if "data-md" in m.group(1) else m.group(0),
+                         texto, count=1)
+    return texto, metadata
 
 
 # ============================================================
-# RESUMEN DE SINCRONIZACIÓN
+# PROCESO
 # ============================================================
 
-print()
-print("=" * 60)
-print("SINCRONIZACIÓN FINALIZADA")
-print("=" * 60)
+def main():
+    parser = argparse.ArgumentParser(description="Mete los metadatos del Excel en las canciones.")
+    parser.add_argument("--simular", action="store_true", help="No escribe nada, solo informa.")
+    parser.add_argument("--detalle", action="store_true",
+                        help="Muestra también las canciones sin cambios.")
+    args = parser.parse_args()
 
-print(f"Actualizadas : {actualizadas}")
-print(f"Sin cambios  : {sin_cambios}")
-print(f"Omitidas     : {OMITIDAS}")
-print(f"Errores      : {errores}")
+    print("=" * 60)
+    print("ACTUALIZAR METADATA" + ("  (SIMULACIÓN)" if args.simular else ""))
+    print("=" * 60)
+    print(f"Leyendo {EXCEL.relative_to(BASE)}...")
 
+    avisos = []
+    canciones = leer_excel(avisos)
+    print(f"Canciones en el Excel: {len(canciones)}")
+    print()
 
-# ============================================================
-# VERIFICACIÓN DE TODOS LOS HTML
-# ============================================================
+    cuentas = {"actualizadas": 0, "sin cambios": 0, "sin HTML": 0, "errores": 0}
+    sin_html_ok = []
 
-print()
-print("=" * 60)
-print("VERIFICANDO HTML...")
-print("=" * 60)
-
-correctos = 0
-sin_metadata = 0
-json_invalidos = 0
-errores_lectura = 0
-
-for html in sorted(
-    CARPETA_CANCIONES.rglob("*.html")
-):
-
-    try:
-
-        soup = cargar_html(html)
-
-        script = soup.find(
-            "script",
-            id="jml-metadata"
-        )
-
-        if script is None:
-
-            print(
-                f"❌ Sin metadata: "
-                f"{html.relative_to(CARPETA_CANCIONES)}"
-            )
-
-            sin_metadata += 1
+    for clave, cancion in canciones.items():
+        ruta = CARPETA_CANCIONES / clave
+        if not ruta.is_file():
+            cuentas["sin HTML"] += 1
+            if cancion["html"] == "OK":
+                sin_html_ok.append(clave)
             continue
-
         try:
-
-            contenido = script.string or script.get_text()
-
-            metadata = json.loads(contenido)
-
-            verificar_estructura(metadata)
-
+            with open(ruta, encoding="utf8", newline="") as f:
+                original = f.read()
+            nuevo, metadata = actualizar_html(original, cancion)
+            if nuevo == original:
+                cuentas["sin cambios"] += 1
+                if args.detalle:
+                    print(f"   · {clave}")
+                continue
+            if not args.simular:
+                with open(ruta, "w", encoding="utf8", newline="") as f:
+                    f.write(nuevo)
+            cuentas["actualizadas"] += 1
+            print(f"   ✓ {clave}  ({len(metadata['origen'])} ediciones, "
+                  f"{len(metadata['enlaces']['youtube'])} enlaces)")
         except Exception as e:
+            cuentas["errores"] += 1
+            print(f"   ❌ {clave}: {e}")
 
-            print(
-                f"❌ JSON o estructura inválida: "
-                f"{html.relative_to(CARPETA_CANCIONES)}"
-            )
-
-            print(f"   {e}")
-
-            json_invalidos += 1
-            continue
-
-        correctos += 1
-
-    except Exception as e:
-
-        print(
-            f"❌ Error leyendo "
-            f"{html.relative_to(CARPETA_CANCIONES)}"
-        )
-
-        print(e)
-
-        errores_lectura += 1
-
-
-# ============================================================
-# RESUMEN FINAL
-# ============================================================
-
-print()
-print("=" * 60)
-print("RESUMEN FINAL")
-print("=" * 60)
-
-print(f"HTML correctos ........... {correctos}")
-print(f"Sin metadata ............. {sin_metadata}")
-print(f"JSON inválidos ........... {json_invalidos}")
-print(f"Errores de lectura ....... {errores_lectura}")
-
-if (
-    errores == 0
-    and sin_metadata == 0
-    and json_invalidos == 0
-    and errores_lectura == 0
-):
+    # HTML que no están en el Excel
+    en_excel = {c.lower() for c in canciones}
+    fuera = sorted(p.relative_to(CARPETA_CANCIONES).as_posix()
+                   for p in CARPETA_CANCIONES.rglob("*.html")
+                   if p.relative_to(CARPETA_CANCIONES).as_posix().lower() not in en_excel
+                   and "plantilla" not in p.name)
 
     print()
-    print("✅ Todo correcto.")
+    print("=" * 60)
+    print("RESUMEN" + ("  (SIMULACIÓN: no se ha escrito nada)" if args.simular else ""))
+    print("=" * 60)
+    for clave, valor in cuentas.items():
+        print(f"{clave[0].upper() + clave[1:]:<21}: {valor}")
+    print(f"{'HTML fuera del Excel':<21}: {len(fuera)}")
 
-else:
+    if sin_html_ok:
+        print("\nMarcadas html=OK en el Excel pero sin fichero:")
+        for clave in sin_html_ok:
+            print(f"   · {clave}")
+    if fuera:
+        print("\nHTML que no están en el Excel (no se han tocado):")
+        for ruta in fuera:
+            print(f"   · {ruta}")
+    if avisos:
+        print("\nAvisos del Excel:")
+        for aviso in avisos:
+            print(f"   · {aviso}")
 
-    print()
-    print("⚠ Hay incidencias.")
+
+if __name__ == "__main__":
+    main()

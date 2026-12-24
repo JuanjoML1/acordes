@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Progreso · Acordes JML</title>
+    <link href="../css/colores.css" rel="stylesheet">
+    <!-- Lector de Excel (SheetJS). Necesita conexión la primera vez que se abre. -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <style>
+        :root {
+            --ok: #2e8b57;
+            --rev: #e0a030;
+            --otro: #7b68c8;
+            --pend: var(--linea-clara);
+        }
+
+        body.dark {
+            --ok: #4caf7d;
+            --rev: #e6b450;
+            --otro: #9d8ce0;
+            --pend: #444;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0 auto;
+            max-width: 1100px;
+            padding: 24px 3vw 48px;
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--texto);
+        }
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px 16px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.6rem;
+        }
+
+        .fuente {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+
+        button {
+            padding: 7px 12px;
+            font: inherit;
+            border: 1px solid var(--linea-clara);
+            border-radius: 6px;
+            background: var(--bg-listas);
+            color: var(--texto);
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: var(--hover-lista);
+        }
+
+        button.principal {
+            font-weight: bold;
+            border-color: var(--estribillo);
+        }
+
+        /* Zona para soltar el Excel */
+        #inicio {
+            padding: 48px 24px;
+            text-align: center;
+            border: 2px dashed var(--linea-clara);
+            border-radius: 12px;
+        }
+
+        #inicio.encima {
+            border-color: var(--estribillo);
+            background: var(--bg-listas);
+        }
+
+        #inicio p {
+            margin: 0 0 16px;
+        }
+
+        /* Cifras generales */
+        .cifras {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .cifra {
+            padding: 14px 16px;
+            border-radius: 10px;
+            background: var(--bg-listas);
+        }
+
+        .cifra .valor {
+            font-size: 1.9rem;
+            font-weight: bold;
+            line-height: 1.1;
+        }
+
+        .cifra .etiqueta {
+            margin-top: 4px;
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* Barra apilada */
+        .barra {
+            display: flex;
+            width: 100%;
+            height: 14px;
+            overflow: hidden;
+            border-radius: 7px;
+            background: var(--pend);
+        }
+
+        .barra span {
+            height: 100%;
+        }
+
+        .barra.grande {
+            height: 22px;
+            border-radius: 11px;
+            margin-bottom: 8px;
+        }
+
+        .ok { background: var(--ok); }
+        .rev { background: var(--rev); }
+        .otro { background: var(--otro); }
+        .pend { background: var(--pend); }
+
+        .leyenda {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 16px;
+            margin-bottom: 24px;
+            font-size: 0.85rem;
+        }
+
+        .leyenda i {
+            display: inline-block;
+            width: 11px;
+            height: 11px;
+            margin-right: 5px;
+            border-radius: 3px;
+            vertical-align: -1px;
+        }
+
+        /* Tabla por autor */
+        .orden {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        #mostrar button i {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            margin-right: 6px;
+            border-radius: 3px;
+            vertical-align: -1px;
+        }
+
+        #mostrar button[aria-pressed="false"] {
+            opacity: 0.55;
+        }
+
+        .orden button[aria-pressed="true"] {
+            font-weight: bold;
+            border-color: var(--estribillo);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 7px 8px;
+            border-bottom: 1px solid var(--linea-clara);
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        th {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            opacity: 0.7;
+        }
+
+        th:first-child, td:first-child {
+            text-align: left;
+        }
+
+        td.col-barra {
+            width: 40%;
+            min-width: 120px;
+        }
+
+        tr.completo td:first-child::after {
+            content: " ✓";
+            color: var(--ok);
+            font-weight: bold;
+        }
+
+        .pct {
+            font-weight: bold;
+        }
+
+        .nota {
+            margin-top: 16px;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .error {
+            padding: 12px 16px;
+            border-radius: 8px;
+            background: #f8d7da;
+            color: #58151c;
+        }
+
+        /* Fila desplegable con las canciones */
+        tr.fila {
+            cursor: pointer;
+        }
+
+        tr.fila:hover td {
+            background: var(--hover-lista);
+        }
+
+        tr.fila td:first-child::before {
+            content: "▸ ";
+            opacity: 0.5;
+        }
+
+        tr.fila.abierta td:first-child::before {
+            content: "▾ ";
+        }
+
+        tr.detalle > td {
+            white-space: normal;
+            text-align: left;
+            background: var(--bg-listas);
+            padding: 10px 14px 14px;
+        }
+
+        .listas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 10px 28px;
+        }
+
+        .listas h3 {
+            margin: 4px 0 6px;
+            font-size: 0.85rem;
+        }
+
+        .listas h3 i {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            margin-right: 6px;
+            border-radius: 3px;
+        }
+
+        .listas ul {
+            margin: 0;
+            padding-left: 18px;
+            columns: 2 180px;
+            column-gap: 20px;
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
+
+        .listas a {
+            color: inherit;
+        }
+
+        .etiqueta-estado {
+            margin-left: 4px;
+            padding: 0 5px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            background: var(--rev);
+            color: #000;
+        }
+
+        .listas .vacia {
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 640px) {
+            .oculta-movil {
+                display: none;
+            }
+
+            th, td {
+                padding: 7px 4px;
+            }
+
+            td.col-barra {
+                width: 22%;
+                min-width: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Progreso de Acordes JML</h1>
+        <div class="fuente">
+            <span id="estado-fuente">Sin Excel cargado</span>
+            <button id="btn-recargar" hidden>↻ Recargar</button>
+            <button id="btn-cambiar" hidden>Elegir otro Excel…</button>
+        </div>
+    </header>
+
+    <!-- Antes de cargar: elegir o soltar el Excel -->
+    <section id="inicio">
+        <p>Elige <strong>ignore/Acordes_metadatos.xlsx</strong> (o suéltalo aquí).<br>
+            La página lo recordará y se actualizará sola cada vez que guardes el Excel.</p>
+        <button id="btn-elegir" class="principal">Elegir el Excel…</button>
+        <input id="input-fichero" type="file" accept=".xlsx" hidden>
+    </section>
+
+    <!-- El panel -->
+    <main id="panel" hidden>
+        <div class="cifras" id="cifras"></div>
+        <div class="barra grande" id="barra-total"></div>
+        <div class="leyenda" id="leyenda"></div>
+
+        <div class="orden" id="ordenar" role="group" aria-label="Ordenar por">
+            Ordenar por:
+            <button data-orden="nombre">Autor</button>
+            <button data-orden="pct">% hecho</button>
+            <button data-orden="total">Canciones</button>
+            <button data-orden="revisar">Por revisar</button>
+            <button data-orden="pend">Sin HTML</button>
+        </div>
+        <div class="orden" id="mostrar" role="group" aria-label="Al desplegar una fila, mostrar">
+            Al desplegar, mostrar:
+            <button data-lista="ok"><i class="ok"></i>Acabadas</button>
+            <button data-lista="revisar"><i class="rev"></i>Por revisar</button>
+            <button data-lista="pend"><i class="pend"></i>Sin HTML</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Autor</th>
+                    <th>Acabadas</th>
+                    <th class="oculta-movil">Por revisar</th>
+                    <th class="oculta-movil">Sin HTML</th>
+                    <th>Total</th>
+                    <th>%</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="tabla"></tbody>
+        </table>
+        <p class="nota" id="nota"></p>
+    </main>
+
+    <script>
+        /* =====================================================
+           progreso.html
+           Panel de progreso de Acordes JML a partir de la hoja
+           "Canciones" de Acordes_metadatos.xlsx (columnas html y
+           Estado: html = OK si el HTML existe; Estado vacío = acabada,
+           REVISAR u otro texto = le falta algo; sin html = pendiente).
+
+           Para no tener que elegir el Excel cada vez, en Chrome y
+           Edge se guarda el acceso al fichero: al abrir la página
+           se vuelve a leer, y mientras está abierta se recarga sola
+           cuando el Excel cambia (cada vez que lo guardas).
+           ===================================================== */
+
+        const ESTADOS = {
+            OK: { nombre: "Acabadas", clase: "ok" },
+            REVISAR: { nombre: "Por revisar", clase: "rev" }
+        };
+        const COMPROBAR_CADA = 5000; // ms: cada cuánto se mira si el Excel ha cambiado
+
+        let manejador = null;     // acceso al fichero (Chrome/Edge)
+        let ultimaFecha = 0;      // lastModified del Excel leído
+        let datos = null;
+        let orden = "nombre";
+
+        // Tema oscuro si el sistema lo usa
+        if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            document.body.classList.add("dark");
+        }
+
+        /* ---------- Guardar el acceso al fichero (IndexedDB) ---------- */
+        function bd() {
+            return new Promise((ok, mal) => {
+                const p = indexedDB.open("progreso-acordes", 1);
+                p.onupgradeneeded = () => p.result.createObjectStore("ficheros");
+                p.onsuccess = () => ok(p.result);
+                p.onerror = () => mal(p.error);
+            });
+        }
+        async function guardarManejador(m) {
+            const db = await bd();
+            db.transaction("ficheros", "readwrite").objectStore("ficheros").put(m, "excel");
+        }
+        async function leerManejador() {
+            const db = await bd();
+            return new Promise(ok => {
+                const p = db.transaction("ficheros").objectStore("ficheros").get("excel");
+                p.onsuccess = () => ok(p.result || null);
+                p.onerror = () => ok(null);
+            });
+        }
+
+        /* ---------- Leer el Excel ---------- */
+        function slug(texto) {
+            let t = String(texto).toLowerCase();
+            for (const [a, b] of [["á", "a"], ["é", "e"], ["í", "i"], ["ó", "o"], ["ú", "u"], [" ", "_"],
+            ["¿", ""], ["?", ""], ["¡", ""], ["!", ""], [",", ""]]) t = t.split(a).join(b);
+            return t;
+        }
+        const autorPrincipal = a => String(a || "").split(",")[0].trim();
+
+        // Estado de una canción: "OK" acabada; "" sin HTML; si no, lo que diga
+        // la columna Estado (REVISAR, ACORDES...). Un html distinto de OK se
+        // muestra tal cual.
+        function estadoDe(f) {
+            const html = f["html"] === null || f["html"] === undefined ? "" : String(f["html"]).trim().toUpperCase();
+            const estado = f["Estado"] === null || f["Estado"] === undefined ? "" : String(f["Estado"]).trim().toUpperCase();
+            if (html === "") return "";
+            if (html !== "OK") return `HTML ${html}`;
+            return estado || "OK";
+        }
+
+        // Valor de una columna con fórmula: el que guardó Excel, o null si no lo hay
+        const calculado = v => typeof v === "string" && v.trim() && !v.startsWith("=") ? v.trim() : null;
+        const rutaDe = f => calculado(f["ruta"]) || slug(f["Título"]) + ".html";
+
+        function analizar(buffer) {
+            const libro = XLSX.read(buffer, { type: "array" });
+            const hoja = libro.Sheets["Canciones"];
+            if (!hoja) throw new Error("El Excel no tiene la hoja «Canciones». ¿Es Acordes_metadatos.xlsx?");
+            const filas = XLSX.utils.sheet_to_json(hoja, { defval: null });
+
+            const grupos = new Map();   // carpeta → { nombres, estados }
+            for (const f of filas) {
+                if (!f["Título"]) continue;
+                const autor = autorPrincipal(f["Autor"]);
+                // carpeta: valor escrito a mano (p. ej. "otros") o el que da la fórmula
+                const carpeta = typeof f["carpeta"] === "string" && f["carpeta"] ? f["carpeta"] : slug(autor);
+                if (!grupos.has(carpeta)) grupos.set(carpeta, { nombres: {}, estados: {}, total: 0, canciones: [] });
+                const g = grupos.get(carpeta);
+                g.nombres[autor] = (g.nombres[autor] || 0) + 1;
+                const estado = estadoDe(f);
+                g.estados[estado] = (g.estados[estado] || 0) + 1;
+                g.total++;
+                const titulo = carpeta === "otros" ? `${f["Autor"]} - ${f["Título"]}` : String(f["Título"]);
+                g.canciones.push({ titulo, estado, enlace: `../canciones/${carpeta}/${rutaDe(f)}` });
+            }
+
+            const autores = [...grupos.entries()].map(([carpeta, g]) => {
+                const nombre = carpeta === "otros" ? "Otros"
+                    : Object.entries(g.nombres).sort((a, b) => b[1] - a[1])[0][0];
+                const hechas = g.estados.OK || 0;
+                const pend = g.estados[""] || 0;
+                return { nombre, carpeta, total: g.total, hechas, pend, revisar: g.total - hechas - pend,
+                         canciones: g.canciones,
+                         estados: g.estados, pct: hechas / g.total };
+            });
+
+            const total = autores.reduce((s, a) => s + a.total, 0);
+            const estados = {};
+            autores.forEach(a => Object.entries(a.estados).forEach(([e, n]) => estados[e] = (estados[e] || 0) + n));
+
+            const albumes = libro.Sheets["Álbumes"] ? XLSX.utils.sheet_to_json(libro.Sheets["Álbumes"]).length : null;
+            return { autores, total, estados, albumes };
+        }
+
+        /* ---------- Pintar ---------- */
+        const fmt = n => n.toLocaleString("es-ES");
+        // Hacia abajo: 489 de 491 no es "100 %"
+        const pct = x => Math.floor(x * 100 + 1e-9).toLocaleString("es-ES") + " %";
+
+        function claseEstado(e) {
+            // Cualquier texto en Estado (REVISAR, ACORDES...) = por revisar
+            return e === "" ? "pend" : (ESTADOS[e] ? ESTADOS[e].clase : e.startsWith("HTML ") ? "otro" : "rev");
+        }
+        function nombreEstado(e) {
+            return e === "" ? "Sin HTML" : (ESTADOS[e] ? ESTADOS[e].nombre : e.startsWith("HTML ") ? `html «${e.slice(5)}»` : `Por revisar · ${e}`);
+        }
+        // Orden fijo de los tramos: hechas, revisión, otros estados, pendientes
+        function tramos(estados) {
+            return Object.keys(estados).sort((a, b) => {
+                const peso = e => e === "OK" ? 0 : e === "REVISAR" ? 1 : e === "" ? 9 : 5;
+                return peso(a) - peso(b) || a.localeCompare(b);
+            });
+        }
+        function barra(estados, total) {
+            return tramos(estados).filter(e => e !== "").map(e =>
+                `<span class="${claseEstado(e)}" style="width:${estados[e] / total * 100}%" title="${nombreEstado(e)}: ${estados[e]}"></span>`
+            ).join("");
+        }
+
+        function pintar() {
+            const d = datos;
+            const hechas = d.estados.OK || 0;
+            const completos = d.autores.filter(a => a.pend === 0 && a.hechas === a.total).length;
+
+            const cifras = [
+                [pct(hechas / d.total), "acabado"],
+                [fmt(hechas), `acabadas de ${fmt(d.total)}`],
+                [fmt(d.total - (d.estados[""] || 0)), "con HTML"],
+                [fmt(d.total - hechas - (d.estados[""] || 0)), "por revisar"],
+                [fmt(d.estados[""] || 0), "sin HTML"],
+                [`${completos} / ${d.autores.length}`, "autores completos"]
+            ];
+            if (d.albumes !== null) cifras.push([fmt(d.albumes), "álbumes"]);
+            document.getElementById("cifras").innerHTML = cifras.map(([v, e]) =>
+                `<div class="cifra"><div class="valor">${v}</div><div class="etiqueta">${e}</div></div>`).join("");
+
+            document.getElementById("barra-total").innerHTML = barra(d.estados, d.total);
+            document.getElementById("leyenda").innerHTML = tramos(d.estados).map(e =>
+                `<span><i class="${claseEstado(e)}"></i>${nombreEstado(e)}: ${fmt(d.estados[e])}</span>`).join("");
+
+            const filas = [...d.autores].sort({
+                nombre: (a, b) => a.nombre.localeCompare(b.nombre, "es"),
+                pct: (a, b) => b.pct - a.pct || a.nombre.localeCompare(b.nombre, "es"),
+                total: (a, b) => b.total - a.total,
+                revisar: (a, b) => b.revisar - a.revisar,
+                pend: (a, b) => b.pend - a.pend
+            }[orden]);
+
+            document.getElementById("tabla").innerHTML = filas.map(a => `
+                <tr class="fila ${a.hechas === a.total ? "completo" : ""} ${abiertas.has(a.nombre) ? "abierta" : ""}"
+                    data-nombre="${escapar(a.nombre)}" title="Ver las canciones">
+                    <td>${a.nombre}</td>
+                    <td>${fmt(a.hechas)}</td>
+                    <td class="oculta-movil">${fmt(a.revisar)}</td>
+                    <td class="oculta-movil">${fmt(a.pend)}</td>
+                    <td>${fmt(a.total)}</td>
+                    <td class="pct">${pct(a.pct)}</td>
+                    <td class="col-barra"><div class="barra">${barra(a.estados, a.total)}</div></td>
+                </tr>${abiertas.has(a.nombre) ? detalle(a) : ""}`).join("");
+
+            document.querySelectorAll("#ordenar button").forEach(b =>
+                b.setAttribute("aria-pressed", b.dataset.orden === orden ? "true" : "false"));
+            document.querySelectorAll("#mostrar button").forEach(b =>
+                b.setAttribute("aria-pressed", listasVisibles.has(b.dataset.lista) ? "true" : "false"));
+
+            document.getElementById("inicio").hidden = true;
+            document.getElementById("panel").hidden = false;
+        }
+
+        /* ---------- Desplegar una fila: sus canciones ---------- */
+        const abiertas = new Set();   // filas desplegadas (se mantienen al recargar)
+        // Qué listas se ven al desplegar (se recuerda en este navegador)
+        const CLAVE_LISTAS = "progreso-listas@" + location.pathname;
+        const listasVisibles = new Set((() => {
+            try { const v = localStorage.getItem(CLAVE_LISTAS); if (v !== null) return v ? v.split(",") : []; } catch (e) { }
+            return ["ok", "revisar"];
+        })());
+        const escapar = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+        const porTitulo = (a, b) => a.titulo.localeCompare(b.titulo, "es", { sensitivity: "base" });
+
+        function listaCanciones(canciones, conEstado, conEnlace = true) {
+            if (!canciones.length) return `<p class="vacia">Ninguna</p>`;
+            return "<ul>" + canciones.sort(porTitulo).map(c =>
+                (conEnlace ? `<li><a href="${escapar(c.enlace)}" target="_blank">${escapar(c.titulo)}</a>`
+                    : `<li>${escapar(c.titulo)}`) +
+                (conEstado && c.estado !== "REVISAR" ? `<span class="etiqueta-estado">${escapar(c.estado)}</span>` : "") +
+                "</li>").join("") + "</ul>";
+        }
+
+        function detalle(a) {
+            const listas = {
+                ok: () => {
+                    const c = a.canciones.filter(c => c.estado === "OK");
+                    return `<div><h3><i class="ok"></i>Acabadas (${c.length})</h3>${listaCanciones(c, false)}</div>`;
+                },
+                revisar: () => {
+                    const c = a.canciones.filter(c => c.estado !== "OK" && c.estado !== "");
+                    return `<div><h3><i class="rev"></i>Por revisar (${c.length})</h3>${listaCanciones(c, true)}</div>`;
+                },
+                pend: () => {   // sin HTML: sin enlace, porque la página aún no existe
+                    const c = a.canciones.filter(c => c.estado === "");
+                    return `<div><h3><i class="pend"></i>Sin HTML (${c.length})</h3>${listaCanciones(c, false, false)}</div>`;
+                }
+            };
+            const contenido = ["ok", "revisar", "pend"].filter(l => listasVisibles.has(l)).map(l => listas[l]()).join("");
+            return `<tr class="detalle"><td colspan="7">${contenido
+                ? `<div class="listas">${contenido}</div>`
+                : `<p class="vacia">Elige arriba qué canciones mostrar.</p>`}</td></tr>`;
+        }
+
+        document.getElementById("tabla").addEventListener("click", e => {
+            if (e.target.closest("a")) return;          // los enlaces abren la canción
+            const fila = e.target.closest("tr.fila");
+            if (!fila) return;
+            const nombre = fila.dataset.nombre;
+            abiertas.has(nombre) ? abiertas.delete(nombre) : abiertas.add(nombre);
+            pintar();
+        });
+
+        function mostrarError(texto) {
+            const inicio = document.getElementById("inicio");
+            inicio.hidden = false;
+            inicio.querySelector(".error")?.remove();
+            inicio.insertAdjacentHTML("afterbegin", `<p class="error">${texto}</p>`);
+        }
+
+        async function cargarFichero(fichero) {
+            try {
+                datos = analizar(await fichero.arrayBuffer());
+                ultimaFecha = fichero.lastModified;
+                const hora = new Date(fichero.lastModified).toLocaleString("es-ES",
+                    { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+                document.getElementById("estado-fuente").textContent = `${fichero.name} · guardado el ${hora}`;
+                document.getElementById("btn-cambiar").hidden = false;
+                document.getElementById("btn-recargar").hidden = !manejador;
+                pintar();
+            } catch (e) {
+                mostrarError("No se ha podido leer el Excel: " + e.message);
+            }
+        }
+
+        /* ---------- Acceso al fichero ---------- */
+        const puedeRecordar = "showOpenFilePicker" in window;
+
+        async function elegir() {
+            if (!puedeRecordar) {
+                document.getElementById("input-fichero").click();
+                return;
+            }
+            try {
+                [manejador] = await window.showOpenFilePicker({
+                    types: [{ description: "Excel", accept: { "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"] } }]
+                });
+                await guardarManejador(manejador);
+                await cargarFichero(await manejador.getFile());
+            } catch (e) { /* cancelado */ }
+        }
+
+        async function recargar(silencioso) {
+            if (!manejador) return;
+            try {
+                if ((await manejador.queryPermission({ mode: "read" })) !== "granted") {
+                    if (silencioso) return;
+                    if ((await manejador.requestPermission({ mode: "read" })) !== "granted") return;
+                }
+                const fichero = await manejador.getFile();
+                if (!silencioso || fichero.lastModified !== ultimaFecha) await cargarFichero(fichero);
+            } catch (e) {
+                if (!silencioso) mostrarError("No se encuentra el Excel. ¿Lo has movido o renombrado? Elígelo otra vez.");
+            }
+        }
+
+        async function arrancar() {
+            if (puedeRecordar) {
+                manejador = await leerManejador();
+                if (manejador) {
+                    const permiso = await manejador.queryPermission({ mode: "read" });
+                    if (permiso === "granted") {
+                        await recargar(false);
+                    } else {
+                        // El navegador pide confirmar el acceso con un clic
+                        const boton = document.getElementById("btn-elegir");
+                        boton.textContent = `Abrir ${manejador.name}`;
+                        boton.onclick = async () => {
+                            await recargar(false);
+                            boton.textContent = "Elegir el Excel…";
+                            boton.onclick = elegir;
+                        };
+                        document.querySelector("#inicio p").innerHTML =
+                            `Pulsa para volver a leer <strong>${manejador.name}</strong><br>` +
+                            `(el navegador pide confirmar el permiso; en Chrome puedes elegir «Permitir siempre»).`;
+                    }
+                }
+                // Se recarga sola si el Excel cambia (al guardarlo) o al volver a la pestaña
+                setInterval(() => recargar(true), COMPROBAR_CADA);
+                window.addEventListener("focus", () => recargar(true));
+            }
+        }
+
+        /* ---------- Eventos ---------- */
+        document.getElementById("btn-elegir").onclick = elegir;
+        document.getElementById("btn-cambiar").onclick = elegir;
+        document.getElementById("btn-recargar").onclick = () => recargar(false);
+        document.getElementById("input-fichero").onchange = e => e.target.files[0] && cargarFichero(e.target.files[0]);
+        document.querySelectorAll("#ordenar button").forEach(b => b.onclick = () => { orden = b.dataset.orden; pintar(); });
+        document.querySelectorAll("#mostrar button").forEach(b => b.onclick = () => {
+            const l = b.dataset.lista;
+            listasVisibles.has(l) ? listasVisibles.delete(l) : listasVisibles.add(l);
+            try { localStorage.setItem(CLAVE_LISTAS, [...listasVisibles].join(",")); } catch (e) { }
+            if (datos) pintar();
+        });
+
+        // Soltar el Excel encima
+        const zona = document.getElementById("inicio");
+        ["dragenter", "dragover"].forEach(t => document.addEventListener(t, e => { e.preventDefault(); zona.classList.add("encima"); }));
+        ["dragleave", "drop"].forEach(t => document.addEventListener(t, e => { e.preventDefault(); zona.classList.remove("encima"); }));
+        document.addEventListener("drop", async e => {
+            const item = e.dataTransfer.items?.[0];
+            if (item && item.getAsFileSystemHandle) {
+                const h = await item.getAsFileSystemHandle();
+                if (h && h.kind === "file") {
+                    manejador = h;
+                    await guardarManejador(h);
+                    return cargarFichero(await h.getFile());
+                }
+            }
+            const f = e.dataTransfer.files[0];
+            if (f) cargarFichero(f);
+        });
+
+        if (typeof XLSX === "undefined") {
+            mostrarError("No se ha podido cargar el lector de Excel (hace falta conexión a internet la primera vez).");
+        } else {
+            arrancar();
+        }
+    </script>
+</body>
+
+</html>

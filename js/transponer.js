@@ -133,6 +133,7 @@ function pintar() {
     });
     actualizarBotonCifrado();
     actualizarAvisoInstrumento();
+    actualizarUrl();
 }
 
 /* =====================================================
@@ -263,7 +264,8 @@ function actualizarAvisoInstrumento() {
 document.addEventListener("DOMContentLoaded", () => {
     const preferido = typeof leerPreferencia === "function" ? leerPreferencia("instrumento") : null;
     instrumento = preferido === "ukelele" ? "ukelele" : "guitarra";
-    if (instrumento !== "guitarra") {
+    currentSemitones = tonoDesdeUrl();
+    if (instrumento !== "guitarra" || currentSemitones !== 0) {
         pintar();
     } else {
         actualizarAvisoInstrumento();
@@ -373,3 +375,123 @@ window.addEventListener("resize", programarAjuste);
 window.addEventListener("load", programarAjuste);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(programarAjuste);
 programarAjuste();
+
+/* =====================================================
+   9. COMPARTIR LA CANCIÓN TRANSPORTADA
+   =====================================================
+   El cambio de tono hecho con − / + se refleja en la dirección de la
+   página (…/cancion.html?t=2), y quien abra ese enlace la verá con el
+   mismo cambio. Es el cambio de tonalidad, no el instrumento: si quien
+   la abre tiene elegido ukelele, se le aplica además su −5.
+   El botón 🔗 abre el menú de compartir del móvil o, en el PC, copia
+   el enlace.
+   Abierta en local (file://), se comparte la dirección publicada en
+   GitHub Pages, que es la que sirve a otras personas. Además, Chrome en
+   Windows cierra la pestaña ("RESULT_CODE_KILLED_BAD_MESSAGE") si se
+   intenta compartir una dirección file://, así que el menú de compartir
+   solo se usa con direcciones http(s). */
+
+// Dirección publicada de los cancioneros (GitHub Pages)
+const WEB_PUBLICADA = "https://juanjoml1.github.io/";
+
+// Semitonos con signo, entre −5 y +6 (más natural en el enlace que 7 u 11)
+function semitonosConSigno(semitonos) {
+    return semitonos > 6 ? semitonos - 12 : semitonos;
+}
+
+function tonoDesdeUrl() {
+    try {
+        const t = parseInt(new URLSearchParams(location.search).get("t"), 10);
+        if (Number.isInteger(t) && Math.abs(t) < 12) return (t + 12) % 12;
+    } catch (e) { /* sin parámetro */ }
+    return 0;
+}
+
+function urlConTono() {
+    const url = new URL(location.href);
+    const t = semitonosConSigno(currentSemitones);
+    if (t === 0) url.searchParams.delete("t");
+    else url.searchParams.set("t", String(t));
+    return url.toString();
+}
+
+/* Dirección para compartir: la de la página, o la publicada si está en local.
+   En local: …/GitHub/acordes/canciones/x/y.html → WEB_PUBLICADA + acordes/canciones/x/y.html */
+function urlParaCompartir() {
+    const url = new URL(urlConTono());
+    if (url.protocol === "http:" || url.protocol === "https:") return url.toString();
+
+    const partes = url.pathname.split("/");
+    const i = partes.lastIndexOf("canciones");
+    if (i < 1) return null;  // no se sabe a qué web corresponde
+    const publicada = new URL(partes.slice(i - 1).join("/") + url.search, WEB_PUBLICADA);
+    return publicada.toString();
+}
+
+function actualizarUrl() {
+    try {
+        history.replaceState(history.state, "", urlConTono());
+    } catch (e) { /* algunos navegadores no lo permiten con file:// */ }
+}
+
+function prepararCompartir() {
+    const contenedor = document.getElementById("controls-container");
+    if (!contenedor || !navigator.clipboard && !navigator.share) return;
+
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.textContent = "🔗";
+    boton.title = "Compartir la canción con este tono";
+    boton.setAttribute("aria-label", boton.title);
+
+    boton.addEventListener("click", async () => {
+        const url = urlParaCompartir() || urlConTono();
+        const t = semitonosConSigno(currentSemitones);
+        const titulo = document.title + (t ? ` (${t > 0 ? "+" : ""}${t})` : "");
+
+        if (navigator.share && /^https?:/.test(url) && /^https?:/.test(location.protocol)) {
+            try {
+                await navigator.share({ title: titulo, url });
+            } catch (e) { /* cancelado */ }
+            return;
+        }
+        try {
+            await navigator.clipboard.writeText(url);
+            boton.textContent = "✓";
+            boton.title = "Enlace copiado";
+            setTimeout(() => {
+                boton.textContent = "🔗";
+                boton.title = "Compartir la canción con este tono";
+            }, 1500);
+        } catch (e) {
+            window.prompt("Copia el enlace:", url);
+        }
+    });
+
+    contenedor.appendChild(boton);
+}
+
+prepararCompartir();
+
+/* =====================================================
+   10. PANTALLA SIEMPRE ENCENDIDA
+   =====================================================
+   Mientras la canción está abierta, el móvil no apaga la pantalla
+   (Wake Lock). El navegador lo suelta al cambiar de pestaña o de app,
+   así que se vuelve a pedir al regresar. En navegadores que no lo
+   admiten, simplemente no hace nada. */
+
+let bloqueoPantalla = null;
+
+async function mantenerPantallaEncendida() {
+    if (!("wakeLock" in navigator) || document.visibilityState !== "visible") return;
+    if (bloqueoPantalla && !bloqueoPantalla.released) return;
+    try {
+        bloqueoPantalla = await navigator.wakeLock.request("screen");
+    } catch (e) { /* p. ej. modo ahorro de batería */ }
+}
+
+document.addEventListener("visibilitychange", mantenerPantallaEncendida);
+// Algunos navegadores solo lo conceden después de tocar la pantalla
+document.addEventListener("pointerdown", mantenerPantallaEncendida);
+mantenerPantallaEncendida();
