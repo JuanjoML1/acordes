@@ -1,0 +1,149 @@
+/* =====================================================
+   diagramas.css
+   Ventanita con el diagrama de un acorde (js/diagramas.js).
+   El dibujo usa las mismas clases y colores que el portal de teoría.
+   ===================================================== */
+
+/* Acordes de la canción: se pueden pinchar */
+.acorde-dic {
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.acorde-dic:hover,
+.acorde-dic.activo {
+    background: var(--bg-listas);
+    outline: 1px solid var(--linea-clara);
+}
+
+/* La ventanita */
+#popup-acorde {
+    position: absolute;
+    z-index: 1000;
+    width: 190px;
+    padding: 10px 12px 10px;
+    border: 1px solid var(--linea-clara);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--texto);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.3;
+    text-align: center;
+}
+
+#popup-acorde[hidden] {
+    display: none;
+}
+
+#popup-acorde p {
+    margin: 0 0 4px;
+}
+
+#popup-acorde .titulo {
+    padding: 0 18px;
+    font-size: 17px;
+}
+
+#popup-acorde .en {
+    opacity: 0.6;
+    font-weight: normal;
+}
+
+#popup-acorde .nota {
+    font-size: 12px;
+    opacity: 0.75;
+}
+
+#popup-acorde .nota .en,
+#popup-acorde .nota b {
+    font-size: 12px;
+}
+
+#popup-acorde .pie {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+#popup-acorde .cerrar {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    border: none;
+    background: none;
+    color: var(--texto);
+    font-size: 15px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* La ✕ solo cuando está fija (al pasar el ratón se cierra sola) */
+#popup-acorde.fija .cerrar {
+    opacity: 0.6;
+    pointer-events: auto;
+}
+
+#popup-acorde .controles {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    margin: 4px 0 6px;
+}
+
+#popup-acorde .controles button,
+#popup-acorde .controles .ir {
+    min-width: 32px;
+    height: 30px;
+    border: 1px solid var(--linea-clara);
+    border-radius: 6px;
+    background: var(--bg-listas);
+    color: var(--texto);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#popup-acorde .controles button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+#popup-acorde .cuenta {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+#popup-acorde .controles .ir {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+/* Diagrama (como en teoria.css del portal de teoría) */
+#popup-acorde .diagrama {
+    display: block;
+    width: 120px;
+    height: auto;
+    margin: 4px auto 2px;
+    overflow: visible;
+}
+
+.diagrama .cejuela { fill: var(--texto); }
+.diagrama .traste  { stroke: var(--linea-clara); stroke-width: 1.5; }
+.diagrama .cuerda  { stroke: var(--texto); stroke-width: 1.2; opacity: 0.7; }
+.diagrama .cejilla { fill: var(--estribillo); opacity: 0.85; }
+.diagrama .punto { fill: var(--estribillo); }
+.diagrama .punto.raiz { fill: var(--acorde-gr); }
+.diagrama .aire { fill: none; stroke: var(--texto); stroke-width: 1.5; }
+.diagrama .aire.raiz { stroke: var(--acorde-gr); stroke-width: 2.2; }
+.diagrama text { font-family: Arial, sans-serif; text-anchor: middle; }
+.diagrama .etiqueta { fill: #fff; font-size: 14px; font-weight: bold; }
+.diagrama .etiqueta.media { font-size: 12px; }
+.diagrama .etiqueta.larga { font-size: 10px; }
+.diagrama .num-traste { fill: var(--texto); font-size: 14px; font-weight: bold; opacity: 0.85; text-anchor: start; }
+.diagrama .marca { fill: var(--texto); font-size: 18px; opacity: 0.75; }
+body.dark .diagrama .etiqueta { fill: #121212; }

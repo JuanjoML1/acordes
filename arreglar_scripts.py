@@ -7,6 +7,7 @@ scripts que necesita, en este orden:
     ../../js/transponer.js      falla y la letra no se ajusta al ancho)
     ../../js/cambiar_tema.js
     ../../js/metadata.js
+    ../../js/diagramas.js      (popup con el diagrama de cada acorde)
 
 Si falta alguno, lo añade en su sitio (justo antes del siguiente o después
 del anterior), con el mismo sangrado y saltos de línea del fichero. No toca
@@ -23,7 +24,7 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 CARPETA_CANCIONES = BASE / "canciones"
-SCRIPTS = ["acordes.js", "transponer.js", "cambiar_tema.js", "metadata.js"]
+SCRIPTS = ["acordes.js", "transponer.js", "cambiar_tema.js", "metadata.js", "diagramas.js"]
 
 RE_SCRIPT = re.compile(r'([ \t]*)<script\s+src="\.\./\.\./js/([\w.-]+)"\s*>\s*</script>')
 
